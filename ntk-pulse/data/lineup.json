@@ -1,5 +1,5 @@
 {
- "assembled_at": "2026-11-29T01:05:23.656688+00:00",
+ "assembled_at": "2026-11-29T13:18:26.131490+00:00",
  "slot_plan": "A",
  "displacement": "MANUAL",
  "daytype": "weekend",
@@ -7,43 +7,55 @@
   4,
   6
  ],
- "actual_size": 15,
- "lint_failures": [],
+ "actual_size": 6,
+ "lint_failures": [
+  "under 3 fully self-contained items"
+ ],
  "slots_unfilled": [],
  "stories": [
   {
    "slot": "unavoidable",
    "slot_label": "Unavoidable",
-   "key": "6c2994fc24ad27dd",
-   "title": "Magnitude 5.0 earthquake shakes Southern California, aftershocks follow",
-   "beat": "national",
-   "publisher_count": 7,
+   "key": "7ec6bd7024307ba5",
+   "title": "Spain votes in snap election that could end S\u00e1nchez's rule and lift the far right",
+   "beat": "international",
+   "publisher_count": 12,
    "publishers": [
-    "Washington Post",
+    "BBC",
+    "NPR",
+    "New York Times",
+    "The Guardian",
+    "Yahoo News",
     "Al Jazeera",
+    "CBS News",
+    "CNBC",
+    "Deutsche Welle",
     "Fox News",
-    "NBC News",
-    "Fox 5 Atlanta",
-    "Fox 5 DC",
-    "Memeorandum"
+    "France 24",
+    "Daily Mail"
    ],
    "scores": {
     "emotional_load": 2,
-    "explainability": 5,
+    "explainability": 4,
     "actionability": 2,
-    "conversational_currency": 3
+    "conversational_currency": 4
    },
-   "politician_led": false,
-   "ledger_class": null,
-   "new_facts": [],
-   "line": "A magnitude 5.0 earthquake struck near Los Angeles, forcing a landing aborted at LAX; no injuries were reported immediately.",
-   "assembly_score": 7.7
+   "politician_led": true,
+   "ledger_class": "DEVELOPMENT",
+   "new_facts": [
+    "PP leader Alberto N\u00fa\u00f1ez Feij\u00f3o accuses S\u00e1nchez of scaremongering; S\u00e1nchez urges high turnout; first right-wing government with far-right support since Franco.",
+    "Polls show PP and Vox nearing the 176-seat majority mark.",
+    "S\u00e1nchez called the vote in October; the next election was not due until next summer.",
+    "Spain holds a snap election Sunday that could end PM Pedro S\u00e1nchez's eight years in power."
+   ],
+   "line": "Spanish voters are casting ballots in a snap election that could end Pedro S\u00e1nchez's Socialist rule and bring the far right into government.",
+   "assembly_score": 15.82
   },
   {
    "slot": "money_me",
    "slot_label": "Money & me",
    "key": "c1e2fb98094768e5",
-   "title": "Tax deadline is tomorrow; here's how to request an extension",
+   "title": "Taxes due tomorrow: how to file for an extension",
    "beat": "national",
    "publisher_count": 1,
    "publishers": [
@@ -53,47 +65,23 @@
     "emotional_load": 2,
     "explainability": 5,
     "actionability": 5,
-    "conversational_currency": 4
+    "conversational_currency": 3
    },
    "politician_led": false,
    "ledger_class": null,
    "new_facts": [],
-   "line": "Federal income tax returns are due tomorrow, and filers who need more time can request an extension.",
-   "assembly_score": 6.33
+   "line": "Federal tax returns are due tomorrow, and filers who need more time can request an extension.",
+   "assembly_score": 6.36
   },
   {
    "slot": "body_mind",
    "slot_label": "Body & mind",
-   "key": "bc00a3d65a3f2ec4",
-   "title": "Guide dog users say untrained 'fake' assistance dogs are attacking working animals",
-   "beat": "health",
+   "key": "71ce309aab37dcd5",
+   "title": "Jupiter and the moon will look spectacular together before dawn Nov. 30",
+   "beat": "science",
    "publisher_count": 1,
    "publishers": [
-    "BBC"
-   ],
-   "scores": {
-    "emotional_load": 2,
-    "explainability": 4,
-    "actionability": 2,
-    "conversational_currency": 2
-   },
-   "politician_led": false,
-   "ledger_class": null,
-   "new_facts": [],
-   "line": "Owners of service and assistance dogs say untrained 'emotional support' dogs are being brought into public spaces and attacking working dogs.",
-   "assembly_score": 4.02
-  },
-  {
-   "slot": "work_machines",
-   "slot_label": "Work & machines",
-   "key": "fe721a3f0d92218d",
-   "title": "Sources: Iran used Starlink to help wage attacks on US forces early in the war; SpaceX later imposed new restrictions and paused its Indirect Reselling Program (Washington Post)",
-   "beat": "tech",
-   "publisher_count": 3,
-   "publishers": [
-    "TechCrunch",
-    "Techmeme",
-    "Memeorandum"
+    "Space.com"
    ],
    "scores": {
     "emotional_load": 3,
@@ -105,393 +93,104 @@
    "ledger_class": null,
    "new_facts": [],
    "line": "",
-   "assembly_score": 2.04
+   "assembly_score": 4.7
+  },
+  {
+   "slot": "work_machines",
+   "slot_label": "Work & machines",
+   "key": "ce25887d13739190",
+   "title": "The oil and gas industry's AI adoption is accelerating automation, helping companies reduce team sizes and replace workers in some of the most dangerous jobs (Stephanie Findlay/Financial Times)",
+   "beat": "tech",
+   "publisher_count": 1,
+   "publishers": [
+    "Techmeme"
+   ],
+   "scores": {
+    "emotional_load": 3,
+    "explainability": 3,
+    "actionability": 3,
+    "conversational_currency": 3
+   },
+   "politician_led": false,
+   "ledger_class": null,
+   "new_facts": [],
+   "line": "",
+   "assembly_score": 3.73
   },
   {
    "slot": "group_chat",
    "slot_label": "The group chat",
-   "key": "010fdae65c345041",
-   "title": "English pupils to be taught to spot misinformation and manage money",
-   "beat": "education",
+   "key": "4fa88a80b0f3e766",
+   "title": "Country musician Ketch Secor urges artists to break silence on gun debate",
+   "beat": "culture",
    "publisher_count": 1,
    "publishers": [
-    "BBC"
+    "CNN"
    ],
    "scores": {
-    "emotional_load": 1,
-    "explainability": 5,
-    "actionability": 3,
+    "emotional_load": 3,
+    "explainability": 3,
+    "actionability": 1,
     "conversational_currency": 2
    },
-   "politician_led": true,
+   "politician_led": false,
    "ledger_class": null,
    "new_facts": [],
-   "line": "English pupils will get compulsory citizenship, media literacy and financial literacy lessons under updated national curriculum plans to be announced Monday.",
-   "assembly_score": 4.49
+   "line": "Country musician Ketch Secor is urging other country artists to speak out on gun violence despite fear of fan backlash.",
+   "assembly_score": 3.56
   },
   {
    "slot": "close",
    "slot_label": "The close",
-   "key": "2162f02bfc7ad104",
-   "title": "Netanyahu offers rival first turn as prime minister in unity government talks",
+   "key": "185d6a3098b1d5a7",
+   "title": "Netanyahu and Eisenkot end talks without deal on Israeli unity government",
    "beat": "international",
    "publisher_count": 8,
    "publishers": [
     "BBC",
-    "Financial Times",
-    "New York Times",
+    "NPR",
     "The Guardian",
     "Yahoo News",
-    "Deutsche Welle",
-    "ABC Australia",
-    "Memeorandum"
-   ],
-   "scores": {
-    "emotional_load": 2,
-    "explainability": 3,
-    "actionability": 1,
-    "conversational_currency": 3
-   },
-   "politician_led": true,
-   "ledger_class": null,
-   "new_facts": [],
-   "line": "Netanyahu offers rival Eisenkot the first prime ministerial term in a unity government, as coalition talks face a December 6 deadline.",
-   "assembly_score": 6.54
-  },
-  {
-   "slot": "promoted",
-   "slot_label": "New",
-   "key": "73979540d8790a23",
-   "title": "Beach Boys co-founder Mike Love dies at 85",
-   "beat": "culture",
-   "publisher_count": 11,
-   "publishers": [
-    "BBC",
-    "NPR",
-    "New York Times",
-    "The Guardian",
-    "ABC News",
-    "CBS News",
-    "Deutsche Welle",
     "Fox News",
     "France 24",
     "NBC News",
     "Daily Mail"
    ],
-   "urls": [
-    "//abcnews.com/GMA/Culture/mike-love-founding-member-beach-boys-dies-85/story?id=137717877",
-    "//bbc.co.uk/news/articles/cw0k6n23453jo?at_campaign=rss&at_medium=RSS",
-    "//cbsnews.com/news/mike-love-co-founder-beach-boys-dies-age-85",
-    "//dailymail.com/tvshowbiz/article-16330277/Beach-Boys-singer-Mike-Love-dead-85.html?ito=1490&ns_campaign=1490&ns_mchannel=rss",
-    "//dailymail.com/tvshowbiz/article-16330349/mike-love-beach-boys-death-celebrity-tributes.html?ito=1490&ns_campaign=1490&ns_mchannel=rss",
-    "//dw.com/en/mike-love-beach-boys-co-founder-has-died-aged-85/a-80089029?maca=en-rss-en-all-1573-xml-mrss",
-    "//foxnews.com/entertainment/beach-boys-co-founder-mike-love-dead-85",
-    "//france24.com/en/americas/20261129-beach-boy-frontman-and-co-founder-mike-love-dies-at-85",
-    "//nbcnews.com/news/us-news/mike-love-beach-boys-co-founder-dies-85-rcna611740",
-    "//npr.org/2026/11/29/nx-s1-6057076/beach-boys-co-founder-mike-love-dies-obit",
-    "//nytimes.com/2026/11/28/arts/music/mike-love-dead.html",
-    "//theguardian.com/culture/2026/nov/29/beach-boys-co-founder-and-singer-mike-love-dies-aged-85"
-   ],
    "scores": {
     "emotional_load": 2,
-    "explainability": 5,
-    "actionability": 1,
-    "conversational_currency": 3
-   },
-   "politician_led": false,
-   "progress_coded": false,
-   "promotion_path": "corroborated",
-   "ledger_class": null,
-   "new_facts": [],
-   "line": "Mike Love, co-founder and singer of The Beach Boys, has died at 85 after serious health challenges.",
-   "assembly_score": 2.7
-  },
-  {
-   "slot": "promoted",
-   "slot_label": "New",
-   "key": "76b850237aa1cc1f",
-   "title": "Netanyahu proposes rotating power-sharing government as he fights to stay in office",
-   "beat": "international",
-   "publisher_count": 2,
-   "publishers": [
-    "Al Jazeera",
-    "Fox News"
-   ],
-   "urls": [
-    "//aljazeera.com/video/newsfeed/2026/11/29/netanyahu-proposes-rotational-govt-as-he-fights-for-survival?traffic_source=rss",
-    "//foxnews.com/world/netanyahu-offers-power-sharing-unity-government-eisenkot"
-   ],
-   "scores": {
-    "emotional_load": 2,
-    "explainability": 4,
+    "explainability": 3,
     "actionability": 1,
     "conversational_currency": 3
    },
    "politician_led": true,
-   "progress_coded": false,
-   "promotion_path": "corroborated",
-   "ledger_class": null,
-   "new_facts": [],
-   "line": "Netanyahu has proposed a rotating power-sharing arrangement that would have him temporarily step aside in a unity government.",
-   "assembly_score": 0.04
-  },
-  {
-   "slot": "promoted",
-   "slot_label": "New",
-   "key": "9a05b52144f8ea44",
-   "title": "Spain votes as far-right Vox could join government for first time in half a century",
-   "beat": "international",
-   "publisher_count": 4,
-   "publishers": [
-    "New York Times",
-    "The Guardian",
-    "Al Jazeera",
-    "France 24"
+   "ledger_class": "DEVELOPMENT",
+   "new_facts": [
+    "Eisenkot ended talks with Netanyahu without a deal but left the door open for Likud to join his government.",
+    "Netanyahu proposed a unity government with rotating premiership and met Eisenkot Sunday; Herzog had tasked Eisenkot three weeks earlier."
    ],
-   "urls": [
-    "//aljazeera.com/news/2026/11/29/spain-votes-as-far-right-eyes-first-government-role-in-half-a-century?traffic_source=rss",
-    "//france24.com/en/europe/20261129-spain-votes-in-election-that-could-see-far-right-vox-act-as-kingmakers",
-    "//nytimes.com/2026/11/21/world/europe/spain-sanchez-interview-election-basketball.html",
-    "//nytimes.com/2026/11/29/world/europe/spain-election-what-to-know.html",
-    "//theguardian.com/world/2026/nov/29/spain-bellwether-election-big-repercussions-europe-world"
-   ],
-   "scores": {
-    "emotional_load": 2,
-    "explainability": 4,
-    "actionability": 2,
-    "conversational_currency": 3
-   },
-   "politician_led": true,
-   "progress_coded": false,
-   "promotion_path": "corroborated",
-   "ledger_class": null,
-   "new_facts": [],
-   "line": "Spain votes Sunday in an election where the far-right Vox party could enter government for the first time in decades.",
-   "assembly_score": -0.54
-  },
-  {
-   "slot": "promoted",
-   "slot_label": "New",
-   "key": "58ebb5fe78076b41",
-   "title": "AI uncertainty stalls US law firms' private equity sale talks",
-   "beat": "business",
-   "publisher_count": 2,
-   "publishers": [
-    "Financial Times",
-    "Techmeme"
-   ],
-   "urls": [
-    "//ft.com/content/efad50b4-5d99-4472-9ea8-896f7602e958?syn-25a6b1a6=1",
-    "//techmeme.com/261129/p6"
-   ],
-   "scores": {
-    "emotional_load": 1,
-    "explainability": 3,
-    "actionability": 2,
-    "conversational_currency": 2
-   },
-   "politician_led": false,
-   "progress_coded": false,
-   "promotion_path": "corroborated",
-   "ledger_class": null,
-   "new_facts": [],
-   "line": "US law firms are pausing private equity sale talks as investors demand proof they can adapt billing to AI.",
-   "assembly_score": -0.7
-  },
-  {
-   "slot": "promoted",
-   "slot_label": "New",
-   "key": "f3fd19239f755b71",
-   "title": "Russian attacks on Ukraine\u2019s steel plants prompt fears of \u2018zombie cities\u2019",
-   "beat": "international",
-   "publisher_count": 4,
-   "publishers": [
-    "Financial Times",
-    "The Guardian",
-    "Al Jazeera",
-    "CBS News"
-   ],
-   "urls": [
-    "//aljazeera.com/video/newsfeed/2026/11/29/zelenskyy-rejects-trumps-deal-that-makes-ukraine-pay-for?traffic_source=rss",
-    "//cbsnews.com/news/russia-ukraine-war-deaths-drones-near-record",
-    "//cbsnews.com/video/putins-war-with-ukraine-shows-no-signs-of-slowing-down-despite-trumps-efforts",
-    "//ft.com/content/f58be509-0b9a-48b2-abc3-afe88b876c6a",
-    "//theguardian.com/world/2026/nov/29/keeping-ukraine-trains-running-threat-drone-attacks"
-   ],
-   "scores": {
-    "emotional_load": 3,
-    "explainability": 3,
-    "actionability": 3,
-    "conversational_currency": 3
-   },
-   "politician_led": false,
-   "progress_coded": false,
-   "promotion_path": "corroborated",
-   "ledger_class": null,
-   "new_facts": [],
-   "line": "",
-   "assembly_score": -0.78
-  },
-  {
-   "slot": "promoted",
-   "slot_label": "New",
-   "key": "f411ba12a8bc75c2",
-   "title": "Google DeepMind chief says recent leap in AI capabilities is from self-improvement",
-   "beat": "international",
-   "publisher_count": 2,
-   "publishers": [
-    "Financial Times",
-    "Techmeme"
-   ],
-   "urls": [
-    "//ft.com/content/f39caa56-dcac-4a01-83d2-64979e5709b1?syn-25a6b1a6=1",
-    "//techmeme.com/261129/p2"
-   ],
-   "scores": {
-    "emotional_load": 3,
-    "explainability": 3,
-    "actionability": 3,
-    "conversational_currency": 3
-   },
-   "politician_led": false,
-   "progress_coded": false,
-   "promotion_path": "corroborated",
-   "ledger_class": null,
-   "new_facts": [],
-   "line": "",
-   "assembly_score": -1.36
-  },
-  {
-   "slot": "promoted",
-   "slot_label": "New",
-   "key": "d6569e6572b77735",
-   "title": "British government confirms cyberattack on welfare department, systems pulled offline as precaution",
-   "beat": "national",
-   "publisher_count": 2,
-   "publishers": [
-    "Fox News",
-    "Techmeme"
-   ],
-   "urls": [
-    "//foxnews.com/world/british-government-confirms-cyberattack-welfare-department-systems-pulled-offline-precaution",
-    "//techmeme.com/261128/p12"
-   ],
-   "scores": {
-    "emotional_load": 3,
-    "explainability": 3,
-    "actionability": 3,
-    "conversational_currency": 3
-   },
-   "politician_led": false,
-   "progress_coded": false,
-   "promotion_path": "corroborated",
-   "ledger_class": null,
-   "new_facts": [],
-   "line": "",
-   "assembly_score": -3.11
-  },
-  {
-   "slot": "promoted",
-   "slot_label": "New",
-   "key": "13667799e3bb44bc",
-   "title": "Michigan\u2019s Chick-fil-A sandwiches go up in smoke after record loss to Ohio State",
-   "beat": "international",
-   "publisher_count": 2,
-   "publishers": [
-    "The Guardian",
-    "Fox News"
-   ],
-   "urls": [
-    "//foxnews.com/outkick-sports/michigans-day-went-bad-worse-post-game-chick-fil-a-caught-fire",
-    "//theguardian.com/sport/2026/nov/28/michigan-ohio-state-45-0-kyle-whittingham-locker-room-fire"
-   ],
-   "scores": {
-    "emotional_load": 3,
-    "explainability": 3,
-    "actionability": 3,
-    "conversational_currency": 3
-   },
-   "politician_led": false,
-   "progress_coded": false,
-   "promotion_path": "corroborated",
-   "ledger_class": null,
-   "new_facts": [],
-   "line": "",
-   "assembly_score": -3.85
-  },
-  {
-   "slot": "promoted",
-   "slot_label": "New",
-   "key": "5392bba7d3667c90",
-   "title": "College Board hacked as cyberattack exposes user data, disrupts financial aid service",
-   "beat": "national",
-   "publisher_count": 2,
-   "publishers": [
-    "Fox News",
-    "Fox 5 DC"
-   ],
-   "urls": [
-    "//fox5dc.com/news/college-board-cyberattack-exposes-user-data-disrupts-financial-aid-service",
-    "//foxnews.com/us/college-board-hacked-cyberattack-exposes-user-data-disrupts-financial-aid-service"
-   ],
-   "scores": {
-    "emotional_load": 3,
-    "explainability": 3,
-    "actionability": 3,
-    "conversational_currency": 3
-   },
-   "politician_led": false,
-   "progress_coded": false,
-   "promotion_path": "corroborated",
-   "ledger_class": null,
-   "new_facts": [],
-   "line": "",
-   "assembly_score": -4.09
+   "line": "Netanyahu and rival Eisenkot ended unity-government talks without a deal, leaving Likud's entry open as Israel stays in deadlock.",
+   "assembly_score": 12.13
   }
  ],
  "excluded_sample": [
   {
-   "title": "A tech girlie\u2019s Black Friday guide to fabulous nails",
+   "title": "The Best Black Friday Deals of 2026: Deepest Discounts on Our Editor's Favorite Gadgets",
    "why": "triage verdict NO"
   },
   {
-   "title": "Macy's Thanksgiving Day Parade returns for 100th year after historic postponement",
+   "title": "The Beach Boys co-founder Mike Love dies aged 85",
    "why": "triage verdict NO"
   },
   {
-   "title": "clemson tiger first half_011.JPG",
+   "title": "Catherine wipes away tears listening to her children's messages during mountain challenge",
    "why": "triage verdict NO"
   },
   {
-   "title": "The Best Black Friday Action Camera Deals (2026)",
+   "title": "Man charged with 16-year-old girl's murder",
    "why": "triage verdict NO"
   },
   {
-   "title": "The Papers: 'Harry meets King' and 'Plea to vax kids'",
-   "why": "triage verdict NO"
-  },
-  {
-   "title": "Matt Lucas's lucrative podcast was axed the same day his former comedy partner David Walliams was named in 'sex misconduct' case",
-   "why": "triage verdict NO"
-  },
-  {
-   "title": "Granny 'Grinch' of Middlesbrough unmasked: Retired nurse accused of cutting family's Christmas lights says it's nonsense... and insists they went out when she crashed her mobility scooter into their wall",
-   "why": "triage verdict NO"
-  },
-  {
-   "title": "Wake Forest all but secures College Football Playoff berth with win over Duke, sets up ACC clash with Miami",
-   "why": "triage verdict NO"
-  },
-  {
-   "title": "Kaiser Grief... Ricky Wilson's very sticky situation as he is forced to dunk his head into barrels of green slime during Bushtucker trial",
-   "why": "triage verdict NO"
-  },
-  {
-   "title": "The Christmas menu 2026 makeover: From picky bits to pistachio tiramisu",
-   "why": "triage verdict NO"
-  },
-  {
-   "title": "Beware of wedded bliss... it might put years on you! Study finds being happily married can make you age faster",
+   "title": "England hold nerve to seal T20 series victory over Australia",
    "why": "triage verdict NO"
   },
   {
@@ -511,6 +210,10 @@
    "why": "triage verdict NO"
   },
   {
+   "title": "42 of the most useful travel products you can buy on Amazon",
+   "why": "triage verdict NO"
+  },
+  {
    "title": "The 7 best high-yield savings accounts of April 2023",
    "why": "triage verdict NO"
   },
@@ -527,27 +230,19 @@
    "why": "triage verdict NO"
   },
   {
-   "title": "Everything you need to know about Way Day 2023, Wayfair's biggest sale of the year",
+   "title": "McQueen Pre-Fall 2027",
    "why": "triage verdict NO"
   },
   {
-   "title": "The 2024 presidential alternative many voters will want",
+   "title": "Loved ones remember man shot, killed in Takoma Park",
+   "why": "ledger: INCREMENT"
+  },
+  {
+   "title": "Outrage as name of airport honoring iconic actor John Wayne is set to be changed because of his controversial legacy",
    "why": "triage verdict NO"
   },
   {
-   "title": "Victoria Beckham Pre-Fall 2027",
-   "why": "triage verdict NO"
-  },
-  {
-   "title": "ALEXANDRA SHULMAN'S NOTEBOOK: Our reality shows seem to foster this racial conflict",
-   "why": "triage verdict NO"
-  },
-  {
-   "title": "Once she was feted over her passionate global warming campaigns. But now the rabble rouser is under fire for embracing every Left-wing obsession going: Why the world has FINALLY had enough of keffiyeh-clad Greta",
-   "why": "triage verdict NO"
-  },
-  {
-   "title": "Nigel Farage seeking TV showdown with Andy Burnham over his Brexit 'reset' deal with EU",
+   "title": "Frasi shock su marito di Roccella, \u00e8 bufera sul corteo femminista",
    "why": "triage verdict NO"
   }
  ]
