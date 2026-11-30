@@ -1075,7 +1075,9 @@ ONRAMPS: when a sentence references a specific story, tag it inline: [STORY: sto
 
 Follow all VOICE_REF rules, including the signpost-verb ban — this piece is read first and sets the voice for everything after it.
 
-LENGTH: Aim for 200-300 words total.`
+WHAT TO WATCH (T-0128): after the prose, end with a short watch list. Write the line What to watch: on its own, then a blank line, then one to three bullets starting with "- ". Each bullet says when (a date or a window inside the next 14 days), the specific thing that will happen, and what the likely results would each mean, in one or two plain sentences a middle schooler could follow. A date and a quote is not a watch item; the reader has to come away knowing what to look for and why it matters. Draw them from the Probabilities you were given. Never invent an event, a date or a result that is not in the input. Only stories in today's edition. No [STORY] markers in the bullets; each story is already tagged above. If nothing in the input has something coming up in the next 14 days, leave the watch list out entirely rather than pad it.
+
+LENGTH: Aim for 200-300 words of prose. The watch list is extra, at most 80 words.`
 };
 
 function makePrompt(section, articlesText, suppUrls) {
@@ -1102,10 +1104,12 @@ A section without a visual marker is not incomplete. Omit both if neither earns 
 // in today's lineup — never raw sources, never Lies. Separate from
 // makePrompt() deliberately: the input here is already-written prose, not
 // source articles, and labeling it "ARTICLES TO ANALYZE" would be wrong.
-function todayInputBlock(){
+function todayInputBlock(onlyKeys){
   return LINEUP
     .filter(s => s.packages && s.packages.truths)
-    .map((s, i) => {
+    .map((s, i) => [s, i])
+    .filter(([s]) => !onlyKeys || onlyKeys.includes(s.key || s.id))
+    .map(([s, i]) => {
       const { headline, lede, body } = extractTruthsTags(s.packages.truths || '');
       const prob = s.packages.probabilities || '';
       const poss = s.packages.possibilities || '';
@@ -1161,6 +1165,84 @@ async function generateTodayRun(){
     TODAY_OV.text = '[Generation failed: '+e.message+']';
   }
   TODAY_OV.busy = false; saveToday(); render();
+}
+
+// ─── Today, revised a part at a time (T-0128) ───
+// Today splits on its blank lines into parts: each prose paragraph, and the
+// watch list (a bullet block, with its "What to watch:" line when that line
+// stands alone). A revise rewrites one part from the editor's note; every
+// other part, hand edits included, stays word for word.
+const TODAY_MARK_RE = /\[STORY:\s*([^|\]]+?)\s*\|\s*([^\]]+?)\s*\]/g;
+function todayParts(text){
+  const paras = String(text||'').split(/\n\s*\n/).map(p=>p.trim()).filter(Boolean);
+  const isList = p => p.split('\n').map(l=>l.trim()).filter(Boolean).every(l=>/^[-*]\s+/.test(l));
+  const parts = [];
+  for (const p of paras){
+    const prev = parts[parts.length-1];
+    if (isList(p) && prev && prev.kind==='prose' && /:\s*$/.test(prev.text) && prev.text.length<=60 && !prev.text.includes('\n')){
+      prev.text += '\n\n'+p; prev.kind='watch'; continue;
+    }
+    parts.push({text:p, kind: isList(p) ? 'watch' : 'prose'});
+  }
+  for (const pt of parts){
+    pt.stories = [...pt.text.matchAll(TODAY_MARK_RE)].map(m=>({key:m[1].trim(), label:m[2].trim()}));
+  }
+  return parts;
+}
+function todayPartLabel(pt){
+  if (pt.kind==='watch') return 'What to watch';
+  return pt.stories.length ? pt.stories.map(x=>x.label).join(' · ') : 'Connecting paragraph';
+}
+function makeTodayRevisePrompt(parts, i, note){
+  const pt = parts[i];
+  const keys = pt.kind==='watch' || !pt.stories.length ? null : pt.stories.map(x=>x.key);
+  const block = todayInputBlock(keys) || todayInputBlock();
+  const full = parts.map((x,j)=> j===i ? '>>> PART BEING REWRITTEN >>>\n'+x.text+'\n<<< END OF PART <<<' : x.text).join('\n\n');
+  const what = pt.kind==='watch'
+    ? 'This part is the watch list. Follow the WHAT TO WATCH rules above exactly, including the What to watch: line on its own before the bullets.'
+    : 'This part is prose. Keep every [STORY] marker it holds, exactly once each, unless the note asks to drop that story. Do not tag a story that is tagged elsewhere in the overview.';
+  return `${makeTodayPrompt(block)}
+
+THE CURRENT TODAY OVERVIEW. The editor has approved all of it except the marked part. The rest stays word for word; it is here so the rewritten part still follows the paragraph before it and leads into the one after it:
+
+${full}
+
+EDITOR'S REVISION NOTE. The reason this part is being rewritten. Apply it directly and concretely, not just in spirit:
+${note || '(no note: reconsider this part freshly against the stories and the rules above)'}
+
+${what}
+
+Return ONLY the rewritten part, in the same markup (blank lines between paragraphs, **bold**, "- " bullets, [STORY: key | label] markers). No preamble, no labels, none of the rest of the overview.`;
+}
+async function reviseTodayPart(i, note){
+  if (TODAY_OV.busy) return;
+  const parts = todayParts(TODAY_OV.text);
+  const pt = parts[i]; if (!pt) return;
+  if (!todayInputBlock()){ TODAY_OV.status = 'No lineup story has finished Truths, so there is nothing to revise from. Nothing changed.'; saveToday(); render(); return; }
+  TODAY_OV.busy = true; TODAY_OV.revising = i; TODAY_OV.status = ''; saveToday(); render();
+  try {
+    let out = fixBoldSpacing(await ai(makeTodayRevisePrompt(parts, i, (note||'').trim()), 800) || '').trim();
+    out = out.replace(/^>>>.*\n/,'').replace(/\n<<<.*$/,'').trim();
+    if (!out) throw new Error('empty reply');
+    if (pt.kind==='prose') out = autoParagraph(out);
+    const had = pt.stories.map(x=>x.key), now = [...out.matchAll(TODAY_MARK_RE)].map(m=>m[1].trim());
+    const lost = pt.stories.filter(x=>!now.includes(x.key)).map(x=>x.label);
+    const extra = now.filter(k=>!had.includes(k));
+    TODAY_OV.prevText = TODAY_OV.text;
+    parts[i] = {text: out};
+    TODAY_OV.text = parts.map(x=>x.text).join('\n\n');
+    TODAY_OV.status = 'Rewrote "'+todayPartLabel(pt)+'".'
+      + (lost.length ? ' It dropped the link to: '+lost.join(', ')+'.' : '')
+      + (extra.length ? ' It added a link that may repeat one elsewhere: '+extra.join(', ')+'.' : '');
+  } catch(e){
+    TODAY_OV.status = 'Revise failed: '+e.message+'. Nothing changed.';
+  }
+  TODAY_OV.busy = false; TODAY_OV.revising = null; saveToday(); render();
+}
+function undoTodayRevise(){
+  if (TODAY_OV.prevText == null) return;
+  TODAY_OV.text = TODAY_OV.prevText; TODAY_OV.prevText = null; TODAY_OV.status = 'Undid the last rewrite.';
+  saveToday(); render();
 }
 
 /* ─── export (ported from ntk-production) ─── */
@@ -7228,18 +7310,39 @@ function renderToday(root){
     </div>${progBarHtml('today')}
     <div class="ed-head out" style="margin-top:8px">
       <div style="font-size:11px;color:var(--dim);text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px">
-        Today overview — click the text below to edit the raw draft
+        Today overview — revise a part with a note, or click the text to edit the raw draft
       </div>
+      ${TODAY_OV.status ? `<div class="today-status" style="font-size:11px;color:var(--dim);margin-bottom:8px">${esc(TODAY_OV.status)}${TODAY_OV.prevText!=null ? ' <button class="mini" id="today-undo">undo</button>' : ''}</div>` : ''}
       <div class="body today-body" id="today-body">${TODAY_OV.text
-        ? esc(TODAY_OV.text).replace(/\n/g,'<br>')
+        ? todayParts(TODAY_OV.text).map((pt,i)=>`<div class="today-part" data-i="${i}" style="margin-bottom:12px">
+            <div style="display:flex;gap:6px;align-items:center;margin-bottom:2px">
+              <span style="font-size:10.5px;color:var(--dim);text-transform:uppercase;letter-spacing:.4px">${esc(todayPartLabel(pt))}</span>
+              <button class="mini today-revise-btn" data-i="${i}" ${TODAY_OV.busy?'disabled':''}>${TODAY_OV.revising===i?'Revising…':'revise'}</button>
+            </div>
+            <div class="revise-box today-revise-box" data-i="${i}"><textarea class="revise-note" placeholder="What should change in this part?"></textarea><button class="mini go today-revise-go" data-i="${i}">rewrite</button></div>
+            <div class="today-part-text" style="cursor:text">${esc(pt.text).replace(/\n/g,'<br>')}</div>
+          </div>`).join('')
         : '<span style="color:var(--dim)">Nothing generated yet. Click Generate Today above — it reads Truths/Probabilities/Possibilities from every lineup story that has finished packages, and skips Lies entirely.</span>'}</div>
     </div>`;
 
   document.getElementById('gen-today').addEventListener('click', generateToday);
+  document.getElementById('today-undo')?.addEventListener('click', undoTodayRevise);
+  root.querySelectorAll('.today-revise-btn').forEach(btn=>btn.addEventListener('click', e=>{
+    e.stopPropagation();
+    const box = root.querySelector(`.today-revise-box[data-i="${btn.dataset.i}"]`);
+    box.classList.toggle('open'); if (box.classList.contains('open')) box.querySelector('textarea').focus();
+  }));
+  root.querySelectorAll('.today-revise-box').forEach(box=>box.addEventListener('click', e=>e.stopPropagation()));
+  root.querySelectorAll('.today-revise-go').forEach(btn=>btn.addEventListener('click', e=>{
+    e.stopPropagation();
+    const box = root.querySelector(`.today-revise-box[data-i="${btn.dataset.i}"]`);
+    reviseTodayPart(+btn.dataset.i, box.querySelector('textarea').value);
+  }));
 
   const bodyEl = document.getElementById('today-body');
-  bodyEl.addEventListener('click', function startEdit(){
-    if (bodyEl.querySelector('textarea')) return;
+  bodyEl.addEventListener('click', function startEdit(e){
+    if (e && e.target.closest && e.target.closest('button, .revise-box')) return;
+    if (bodyEl.querySelector('textarea.body-edit')) return;
     const raw = TODAY_OV.text || '';
     bodyEl.innerHTML = '';
     const ta = document.createElement('textarea');

@@ -320,7 +320,10 @@ something, or someone just telling me what happened?"
   Lies excluded entirely. Must follow the Digest's actual story order
   (story 1 = lead) — reordering the overview independent of the Digest is
   explicitly forbidden. Real paragraph breaks are technical (a blank line,
-  not a stylistic choice). 200-300 words.
+  not a stylistic choice). 200-300 words of prose, then a watch list
+  (T-0128): one to three bullets, each with when (inside 14 days), what will
+  happen, and what the likely results would mean, drawn from Probabilities
+  and left out when nothing is coming up. At most 80 words.
 - A shared **visual-marker system** (`[PULLQUOTE:]`, `[STAT:]`) applies
   across all sections, max one of each per section, optional.
 
