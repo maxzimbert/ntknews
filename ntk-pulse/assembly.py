@@ -36,6 +36,10 @@ import sys
 from datetime import datetime, timezone, date
 from pathlib import Path
 
+# Same canonical URL set lineup_promote.py records, so a slotted story keeps
+# its sources after pulse-scan re-clusters and its key changes (T-0127).
+from lineup_promote import cluster_urls
+
 ROOT = Path(__file__).parent
 DATA = ROOT / "data"
 
@@ -375,6 +379,7 @@ def main():
             "beat": beat_of(x["cluster"]),
             "publisher_count": x["cluster"]["publisher_count"],
             "publishers": x["cluster"].get("publishers", []),
+            "urls": sorted(cluster_urls(x["cluster"])),
             "scores": {k: tri(x["cluster"], k) for k in
                        ("emotional_load", "explainability", "actionability",
                         "conversational_currency")},
