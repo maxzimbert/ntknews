@@ -1,6 +1,6 @@
 {
  "_comment": "Started in Pulse (T-0113): stories filed under a row and built in the browser.",
- "generated": "2026-11-30T20:28:57.828Z",
+ "generated": "2026-11-30T20:36:18.461Z",
  "branch": "main",
  "stories": [
   {
@@ -10,7 +10,7 @@
     "story_id": "15840498dcf02192",
     "headline": "Nvidia Added About $950 Billion in Value When Trump Got Jensen Huang His Job Back. Now Huang Faces Three Committees, and the Chair Who Gets the Intelligence Briefings Isn't Asking.",
     "row": "p-chip-export-controls",
-    "line": "",
+    "line": "Jensen Huang, reinstated as Nvidia's CEO after Trump says he convinced the board, faces three committees while the Intelligence Committee's leaders sit out Tuesday's questioning.",
     "subgenre": null,
     "confidence": 1,
     "source": "editor",
@@ -43,6 +43,12 @@
      "output_tokens": 5253,
      "searches": 0,
      "calls": 1
+    },
+    "claude-sonnet-5-5": {
+     "input_tokens": 7250,
+     "output_tokens": 1626,
+     "searches": 0,
+     "calls": 3
     }
    },
    "versions": [
@@ -370,10 +376,182 @@
     ],
     "at": "2026-11-30T20:17:06.450Z",
     "model": "claude-opus-5-5",
-    "left_out": []
+    "left_out": [],
+    "built_at": "2026-11-30T20:36:18.461Z"
    },
-   "chat": [],
-   "proposal_story_hash": "ffde17533e37d94cdf93217214d2850639157ce4a9027ee8cd1bdacf273a38aa"
+   "chat": [
+    {
+     "role": "build",
+     "text": "Page built from the proposal.",
+     "at": "2026-11-30T20:36:18.461Z"
+    }
+   ],
+   "proposal_story_hash": "ffde17533e37d94cdf93217214d2850639157ce4a9027ee8cd1bdacf273a38aa",
+   "bs_hash": "91d6eba9bedc10e2b79ffe39ced128d7267e7f25b29bab7d38aff472584435df",
+   "bs_text_hash": "287b9e6e7557b38363e94290fb985d2cff00ffc7c104b9ddfc3c95a8ec7df67d",
+   "bs_story_hash": "ffde17533e37d94cdf93217214d2850639157ce4a9027ee8cd1bdacf273a38aa",
+   "composed": {
+    "row": "Chip Export Controls",
+    "title": "Who Decides Chip Exports",
+    "contest": "Whether the sale of America's most advanced chips to China is a national security question for Congress and the security agencies to restrict, or a commercial bargain the president may strike on the country's behalf.",
+    "stakes": "If Congress and the security agencies set the limits, advanced chips reach China only through national security review. If the president may strike the bargain, a deal can reopen sales, and Nvidia, its shareholders, lawmakers and the intelligence community each hold a stake in the answer.",
+    "here": "Jensen Huang, reinstated as Nvidia's CEO after Trump says he convinced the board, faces three committees while the Intelligence Committee's leaders sit out Tuesday's questioning.",
+    "beginnings": [
+     {
+      "object_id": "1950-04-14-nsc-68-objectives-and-programs-for-national-security",
+      "year": "1950",
+      "line": "In 1950 the National Security Council dated a report, NSC-68, that set out objectives and programs for national security, published through The White House.",
+      "by": "model",
+      "ties_to": "national security threats and questions"
+     },
+     {
+      "object_id": "arena-3410095",
+      "year": "2019",
+      "line": "In 2019 The Daily Beast reported that Joe Lieberman, who had called ZTE a national security threat, had become a lobbyist for the company.",
+      "by": "model",
+      "ties_to": "had long lobbied"
+     },
+     {
+      "object_id": "2023-10-30-executive-order-14110-safe-secure-and-trustworthy-development-and-use-of-artifi",
+      "year": "2023",
+      "line": "In 2023 President Joe Biden issued Executive Order 14110, the first broad U.S. executive action on AI safety, published in the Federal Register.",
+      "by": "model",
+      "ties_to": "verify the identity and location"
+     },
+     {
+      "object_id": "2025-01-23-executive-order-14179-removing-barriers-to-american-leadership-in-artificial-in",
+      "year": "2025",
+      "line": "In 2025 Donald J. Trump signed Executive Order 14179, which reversed the 2023 order on AI policy and shifted the federal approach.",
+      "by": "model",
+      "ties_to": "loosen chip sales to China"
+     },
+     {
+      "object_id": "custom-nvidia-corp-form-8-k-item-8-01-other-events-date-2025-f21cf8",
+      "year": "2025",
+      "line": "In an April 15, 2025 filing under Item 8.01, NVIDIA reported that the government indicated a license requirement addressing the risk that covered products reach a supercomputer.",
+      "by": "model",
+      "ties_to": "a Commerce Department licensing rule",
+      "flag": "milestone 2025 is 27 words, wants 12 to 25"
+     }
+    ],
+    "case": [
+     {
+      "object_id": "1950-04-14-nsc-68-objectives-and-programs-for-national-security",
+      "year": "1950",
+      "title": "NSC-68: Objectives and Programs for National Security",
+      "author": "National Security Council",
+      "source_url": "https://irp.fas.org/offdocs/nsc-hst/nsc-68.htm",
+      "about": "NSC-68 is a report by the National Security Council dated 14 April 1950. Its title says it sets out objectives and programs for national security. It is published through The White House.",
+      "about_by": "library",
+      "kind": "matrix"
+     },
+     {
+      "object_id": "arena-3410095",
+      "year": "2019",
+      "title": "Joe Lieberman Called Chinese Telecom Giant ZTE a National Security Threat. Now He's a Lobbyist for It.",
+      "author": "thedailybeast.com",
+      "source_url": "https://www.thedailybeast.com/joe-lieberman-called-chinese-telecom-giant-zte-a-national-security-threat-now-hes-a-lobbyist-for-it",
+      "about": "This is a report from The Daily Beast, published in 2019. It covers Joe Lieberman, who had called the Chinese telecom giant ZTE a national security threat. The piece reports that he had since become a lobbyist for the company.",
+      "about_by": "model",
+      "kind": "library"
+     },
+     {
+      "object_id": "custom-articles-of-impeachment-against-donald-john-trum-2019-30a485",
+      "year": "2019",
+      "title": "Articles of Impeachment Against Donald John Trump (H.Res.755)",
+      "author": "U.S. House of Representatives, 116th Congress",
+      "source_url": "https://www.congress.gov/116/bills/hres755/BILLS-116hres755enr.pdf",
+      "about": "This is the enrolled text of House Resolution 755. It impeaches the President and lays out two articles, abuse of power and obstruction of Congress. The House passed it on December 18, 2019, and the Senate later voted not guilty on both articles.",
+      "about_by": "library",
+      "kind": "found"
+     },
+     {
+      "object_id": "arena-5647771",
+      "year": "2019",
+      "title": "Former official says Trump often refused to believe his intelligence briefings",
+      "author": "cnn.com",
+      "source_url": "https://www.cnn.com/2019/12/03/politics/susan-gordon-trump-intel-briefings/index.html",
+      "about": "This is a news report in which a former official says Trump often refused to believe his intelligence briefings. The piece draws on that official's account of how the president received intelligence from the security agencies.",
+      "about_by": "model",
+      "kind": "library"
+     },
+     {
+      "object_id": "2023-10-30-executive-order-14110-safe-secure-and-trustworthy-development-and-use-of-artifi",
+      "year": "2023",
+      "title": "Executive Order 14110: Safe, Secure, and Trustworthy Development and Use of Artificial Intelligence",
+      "author": "Joe Biden",
+      "source_url": "https://www.federalregister.gov/documents/2023/11/01/2023-24283/safe-secure-and-trustworthy-development-and-use-of-artificial-intelligence",
+      "about": "This is an executive order issued by President Joe Biden in 2023 and published in the Federal Register. It was the first broad U.S. executive action on AI safety. The order directs the federal government on how artificial intelligence should be developed and used.",
+      "about_by": "library",
+      "kind": "category"
+     },
+     {
+      "object_id": "2025-01-23-executive-order-14179-removing-barriers-to-american-leadership-in-artificial-in",
+      "year": "2025",
+      "title": "Executive Order 14179: Removing Barriers to American Leadership in Artificial Intelligence",
+      "author": "Donald J. Trump",
+      "source_url": "https://www.federalregister.gov/documents/2025/01/31/2025-02172/removing-barriers-to-american-leadership-in-artificial-intelligence",
+      "about": "This is an executive order signed by Donald J. Trump in 2025 and published in the Federal Register. It reverses the prior administration's 2023 order on AI policy. It marks a shift in the federal government's approach to regulating artificial intelligence in the United States.",
+      "about_by": "library",
+      "kind": "category"
+     },
+     {
+      "object_id": "custom-nvidia-corp-form-8-k-item-8-01-other-events-date-2025-f21cf8",
+      "year": "2025",
+      "title": "NVIDIA CORP - Form 8-K (Item 8.01 Other Events, dated April 15, 2025)",
+      "author": "NVIDIA Corporation",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581025000082/nvda-20250409.htm",
+      "about": "The filing falls under Item 8.01, Other Events. According to NVIDIA, the government indicated the license requirement addresses a risk. That risk is that the covered products may be used in, or sent to, a supercomputer in China.",
+      "about_by": "library",
+      "kind": "found"
+     }
+    ],
+    "starts": {
+     "year": "2025",
+     "line": "In an April 15, 2025 filing under Item 8.01, NVIDIA reported that the government indicated a license requirement addressing the risk that covered products reach a supercomputer.",
+     "object_id": "custom-nvidia-corp-form-8-k-item-8-01-other-events-date-2025-f21cf8",
+     "by": "agreed"
+    },
+    "thin": null,
+    "left_out": [],
+    "why": "",
+    "problems": {},
+    "v": 2,
+    "built_from": "proposal",
+    "agreed": {
+     "category": "Chip Export Controls",
+     "contest": "Whether the sale of America's most advanced chips to China is a national security question for Congress and the security agencies to restrict, or a commercial bargain the president may strike on the country's behalf.",
+     "starts": "2025",
+     "beginnings": [
+      "1950-04-14-nsc-68-objectives-and-programs-for-national-security",
+      "arena-3410095",
+      "2023-10-30-executive-order-14110-safe-secure-and-trustworthy-development-and-use-of-artifi",
+      "2025-01-23-executive-order-14179-removing-barriers-to-american-leadership-in-artificial-in",
+      "custom-nvidia-corp-form-8-k-item-8-01-other-events-date-2025-f21cf8"
+     ],
+     "objects": [
+      "1950-04-14-nsc-68-objectives-and-programs-for-national-security",
+      "arena-3410095",
+      "2023-10-30-executive-order-14110-safe-secure-and-trustworthy-development-and-use-of-artifi",
+      "2025-01-23-executive-order-14179-removing-barriers-to-american-leadership-in-artificial-in",
+      "custom-nvidia-corp-form-8-k-item-8-01-other-events-date-2025-f21cf8",
+      "custom-articles-of-impeachment-against-donald-john-trum-2019-30a485",
+      "arena-5647771"
+     ]
+    },
+    "shortlist": 7,
+    "notes": [],
+    "usage": {
+     "input_tokens": 7250,
+     "output_tokens": 1626,
+     "searches": 0,
+     "model": "claude-sonnet-5-5"
+    },
+    "model": "claude-sonnet-5-5",
+    "modified": {},
+    "research_items": []
+   },
+   "bs_edits_applied": {}
   },
   {
    "story_id": "2beb843ef705bc92",
@@ -382,7 +560,7 @@
     "story_id": "2beb843ef705bc92",
     "headline": "Kim Jong Un Is Boarding a Train to Beijing for the First North Korean State Visit Since 1982. Switzerland's Ambassador Had 48 Hours to Pack.",
     "row": "korea",
-    "line": "",
+    "line": "Kim Jong Un's state visit to Beijing, days after Switzerland's ambassador was expelled, shows Pyongyang courting China while Washington's letters go unanswered.",
     "subgenre": null,
     "confidence": 1,
     "source": "editor",
@@ -484,6 +662,12 @@
      "output_tokens": 2852,
      "searches": 0,
      "calls": 1
+    },
+    "claude-sonnet-5-5": {
+     "input_tokens": 6384,
+     "output_tokens": 915,
+     "searches": 0,
+     "calls": 3
     }
    },
    "versions": [
@@ -727,10 +911,146 @@
     ],
     "at": "2026-11-30T20:23:15.278Z",
     "model": "claude-opus-5-5",
-    "left_out": []
+    "left_out": [],
+    "built_at": "2026-11-30T20:36:18.461Z"
    },
-   "chat": [],
-   "proposal_story_hash": "fb56b652e9b12666b264635ef483083fe2336235d61005b55d25f276e95f2bb2"
+   "chat": [
+    {
+     "role": "build",
+     "text": "Page built from the proposal.",
+     "at": "2026-11-30T20:36:18.461Z"
+    }
+   ],
+   "proposal_story_hash": "fb56b652e9b12666b264635ef483083fe2336235d61005b55d25f276e95f2bb2",
+   "bs_hash": "12e2f708611456df2586869c8dbb91bd66ad8bdf1cb2648d1176dab62de4f882",
+   "bs_text_hash": "a471fe9f691efdb3b8330bc24875de165674c7e643400091a3718878145eec7e",
+   "bs_story_hash": "fb56b652e9b12666b264635ef483083fe2336235d61005b55d25f276e95f2bb2",
+   "composed": {
+    "row": "Korea",
+    "title": "Bargaining Over Pyongyang's Bomb",
+    "contest": "Whether North Korea's nuclear weapons can still be bargained away in talks with Washington, or whether they are now a fixed fact that outside powers, with China first among them, can only manage.",
+    "stakes": "At stake is whether Washington can still trade relief for disarmament with Pyongyang, or whether North Korea's arsenal is now permanent. For the United States and its allies the answer decides policy, and for China it decides how much influence it gains.",
+    "here": "Kim Jong Un's state visit to Beijing, days after Switzerland's ambassador was expelled, shows Pyongyang courting China while Washington's letters go unanswered.",
+    "beginnings": [
+     {
+      "object_id": "1953-07-27-korean-armistice-agreement",
+      "year": "1953",
+      "line": "The United Nations Command, North Korea and China signed the Korean Armistice Agreement on July 27, 1953, halting the fighting and establishing a military line with a demilitarized zone.",
+      "by": "model",
+      "ties_to": "route to Kim runs through",
+      "flag": "milestone 1953 is 29 words, wants 12 to 25"
+     },
+     {
+      "object_id": "1994-10-21-agreed-framework-with-north-korea",
+      "year": "1994",
+      "line": "The United States and North Korea reached the Agreed Framework in October, under which Pyongyang froze its plutonium-producing program in return for light-water reactors.",
+      "by": "model",
+      "ties_to": "talks about denuclearization"
+     },
+     {
+      "object_id": "2002-01-29-state-of-the-union-address",
+      "year": "2002",
+      "line": "George W. Bush delivered his State of the Union Address to Congress, a public speech setting out his administration's policy priorities.",
+      "by": "model",
+      "ties_to": "producing weapons-grade material"
+     }
+    ],
+    "case": [
+     {
+      "object_id": "1953-07-27-korean-armistice-agreement",
+      "year": "1953",
+      "title": "Korean Armistice Agreement",
+      "author": "U.N. Command, DPRK and PRC",
+      "source_url": "https://docsteach.org/document/korean-armistice-agreement/",
+      "about": "The Korean Armistice Agreement was signed on July 27, 1953, by the United Nations Command, North Korea and China. It stopped the fighting in the Korean War and set a military line with a demilitarized zone along it. It was a ceasefire, not a peace treaty.",
+      "about_by": "library",
+      "kind": "category"
+     },
+     {
+      "object_id": "1994-10-21-agreed-framework-with-north-korea",
+      "year": "1994",
+      "title": "Agreed Framework with North Korea",
+      "author": "United States and DPRK",
+      "source_url": "https://peacemaker.un.org/en/node/9207",
+      "about": "The Agreed Framework was an October 1994 deal between the United States and North Korea. North Korea agreed to freeze its plutonium-producing nuclear program. The United States agreed to arrange light-water reactors for North Korea and to supply fuel oil in the meantime.",
+      "about_by": "library",
+      "kind": "matrix"
+     },
+     {
+      "object_id": "2002-01-29-state-of-the-union-address",
+      "year": "2002",
+      "title": "State of the Union Address",
+      "author": "George W. Bush",
+      "source_url": "https://www.presidency.ucsb.edu/documents/address-before-joint-session-the-congress-the-state-the-union-22",
+      "about": "",
+      "about_by": "",
+      "kind": "matrix"
+     },
+     {
+      "object_id": "arena-3790119",
+      "year": "2019",
+      "title": "As Trump and Kim Met, North Korean Hackers Hit Over 100 Targets in U.S. and Ally Nations",
+      "author": "nytimes.com",
+      "source_url": "https://www.nytimes.com/2019/03/03/technology/north-korea-hackers-trump.html",
+      "about": "This is a news report from 2019 on North Korean hackers who struck more than 100 targets in the United States and allied nations. The attacks came while Donald Trump and Kim Jong Un were meeting. It reports that cyber operations continued alongside summit diplomacy.",
+      "about_by": "model",
+      "kind": "library",
+      "paywall": true
+     },
+     {
+      "object_id": "arena-12042067",
+      "year": "2021",
+      "title": "Eisenhower almost launched nuclear weapons in Korean War against China",
+      "author": "nytimes.com",
+      "source_url": "https://www.nytimes.com/2021/05/22/us/politics/nuclear-war-risk-1958-us-china.html",
+      "about": "This is a 2021 news article reporting that Dwight Eisenhower almost launched nuclear weapons against China during the Korean War. It draws on the history of the conflict to describe how close the United States came to nuclear use in Korea.",
+      "about_by": "model",
+      "kind": "library",
+      "paywall": true
+     }
+    ],
+    "starts": {
+     "year": "1953",
+     "line": "The United Nations Command, North Korea and China signed the Korean Armistice Agreement on July 27, 1953, halting the fighting and establishing a military line with a demilitarized zone.",
+     "object_id": "1953-07-27-korean-armistice-agreement",
+     "by": "agreed"
+    },
+    "thin": null,
+    "left_out": [],
+    "why": "",
+    "problems": {},
+    "v": 2,
+    "built_from": "proposal",
+    "agreed": {
+     "category": "Korea",
+     "contest": "Whether North Korea's nuclear weapons can still be bargained away in talks with Washington, or whether they are now a fixed fact that outside powers, with China first among them, can only manage.",
+     "starts": "1953",
+     "beginnings": [
+      "1953-07-27-korean-armistice-agreement",
+      "1994-10-21-agreed-framework-with-north-korea",
+      "2002-01-29-state-of-the-union-address"
+     ],
+     "objects": [
+      "1953-07-27-korean-armistice-agreement",
+      "1994-10-21-agreed-framework-with-north-korea",
+      "2002-01-29-state-of-the-union-address",
+      "arena-3790119",
+      "arena-12042067"
+     ]
+    },
+    "shortlist": 5,
+    "notes": [],
+    "usage": {
+     "input_tokens": 6384,
+     "output_tokens": 915,
+     "searches": 0,
+     "model": "claude-sonnet-5-5"
+    },
+    "model": "claude-sonnet-5-5",
+    "modified": {},
+    "research_items": []
+   },
+   "bs_edits_applied": {}
   },
   {
    "story_id": "4eb0db90b59e66e3",
@@ -739,7 +1059,7 @@
     "story_id": "4eb0db90b59e66e3",
     "headline": "A Paris Court Upheld Sarkozy's Five-Year Sentence for Seeking Libyan Campaign Money. He Has Served 20 Days.",
     "row": "p-political-prosecutions",
-    "line": "",
+    "line": "A Paris appeals court upheld Sarkozy's five-year conspiracy sentence, yet he has served only 20 days and awaits a final appeal to the Court of Cassation.",
     "subgenre": null,
     "confidence": 1,
     "source": "editor",
@@ -770,6 +1090,12 @@
     "claude-opus-5-5": {
      "input_tokens": 5337,
      "output_tokens": 4671,
+     "searches": 0,
+     "calls": 1
+    },
+    "claude-sonnet-5-5": {
+     "input_tokens": 2072,
+     "output_tokens": 259,
      "searches": 0,
      "calls": 1
     }
@@ -905,10 +1231,60 @@
     ],
     "at": "2026-11-30T20:27:41.882Z",
     "model": "claude-opus-5-5",
-    "left_out": []
+    "left_out": [],
+    "built_at": "2026-11-30T20:36:18.461Z"
    },
-   "chat": [],
-   "proposal_story_hash": "3fc22917f38e0b161bfdb5b6e1f00e1ba588c37dcf7bdcc07aca0bdcbc0d5306"
+   "chat": [
+    {
+     "role": "build",
+     "text": "Page built from the proposal.",
+     "at": "2026-11-30T20:36:18.461Z"
+    }
+   ],
+   "proposal_story_hash": "3fc22917f38e0b161bfdb5b6e1f00e1ba588c37dcf7bdcc07aca0bdcbc0d5306",
+   "bs_hash": "1024519205f4cadc08bb5a4b4e6964ee896543c41ee6c7ff3d512737200e23cc",
+   "bs_text_hash": "96ef2591ca34fa28665ff269c9eda87eb3bdb2396299f2f38d68bb5e2483a550",
+   "bs_story_hash": "3fc22917f38e0b161bfdb5b6e1f00e1ba588c37dcf7bdcc07aca0bdcbc0d5306",
+   "composed": {
+    "row": "Political Prosecutions",
+    "title": "Sarkozy and the Libyan Bargain",
+    "contest": "Whether convicting a former president for seeking a foreign dictator's money shows that French law reaches the top of the state, or whether such cases let judges decide who may hold and contest power.",
+    "stakes": "At stake is whether French law can reach a former head of state, which matters to the families of the UTA Flight 772 victims and to Sarkozy. Also at stake is whether judges, rather than voters, are deciding who may contest power, a concern for the electorate and for Sarkozy's defenders.",
+    "here": "A Paris appeals court upheld Sarkozy's five-year conspiracy sentence, yet he has served only 20 days and awaits a final appeal to the Court of Cassation.",
+    "beginnings": [],
+    "case": [],
+    "starts": {
+     "year": "2013",
+     "line": "The history begins in 2013, when the Libya inquiry that eventually led to the former president's conviction was already underway and had not yet produced the charges at issue today.",
+     "object_id": null,
+     "by": "agreed"
+    },
+    "thin": "The library holds nothing on French campaign finance law, presidential immunity, the UTA bombing, or Libya, and no web search has been run yet, so no beginning can be placed until its document is found.",
+    "left_out": [],
+    "why": "",
+    "problems": {},
+    "v": 2,
+    "built_from": "proposal",
+    "agreed": {
+     "category": "Political Prosecutions",
+     "contest": "Whether convicting a former president for seeking a foreign dictator's money shows that French law reaches the top of the state, or whether such cases let judges decide who may hold and contest power.",
+     "starts": "2013",
+     "beginnings": [],
+     "objects": []
+    },
+    "shortlist": 0,
+    "notes": [],
+    "usage": {
+     "input_tokens": 2072,
+     "output_tokens": 259,
+     "searches": 0,
+     "model": "claude-sonnet-5-5"
+    },
+    "model": "claude-sonnet-5-5",
+    "modified": {},
+    "research_items": []
+   },
+   "bs_edits_applied": {}
   },
   {
    "story_id": "aa35b240dd3c06ed",
@@ -917,7 +1293,7 @@
     "story_id": "aa35b240dd3c06ed",
     "headline": "Anthropic Put Off Training Its Next AI Model by Six Weeks, Weeks After a $2 Trillion-Scale IPO. Its CEO Now Wants Congress to Write the Brakes.",
     "row": "p-frontier-ai-oversight",
-    "line": "",
+    "line": "Now Anthropic has delayed its next model to January and asked Congress to write limits, leaving open whether firms or lawmakers will set the pace.",
     "subgenre": null,
     "confidence": 1,
     "source": "editor",
@@ -968,6 +1344,12 @@
      "output_tokens": 3630,
      "searches": 0,
      "calls": 1
+    },
+    "claude-sonnet-5-5": {
+     "input_tokens": 7578,
+     "output_tokens": 1660,
+     "searches": 0,
+     "calls": 3
     }
    },
    "versions": [
@@ -1267,10 +1649,182 @@
     ],
     "at": "2026-11-30T20:28:20.265Z",
     "model": "claude-opus-5-5",
-    "left_out": []
+    "left_out": [],
+    "built_at": "2026-11-30T20:36:18.461Z"
    },
-   "chat": [],
-   "proposal_story_hash": "47b831c4fb90165c539970a5fabce1ad17396ccad4d4eaed605ade0975abaa6d"
+   "chat": [
+    {
+     "role": "build",
+     "text": "Page built from the proposal.",
+     "at": "2026-11-30T20:36:18.461Z"
+    }
+   ],
+   "proposal_story_hash": "47b831c4fb90165c539970a5fabce1ad17396ccad4d4eaed605ade0975abaa6d",
+   "bs_hash": "13caebba28ba4bb664f32d9af127ea5feff626e1f768014a3b129adcebe9ad0e",
+   "bs_text_hash": "62418abd9050ef3025da00fcaadff2c10e9d475b383c05431a35bbddbcd5ac1e",
+   "bs_story_hash": "47b831c4fb90165c539970a5fabce1ad17396ccad4d4eaed605ade0975abaa6d",
+   "composed": {
+    "row": "Frontier AI Oversight",
+    "title": "Who Sets AI's Pace",
+    "contest": "Whether the pace of the most powerful AI systems should be set by the companies that build them or by rules that Congress writes and a government can enforce.",
+    "stakes": "If companies keep setting the speed of frontier AI, safety decisions stay with firms that also answer to investors and competitors. If Congress writes enforceable limits, developers, regulators and the public gain a shared rulebook but lose the flexibility of self-governance.",
+    "here": "Now Anthropic has delayed its next model to January and asked Congress to write limits, leaving open whether firms or lawmakers will set the pace.",
+    "beginnings": [
+     {
+      "object_id": "1877-03-01-munn-v-illinois",
+      "year": "1877",
+      "line": "In 1877 the Supreme Court decided Munn v. Illinois, which concerned Illinois maximum rates for grain warehouses, rates owners said violated the 14th Amendment.",
+      "by": "model",
+      "ties_to": "Congress to Write the Brakes"
+     },
+     {
+      "object_id": "1912-acceptance-speech-bull-moose-party",
+      "year": "1912",
+      "line": "In 1912 Theodore Roosevelt delivered an acceptance speech at the Bull Moose Party, the Progressive ticket on which he sought the presidency that year.",
+      "by": "model",
+      "ties_to": "a permanent body exists"
+     },
+     {
+      "object_id": "2023-10-30-executive-order-14110-safe-secure-and-trustworthy-development-and-use-of-artifi",
+      "year": "2023",
+      "line": "In 2023 President Joe Biden issued Executive Order 14110, the first broad U.S. executive action on AI safety, directing federal handling of artificial intelligence.",
+      "by": "model",
+      "ties_to": "security of the model's weights"
+     },
+     {
+      "object_id": "2024-06-13-regulation-eu-2024-1689-the-ai-act",
+      "year": "2024",
+      "line": "In 2024 the European Parliament and Council adopted Regulation 2024/1689, the AI Act, which set risk-based rules for AI systems across the European Union.",
+      "by": "model",
+      "ties_to": "risk assessment standards"
+     },
+     {
+      "object_id": "2024-06-28-loper-bright-enterprises-v-raimondo",
+      "year": "2024",
+      "line": "In 2024 the Supreme Court decided Loper Bright Enterprises v. Raimondo, ruling on how far courts defer to federal agencies' readings of the laws they enforce.",
+      "by": "model",
+      "ties_to": "asked Congress for AI safety rules",
+      "flag": "milestone 2024 is 26 words, wants 12 to 25"
+     }
+    ],
+    "case": [
+     {
+      "object_id": "1877-03-01-munn-v-illinois",
+      "year": "1877",
+      "title": "Munn v. Illinois",
+      "author": "SCOTUS",
+      "source_url": "https://www.oyez.org/cases/1850-1900/94us113",
+      "about": "The Supreme Court decided this case in 1877. Illinois had set maximum rates that grain warehouses and elevators could charge. The owners said the rates denied them equal protection and due process under the 14th Amendment. The Court disagreed. Chief Justice Waite wrote that states may regulate private property \"when such regulation becomes necessary for the public good.\"",
+      "about_by": "library",
+      "kind": "matrix"
+     },
+     {
+      "object_id": "1912-acceptance-speech-bull-moose-party",
+      "year": "1912",
+      "title": "Acceptance Speech - (Bull Moose Party?)",
+      "author": "Theodore Roosevelt",
+      "source_url": "https://teachingamericanhistory.org/document/my-confession-of-faith-speech-before-the-progressive-party-national-convention/",
+      "about": "This is a speech by Theodore Roosevelt, given in 1912 in accepting the nomination of the Bull Moose Party, the Progressive Party that backed his presidential run that year. It stated the platform and purposes on which he campaigned.",
+      "about_by": "model",
+      "kind": "matrix"
+     },
+     {
+      "object_id": "1913-the-new-freedom",
+      "year": "1913",
+      "title": "The New Freedom",
+      "author": "Woodrow Wilson",
+      "source_url": "https://www.gutenberg.org/cache/epub/14811/pg14811-images.html",
+      "about": "The New Freedom is a 1913 work by Woodrow Wilson that gathered his campaign arguments about the economy and government. It set out his case for limiting the power of large concentrations of business through federal action.",
+      "about_by": "model",
+      "kind": "matrix"
+     },
+     {
+      "object_id": "1984-06-25-chevron-u-s-a-v-natural-resources-defense-council",
+      "year": "1984",
+      "title": "Chevron U.S.A. v. Natural Resources Defense Council",
+      "author": "SCOTUS",
+      "source_url": "https://www.oyez.org/cases/1983/82-1005",
+      "about": "This is a Supreme Court decision issued in 1984 in Chevron U.S.A. v. Natural Resources Defense Council. It addressed how courts should treat a federal agency's interpretation of a statute it administers, and became a reference point for agency authority.",
+      "about_by": "model",
+      "kind": "matrix"
+     },
+     {
+      "object_id": "2023-10-30-executive-order-14110-safe-secure-and-trustworthy-development-and-use-of-artifi",
+      "year": "2023",
+      "title": "Executive Order 14110: Safe, Secure, and Trustworthy Development and Use of Artificial Intelligence",
+      "author": "Joe Biden",
+      "source_url": "https://www.federalregister.gov/documents/2023/11/01/2023-24283/safe-secure-and-trustworthy-development-and-use-of-artificial-intelligence",
+      "about": "This is an executive order issued by President Joe Biden in 2023 and published in the Federal Register. It was the first broad U.S. executive action on AI safety. The order directs the federal government on how artificial intelligence should be developed and used.",
+      "about_by": "library",
+      "kind": "category"
+     },
+     {
+      "object_id": "2024-06-13-regulation-eu-2024-1689-the-ai-act",
+      "year": "2024",
+      "title": "Regulation (EU) 2024/1689 (the AI Act)",
+      "author": "European Parliament and Council",
+      "source_url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj",
+      "about": "This is a regulation adopted by the European Parliament and Council in 2024. It sets rules for the development and use of artificial intelligence systems across the European Union, including requirements based on risk level. It is described as the first comprehensive law on AI now in force in Europe.",
+      "about_by": "library",
+      "kind": "category"
+     },
+     {
+      "object_id": "2024-06-28-loper-bright-enterprises-v-raimondo",
+      "year": "2024",
+      "title": "Loper Bright Enterprises v. Raimondo",
+      "author": "SCOTUS",
+      "source_url": "https://www.oyez.org/cases/2023/22-451",
+      "about": "This is a Supreme Court decision issued in 2024 in the case Loper Bright Enterprises v. Raimondo. The Court ruled on a dispute involving a federal agency and the businesses it regulated, and the decision shaped how agency authority is reviewed by courts.",
+      "about_by": "model",
+      "kind": "matrix"
+     }
+    ],
+    "starts": {
+     "year": "2023",
+     "line": "In 2023 President Joe Biden issued Executive Order 14110, the first broad U.S. executive action on AI safety, directing federal handling of artificial intelligence.",
+     "object_id": "2023-10-30-executive-order-14110-safe-secure-and-trustworthy-development-and-use-of-artifi",
+     "by": "agreed"
+    },
+    "thin": null,
+    "left_out": [],
+    "why": "",
+    "problems": {},
+    "v": 2,
+    "built_from": "proposal",
+    "agreed": {
+     "category": "Frontier AI Oversight",
+     "contest": "Whether the pace of the most powerful AI systems should be set by the companies that build them or by rules that Congress writes and a government can enforce.",
+     "starts": "2023",
+     "beginnings": [
+      "1877-03-01-munn-v-illinois",
+      "1912-acceptance-speech-bull-moose-party",
+      "2023-10-30-executive-order-14110-safe-secure-and-trustworthy-development-and-use-of-artifi",
+      "2024-06-13-regulation-eu-2024-1689-the-ai-act",
+      "2024-06-28-loper-bright-enterprises-v-raimondo"
+     ],
+     "objects": [
+      "1877-03-01-munn-v-illinois",
+      "1912-acceptance-speech-bull-moose-party",
+      "2023-10-30-executive-order-14110-safe-secure-and-trustworthy-development-and-use-of-artifi",
+      "2024-06-13-regulation-eu-2024-1689-the-ai-act",
+      "2024-06-28-loper-bright-enterprises-v-raimondo",
+      "1913-the-new-freedom",
+      "1984-06-25-chevron-u-s-a-v-natural-resources-defense-council"
+     ]
+    },
+    "shortlist": 7,
+    "notes": [],
+    "usage": {
+     "input_tokens": 7578,
+     "output_tokens": 1660,
+     "searches": 0,
+     "model": "claude-sonnet-5-5"
+    },
+    "model": "claude-sonnet-5-5",
+    "modified": {},
+    "research_items": []
+   },
+   "bs_edits_applied": {}
   },
   {
    "story_id": "0463cac4db064073",
@@ -1279,7 +1833,7 @@
     "story_id": "0463cac4db064073",
     "headline": "The Supreme Court Hears Two Challenges to AR-15 Bans on Wednesday. At Least 16 Million of the Rifles Are Already in Circulation.",
     "row": "p-gun-ownership",
-    "line": "",
+    "line": "On Dec. 2, the justices hear challenges to Connecticut's and Cook County's AR-15 bans, with at least 16 million of the rifles already in circulation.",
     "subgenre": null,
     "confidence": 1,
     "source": "editor",
@@ -1312,6 +1866,12 @@
      "output_tokens": 3575,
      "searches": 0,
      "calls": 1
+    },
+    "claude-sonnet-5-5": {
+     "input_tokens": 6670,
+     "output_tokens": 937,
+     "searches": 0,
+     "calls": 3
     }
    },
    "versions": [
@@ -1549,10 +2109,143 @@
     ],
     "at": "2026-11-30T20:28:57.363Z",
     "model": "claude-opus-5-5",
-    "left_out": []
+    "left_out": [],
+    "built_at": "2026-11-30T20:36:18.461Z"
    },
-   "chat": [],
-   "proposal_story_hash": "694f0b61d354c46218d6d31b2339afe805ee6bc15354ad7d67dc5b06c1f00d83"
+   "chat": [
+    {
+     "role": "build",
+     "text": "Page built from the proposal.",
+     "at": "2026-11-30T20:36:18.461Z"
+    }
+   ],
+   "proposal_story_hash": "694f0b61d354c46218d6d31b2339afe805ee6bc15354ad7d67dc5b06c1f00d83",
+   "bs_hash": "766d66fa37c0e6d15feb9ec9c6c0d32d5f30c9a325d256528c6ef81129a7e499",
+   "bs_text_hash": "10ce4a9de398536d19a9997b03008edd9fa9d0ff1abd2a28a726a3598d5e5391",
+   "bs_story_hash": "694f0b61d354c46218d6d31b2339afe805ee6bc15354ad7d67dc5b06c1f00d83",
+   "composed": {
+    "row": "Gun Ownership",
+    "title": "Popular or Dangerous Rifles",
+    "contest": "Whether the Second Amendment protects a rifle because millions of Americans lawfully own it, or leaves states and cities free to ban it as an unusually dangerous weapon.",
+    "stakes": "If the Supreme Court holds that a rifle owned by millions is protected by the Second Amendment, eleven states and Washington, D.C., would lose their bans. If it upholds the bans, gun owners lose a commonly owned rifle, and families of shooting victims keep laws they say save lives.",
+    "here": "On Dec. 2, the justices hear challenges to Connecticut's and Cook County's AR-15 bans, with at least 16 million of the rifles already in circulation.",
+    "beginnings": [
+     {
+      "object_id": "arena-4978870",
+      "year": "1994",
+      "line": "Congress passed a federal assault weapons ban in 1994, and lawmakers later let that restriction expire in 2004.",
+      "by": "model",
+      "ties_to": "let its own federal ban expire",
+      "flag": "milestone 1994: a number is not in its document"
+     },
+     {
+      "object_id": "2008-06-26-district-of-columbia-v-heller",
+      "year": "2008",
+      "line": "In 2008, the Supreme Court in Heller protected weapons in common use while allowing bans on dangerous and unusual ones.",
+      "by": "model",
+      "ties_to": "The 2008 Heller decision"
+     },
+     {
+      "object_id": "2010-06-28-mcdonald-v-city-of-chicago",
+      "year": "2010",
+      "line": "In 2010, the Supreme Court in McDonald v. City of Chicago expanded gun rights, applying the Second Amendment's protection against state and local governments.",
+      "by": "model",
+      "ties_to": "Cook County rifle bans"
+     },
+     {
+      "object_id": "2022-06-23-new-york-state-rifle-pistol-association-v-bruen",
+      "year": "2022",
+      "line": "The Supreme Court decided New York State Rifle & Pistol Association v. Bruen on 23 June 2022, which concerned New York's requirement that applicants show special need for self-protection.",
+      "by": "model",
+      "ties_to": "Connecticut answers with history",
+      "flag": "milestone 2022 is 29 words, wants 12 to 25"
+     }
+    ],
+    "case": [
+     {
+      "object_id": "2008-06-26-district-of-columbia-v-heller",
+      "year": "2008",
+      "title": "District of Columbia v. Heller",
+      "author": "SCOTUS",
+      "source_url": "https://www.oyez.org/cases/2007/07-290",
+      "about": "",
+      "about_by": "",
+      "kind": "matrix"
+     },
+     {
+      "object_id": "2010-06-28-mcdonald-v-city-of-chicago",
+      "year": "2010",
+      "title": "McDonald v. City of Chicago",
+      "author": "SCOTUS",
+      "source_url": "https://www.oyez.org/cases/2009/08-1521",
+      "about": "",
+      "about_by": "",
+      "kind": "matrix"
+     },
+     {
+      "object_id": "arena-4978870",
+      "year": "2019",
+      "title": "How Congress Passed an Assault Weapons Ban in 1994",
+      "author": "nytimes.com",
+      "source_url": "https://www.nytimes.com/2019/09/07/us/politics/congress-assault-weapons-ban.html",
+      "about": "This is a New York Times piece, published on nytimes.com, that explains how Congress passed an assault weapons ban in 1994. It reports on the legislative history behind the federal ban, which Congress later let expire in 2004.",
+      "about_by": "model",
+      "kind": "library",
+      "paywall": true
+     },
+     {
+      "object_id": "2022-06-23-new-york-state-rifle-pistol-association-v-bruen",
+      "year": "2022",
+      "title": "New York State Rifle & Pistol Association v. Bruen",
+      "author": "SCOTUS",
+      "source_url": "https://www.oyez.org/cases/2021/20-843",
+      "about": "New York State Rifle & Pistol Association v. Bruen was decided by the Supreme Court on 23 June 2022. New York required a person to show a special need for self-protection to get an unrestricted license to carry a concealed gun outside the home. The Court held that this rule violated the right to keep and bear arms in public for self-defense. Three justices dissented.",
+      "about_by": "library",
+      "kind": "matrix"
+     }
+    ],
+    "starts": {
+     "year": "2022",
+     "line": "The Supreme Court decided New York State Rifle & Pistol Association v. Bruen on 23 June 2022, which concerned New York's requirement that applicants show special need for self-protection.",
+     "object_id": "2022-06-23-new-york-state-rifle-pistol-association-v-bruen",
+     "by": "agreed"
+    },
+    "thin": null,
+    "left_out": [],
+    "why": "",
+    "problems": {},
+    "v": 2,
+    "built_from": "proposal",
+    "agreed": {
+     "category": "Gun Ownership",
+     "contest": "Whether the Second Amendment protects a rifle because millions of Americans lawfully own it, or leaves states and cities free to ban it as an unusually dangerous weapon.",
+     "starts": "2022",
+     "beginnings": [
+      "arena-4978870",
+      "2008-06-26-district-of-columbia-v-heller",
+      "2010-06-28-mcdonald-v-city-of-chicago",
+      "2022-06-23-new-york-state-rifle-pistol-association-v-bruen"
+     ],
+     "objects": [
+      "arena-4978870",
+      "2008-06-26-district-of-columbia-v-heller",
+      "2010-06-28-mcdonald-v-city-of-chicago",
+      "2022-06-23-new-york-state-rifle-pistol-association-v-bruen"
+     ]
+    },
+    "shortlist": 4,
+    "notes": [],
+    "usage": {
+     "input_tokens": 6670,
+     "output_tokens": 937,
+     "searches": 0,
+     "model": "claude-sonnet-5-5"
+    },
+    "model": "claude-sonnet-5-5",
+    "modified": {},
+    "research_items": []
+   },
+   "bs_edits_applied": {}
   }
  ],
  "ship": {
@@ -1561,7 +2254,7 @@
     "story_id": "15840498dcf02192",
     "headline": "Nvidia Added About $950 Billion in Value When Trump Got Jensen Huang His Job Back. Now Huang Faces Three Committees, and the Chair Who Gets the Intelligence Briefings Isn't Asking.",
     "row": "p-chip-export-controls",
-    "line": "",
+    "line": "Jensen Huang, reinstated as Nvidia's CEO after Trump says he convinced the board, faces three committees while the Intelligence Committee's leaders sit out Tuesday's questioning.",
     "subgenre": null,
     "confidence": 1,
     "source": "editor",
@@ -1572,7 +2265,7 @@
     "story_id": "2beb843ef705bc92",
     "headline": "Kim Jong Un Is Boarding a Train to Beijing for the First North Korean State Visit Since 1982. Switzerland's Ambassador Had 48 Hours to Pack.",
     "row": "korea",
-    "line": "",
+    "line": "Kim Jong Un's state visit to Beijing, days after Switzerland's ambassador was expelled, shows Pyongyang courting China while Washington's letters go unanswered.",
     "subgenre": null,
     "confidence": 1,
     "source": "editor",
@@ -1582,7 +2275,7 @@
     "story_id": "4eb0db90b59e66e3",
     "headline": "A Paris Court Upheld Sarkozy's Five-Year Sentence for Seeking Libyan Campaign Money. He Has Served 20 Days.",
     "row": "p-political-prosecutions",
-    "line": "",
+    "line": "A Paris appeals court upheld Sarkozy's five-year conspiracy sentence, yet he has served only 20 days and awaits a final appeal to the Court of Cassation.",
     "subgenre": null,
     "confidence": 1,
     "source": "editor",
@@ -1593,7 +2286,7 @@
     "story_id": "aa35b240dd3c06ed",
     "headline": "Anthropic Put Off Training Its Next AI Model by Six Weeks, Weeks After a $2 Trillion-Scale IPO. Its CEO Now Wants Congress to Write the Brakes.",
     "row": "p-frontier-ai-oversight",
-    "line": "",
+    "line": "Now Anthropic has delayed its next model to January and asked Congress to write limits, leaving open whether firms or lawmakers will set the pace.",
     "subgenre": null,
     "confidence": 1,
     "source": "editor",
@@ -1604,7 +2297,7 @@
     "story_id": "0463cac4db064073",
     "headline": "The Supreme Court Hears Two Challenges to AR-15 Bans on Wednesday. At Least 16 Million of the Rifles Are Already in Circulation.",
     "row": "p-gun-ownership",
-    "line": "",
+    "line": "On Dec. 2, the justices hear challenges to Connecticut's and Cook County's AR-15 bans, with at least 16 million of the rifles already in circulation.",
     "subgenre": null,
     "confidence": 1,
     "source": "editor",
@@ -1612,7 +2305,7 @@
     "provisional": true
    }
   ],
-  "pairings_generated": "2026-11-30T20:28:57.828Z",
+  "pairings_generated": "2026-11-30T20:36:18.461Z",
   "provisional_rows": [
    {
     "id": "p-ai",
