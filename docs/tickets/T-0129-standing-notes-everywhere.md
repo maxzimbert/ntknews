@@ -14,7 +14,7 @@ Every model call Pulse makes goes through one of three functions: `ai()`, `aiSea
 
 **/me:** no model writes any of its copy. The record lines and Expertise copy are fixed strings in `digest/index.html`, so there is nothing for notes to reach.
 
-**Not covered: the "fun fact"**, written at publish by `build_digest.py` in GitHub Actions. The notes live only in the editor's browser. Getting them there means writing them into `lineup-publish.json`, which is committed to a **public** repo. Left out pending the editor's say-so.
+**Not covered: the "fun fact"**, written at publish by `build_digest.py` in GitHub Actions. The notes live only in the editor's browser. Getting them there means writing them into `lineup-publish.json`, which is committed to a **public** repo. The editor decided 2026-11-30 to keep them private, so the fun fact is written without them (`docs/decisions.md`).
 
 ## Why
 

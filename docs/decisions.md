@@ -597,6 +597,11 @@ editor started T-0124 with: "please make sure I can still remove things, line ed
 is replaced by the conversation; T-0124's plan to remove revise by prompt too is withdrawn. A message after Build that
 changes the history rewrites the page from the changed proposal, keeping everything not asked about.
 
+**Standing notes stay private; the fun fact is written without them (2026-11-30, T-0129).** Standing notes reach every
+model call in Pulse. The one model call outside Pulse is `build_digest.py`'s fun fact at publish, and the only way to give it the
+notes is to commit them to `lineup-publish.json` in this public repo. The editor's answer: "Leave them private." Do
+not route the notes into the publish payload, or any other committed file, without asking.
+
 ## Open questions, not defaults
 
 These are genuinely unresolved. Don't assume either way.
