@@ -443,8 +443,16 @@ function removeNote(id){
 function notesBlock(){
   const items = (NOTES.items||[]).filter(n=>n.text && n.text.trim());
   if (!items.length) return '';
-  return `\n\nSTANDING EDITORIAL NOTES. Ongoing directives from the editor. These are constraints, not suggestions, and they outrank anything above that conflicts with them. Apply every one to every section of every story, until told otherwise:\n`+
+  return `\n\nSTANDING EDITORIAL NOTES. Ongoing directives from the editor. These are constraints, not suggestions, and they outrank anything above that conflicts with them, except the output format asked for above, which you keep. Apply every one to everything you write that an NTK reader will see, on every surface: story sections, headlines, Today, Backstory pages, categories and object descriptions. They govern how things are written; never let one add a claim the sources do not support. If this task writes nothing a reader will see (a search, a ranking, a classification), they do not apply:\n`+
     items.map(n=>`- ${n.text}`).join('\n');
+}
+// T-0129: every model call Pulse makes goes through ai(), aiSearch() or bsxModel(), and each adds the
+// standing notes here, so they reach Today, Backstory and anything written later without each prompt
+// remembering to. A prompt that already carries them (story sections) is left as it is.
+function withNotes(prompt){
+  const block = notesBlock();
+  if (!block || String(prompt).includes('STANDING EDITORIAL NOTES.')) return prompt;
+  return prompt + block;
 }
 function flagSection(story, sectionName, noteId, newNoteText){
   let note;
@@ -469,7 +477,7 @@ async function promoteNote(note){
     const prompt = `You are editing the NTK News v14 editorial prompt system. An editor has been applying this standing note across recent output: "${note.text}"\n\n`+
       (examples?`Flagged examples of the pattern in actual output:\n${examples}\n\n`:'')+
       `Write ONE terse rule line in the EXACT house style of these existing v14 rules — absolute, imperative, no explanation, one sentence, no preamble:\n"No exclamation points."\n"No benefit claims."\n"Never re-establish facts from prior sections."\n\nReturn ONLY the new rule line. No quotes around it, no commentary.`;
-    note.promotedText = (await ai(prompt, 200)).trim();
+    note.promotedText = (await ai(prompt, 200, {notes:false})).trim();
   } catch(e){ note.promotedText = '[Promote failed: '+e.message+']'; }
   note.busy = false; saveNotes(); renderNotes();
 }
@@ -541,7 +549,8 @@ function parseJSON(raw){
 }
 
 /* ─── API plumbing (ported from ntk-production) ─── */
-async function ai(prompt, maxTok=1500){
+async function ai(prompt, maxTok=1500, opts){
+  if (!(opts && opts.notes === false)) prompt = withNotes(prompt);
   if (!SETTINGS.antKey) throw new Error('No Anthropic key — set it in ⚙');
   const r = await fetch('https://api.anthropic.com/v1/messages', {
     method:'POST',
@@ -1974,6 +1983,7 @@ function catPick(lenses, subgenres){
 }
 async function aiSearch(prompt, maxTok){
   if (!SETTINGS.antKey) throw new Error('No Anthropic key — set it in ⚙');
+  prompt = withNotes(prompt);
   const r = await fetch('https://api.anthropic.com/v1/messages', {
     method:'POST',
     headers:{'Content-Type':'application/json','x-api-key':SETTINGS.antKey,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},
@@ -4874,7 +4884,7 @@ const BSX_STOP=new Set(('the a an and or of to in on for by with from at as is w
 async function bsxModel(model, prompt, maxTok, tools){
   if (!SETTINGS.antKey) throw new Error('No Anthropic key: set it in ⚙');
   const think=model===BSX_OPUS ? {output_config:{effort:BSX_OPUS_EFFORT}} : {thinking:{type:model===BSX_SONNET?'between_tools':'disabled'}};
-  const messages=[{role:'user',content:prompt}];
+  const messages=[{role:'user',content:withNotes(prompt)}];
   let text='', usage={input_tokens:0, output_tokens:0, searches:0, model:model}; const urls=[];
   // A turn with many web searches can pause (stop_reason "pause_turn"): send it back as it stands and the model carries
   // on where it stopped. Eight continuations at most, so a runaway turn still ends.

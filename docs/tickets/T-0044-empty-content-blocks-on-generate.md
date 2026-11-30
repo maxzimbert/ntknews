@@ -71,11 +71,14 @@ const start = src.indexOf('async function ai(prompt');
 if (start < 0) throw new Error('ai() not found');
 const end = src.indexOf('\n}\n', start) + 3;
 const aiSrc = src.slice(start, end);
+// T-0129: ai() adds the standing notes through withNotes(); bring both in as shipped, with no notes set.
+const grab = name => { const i = src.indexOf(name); return src.slice(i, src.indexOf('\n}\n', i) + 3); };
+const notesSrc = 'let NOTES = { items: [] };\n' + grab('function notesBlock(') + grab('function withNotes(');
 
 async function run(mockResponse, expect) {
   global.fetch = async () => ({ json: async () => mockResponse });
   global.SETTINGS = { antKey: 'fake' };
-  const fn = new Function(aiSrc + '\nreturn ai;')();
+  const fn = new Function(notesSrc + aiSrc + '\nreturn ai;')();
   try {
     const text = await fn('prompt');
     if (expect.throws) throw new Error('expected a throw, got: ' + text);
