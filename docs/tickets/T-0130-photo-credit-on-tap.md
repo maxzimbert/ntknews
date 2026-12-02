@@ -2,7 +2,7 @@
 id: T-0130
 title: The photo credit shows when the reader taps the story's picture, and nowhere else
 status: VERIFIED
-tags: [digest, pulse, feature]
+tags: [digest, feature]
 anchor: digest/index.html
 ---
 
