@@ -1082,6 +1082,53 @@
     display: block;
   }
 
+  .story-hero-image-wrap { cursor: zoom-in; }
+
+  /* T-0130: the picture on its own, opened by tapping the story's photo.
+     The credit shows here and nowhere else. */
+  .photo-view {
+    position: fixed;
+    inset: 0;
+    z-index: 4000;
+    background: var(--dark);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    cursor: zoom-out;
+  }
+  .photo-view.active { display: flex; }
+  .photo-view-frame {
+    position: relative;
+    max-width: 100%;
+    max-height: 100%;
+    line-height: 0;
+  }
+  .photo-view-frame img {
+    display: block;
+    max-width: 100vw;
+    max-height: 100vh;
+    max-height: 100dvh;
+    width: auto;
+    height: auto;
+  }
+  .photo-view-credit {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+    padding: 6px 10px;
+    background: rgba(38, 31, 35, .72);
+    color: var(--cream);
+    font-family: 'Newsreader', Georgia, serif;
+    font-style: italic;
+    font-size: 13px;
+    line-height: 1.35;
+    text-align: right;
+    overflow-wrap: anywhere;
+  }
+  .photo-view-credit:empty { display: none; }
+
   .story-hero {
     background: var(--dark);
     padding: 24px 20px 28px;
@@ -2121,7 +2168,7 @@
     </header>
 
     <div class="story-hero-wrap">
-      <div class="story-hero-image-wrap" id="storyHeroImageWrap" style="display:none;">
+      <div class="story-hero-image-wrap" id="storyHeroImageWrap" style="display:none;" onclick="openPhotoView()" role="button" tabindex="0" aria-label="View photo and credit">
         <img id="storyHeroImage" src="" alt="">
       </div>
 
@@ -4305,7 +4352,38 @@ function openStory(index, opts) {
   if (!(opts && opts.fromHistory)) navOverlay('story', index);
 }
 
+// T-0130: tapping the story's photo shows the picture whole, with its credit
+// bottom right. The credit is whatever Pulse recorded from the image library
+// (featuredImageCredit), passed through unedited; a photo with none shows none.
+function openPhotoView() {
+  const s = stories[currentStoryIndex];
+  if (!s || !s.featuredImage) return;
+  let v = document.getElementById('photoView');
+  if (!v) {
+    v = document.createElement('div');
+    v.id = 'photoView';
+    v.className = 'photo-view';
+    v.innerHTML = '<div class="photo-view-frame"><img alt=""><div class="photo-view-credit"></div></div>';
+    v.addEventListener('click', closePhotoView);
+    document.body.appendChild(v);
+  }
+  v.querySelector('img').src = s.featuredImage;
+  v.querySelector('.photo-view-credit').textContent = s.featuredImageCredit || '';
+  v.classList.add('active');
+}
+function closePhotoView() {
+  const v = document.getElementById('photoView');
+  if (!v || !v.classList.contains('active')) return false;
+  v.classList.remove('active');
+  return true;
+}
+document.addEventListener('keydown', function (e) {
+  if (e.key === 'Escape') closePhotoView();
+  else if ((e.key === 'Enter' || e.key === ' ') && e.target && e.target.id === 'storyHeroImageWrap') { e.preventDefault(); openPhotoView(); }
+});
+
 function closeStory(opts) {
+  closePhotoView();
   // Back buttons: step back through our own history entry; the popstate
   // handler then calls back in here with fromHistory.
   if (!(opts && opts.fromHistory) && onOverlayEntry('story')) { navBack(); return; }
