@@ -1128,6 +1128,23 @@
     overflow-wrap: anywhere;
   }
   .photo-view-credit:empty { display: none; }
+  .photo-view-close {
+    position: fixed;
+    top: calc(12px + env(safe-area-inset-top, 0px));
+    right: 12px;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(38, 31, 35, .72);
+    color: var(--cream);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .photo-view-close svg { width: 18px; height: 18px; display: block; }
 
   .story-hero {
     background: var(--dark);
@@ -4363,13 +4380,16 @@ function openPhotoView() {
     v = document.createElement('div');
     v.id = 'photoView';
     v.className = 'photo-view';
-    v.innerHTML = '<div class="photo-view-frame"><img alt=""><div class="photo-view-credit"></div></div>';
+    v.innerHTML = '<div class="photo-view-frame"><img alt=""><div class="photo-view-credit"></div></div>' +
+      '<button type="button" class="photo-view-close" aria-label="Close photo">' +
+      '<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 3l12 12M15 3L3 15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>';
     v.addEventListener('click', closePhotoView);
     document.body.appendChild(v);
   }
   v.querySelector('img').src = s.featuredImage;
   v.querySelector('.photo-view-credit').textContent = s.featuredImageCredit || '';
   v.classList.add('active');
+  v.querySelector('.photo-view-close').focus({ preventScroll: true });
 }
 function closePhotoView() {
   const v = document.getElementById('photoView');

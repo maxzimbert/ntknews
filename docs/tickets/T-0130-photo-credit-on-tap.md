@@ -12,7 +12,7 @@ Asked for by the editor 2026-12-02: tapping a story's picture shows the picture 
 
 Measured 2026-12-02: Pulse already recorded `featuredImageCredit` for a Wikimedia Commons pick (the file's Artist, else Credit, then the license name; blank when the license is public domain or CC0) and sent it in the publish payload (`buildStoryPayload`). `build_stories_block` in `ntk-pulse/build_digest.py` wrote `featuredImage`, `overlayColor` and `overlayOpacity` and dropped the credit, so no published story has ever carried one. `grep -c featuredImageCredit digest/index.html` was 0.
 
-Now the build writes the credit into the stories block when a story has both a picture and a credit. In `digest/index.html` the story's hero photo opens `openPhotoView()`: the stored picture whole on the dark ground, the credit bottom right in italic Newsreader (the design system's form for a credit line). Tap anywhere or Escape closes it; closing the story closes it. A picture with no credit (Recraft, an upload, public domain) opens with none.
+Now the build writes the credit into the stories block when a story has both a picture and a credit. In `digest/index.html` the story's hero photo opens `openPhotoView()`: the stored picture whole on the dark ground, the credit bottom right in italic Newsreader (the design system's form for a credit line). An X in the top right corner closes it and returns to the story (asked for by the editor 2026-12-03); a tap anywhere else or Escape does the same, and closing the story closes it. A picture with no credit (Recraft, an upload, public domain) opens with none.
 
 Checked in the local preview at 375px with a credit set by hand on the lead story: the overlay opens, the credit sits inside the picture's bottom right corner, the story text does not contain it, a tap closes the overlay and leaves the story open, and an empty credit renders nothing.
 
@@ -49,6 +49,7 @@ assert 'featuredImageCredit: s.featuredImageCredit || null' in pulse, 'Pulse no 
 app = open('digest/index.html').read()
 assert 'id="storyHeroImageWrap" style="display:none;" onclick="openPhotoView()"' in app, 'the story photo no longer opens the picture'
 assert ".photo-view-credit').textContent = s.featuredImageCredit || ''" in app, 'the picture view no longer shows the credit'
+assert 'class="photo-view-close" aria-label="Close photo"' in app, 'the picture view lost its close X'
 assert app.count('s.featuredImageCredit') == 1, 'the credit is read somewhere other than the picture view'
 PY
 ```
