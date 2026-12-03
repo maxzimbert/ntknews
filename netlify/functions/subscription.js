@@ -1,0 +1,195 @@
+// T-0131: subscriptions, through Stripe Checkout. No accounts, no database.
+// Stripe holds the subscriber list; this function only asks it questions.
+//
+//   GET  ?config=1            is the paywall on, test or live, and the portal link
+//   GET  ?session_id=cs_...   did this checkout end in an active subscription
+//   GET  ?customer=cus_...    is this customer still subscribed
+//   POST {action:'checkout', plan, email?, source?}   start a Checkout session
+//   POST {action:'restore', email}                    does this email hold a subscription
+//
+// Environment (Netlify, scoped by deploy context):
+//   STRIPE_SECRET_KEY   sk_test_... on deploy previews and branch deploys,
+//                       sk_live_... on production once the account is activated.
+//                       Unset means the paywall is off and everything is free.
+//   STRIPE_PORTAL_URL   optional: the customer portal login link from Stripe's
+//                       settings, where a subscriber cancels or changes a card.
+//   NTK_PAYWALL         optional: "off" turns the paywall off with a key set.
+
+const STRIPE = 'https://api.stripe.com/v1';
+
+// Change a price here. The lookup key carries the amount, so a new amount
+// makes a new Stripe price on its first checkout and leaves old subscribers
+// on the price they bought.
+const PLANS = {
+  monthly: { amount: 700,  interval: 'month', name: 'NTK News, monthly' },
+  yearly:  { amount: 7000, interval: 'year',  name: 'NTK News, yearly' }
+};
+const ACTIVE = ['active', 'trialing', 'past_due'];
+
+const EMAIL_RE = /^[^\s@]{1,64}@[^\s@]{1,190}\.[^\s@]{2,}$/;
+const SESSION_RE = /^cs_(test|live)_[A-Za-z0-9]{10,}$/;
+const CUSTOMER_RE = /^cus_[A-Za-z0-9]{6,}$/;
+
+function json(status, body) {
+  return {
+    statusCode: status,
+    headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' },
+    body: JSON.stringify(body)
+  };
+}
+
+function key() { return process.env.STRIPE_SECRET_KEY || ''; }
+function enabled() { return !!key() && (process.env.NTK_PAYWALL || '').toLowerCase() !== 'off'; }
+
+// Stripe takes form encoding with bracketed keys: a[b][c]=v.
+function encode(obj, prefix, out) {
+  out = out || [];
+  Object.keys(obj).forEach(function (k) {
+    const v = obj[k];
+    if (v === undefined || v === null) return;
+    const name = prefix ? prefix + '[' + k + ']' : k;
+    if (typeof v === 'object') encode(v, name, out);
+    else out.push(encodeURIComponent(name) + '=' + encodeURIComponent(String(v)));
+  });
+  return out.join('&');
+}
+
+async function stripe(method, path, params) {
+  const qs = params ? encode(params) : '';
+  const url = STRIPE + path + (method === 'GET' && qs ? (path.includes('?') ? '&' : '?') + qs : '');
+  const res = await fetch(url, {
+    method,
+    headers: {
+      Authorization: 'Bearer ' + key(),
+      'Content-Type': 'application/x-www-form-urlencoded',
+      'Stripe-Version': '2024-06-20'
+    },
+    body: method === 'GET' ? undefined : qs
+  });
+  const data = await res.json();
+  if (!res.ok) {
+    const err = new Error((data.error && data.error.message) || ('Stripe ' + res.status));
+    err.status = res.status;
+    throw err;
+  }
+  return data;
+}
+
+// The price for a plan, made on first use and found by lookup key after.
+async function priceFor(planId) {
+  const plan = PLANS[planId];
+  const lookup = 'ntk_' + planId + '_' + plan.amount;
+  const found = await stripe('GET', '/prices', { 'lookup_keys[0]': lookup, active: 'true', limit: 1 });
+  if (found.data && found.data.length) return found.data[0].id;
+  const made = await stripe('POST', '/prices', {
+    currency: 'usd',
+    unit_amount: plan.amount,
+    recurring: { interval: plan.interval },
+    product_data: { name: plan.name },
+    lookup_key: lookup
+  });
+  return made.id;
+}
+
+// The site this request came in on, so a deploy preview's checkout returns
+// to the deploy preview and production's to production.
+function origin(event) {
+  const h = event.headers || {};
+  const host = (h['x-forwarded-host'] || h.host || '').toLowerCase();
+  const ok = host === 'ntknews.org' || host === 'www.ntknews.org' ||
+    /^[a-z0-9-]+(--[a-z0-9-]+)?\.netlify\.app$/.test(host) ||
+    /^(localhost|127\.0\.0\.1)(:\d+)?$/.test(host);
+  if (!ok) return 'https://ntknews.org';
+  const proto = /^(localhost|127\.)/.test(host) ? (h['x-forwarded-proto'] || 'http') : 'https';
+  return proto + '://' + host;
+}
+
+async function anyActive(customerId) {
+  const subs = await stripe('GET', '/subscriptions', { customer: customerId, status: 'all', limit: 10 });
+  const live = (subs.data || []).filter(function (s) { return ACTIVE.indexOf(s.status) !== -1; });
+  if (!live.length) return null;
+  const s = live[0];
+  const price = s.items && s.items.data && s.items.data[0] && s.items.data[0].price;
+  return { plan: price && price.recurring && price.recurring.interval === 'year' ? 'yearly' : 'monthly' };
+}
+
+exports.handler = async function (event) {
+  const q = event.queryStringParameters || {};
+
+  if (event.httpMethod === 'GET' && q.config) {
+    const k = key();
+    return json(200, {
+      enabled: enabled(),
+      mode: k.indexOf('sk_live_') === 0 ? 'live' : 'test',
+      portal: process.env.STRIPE_PORTAL_URL || null,
+      plans: { monthly: PLANS.monthly.amount, yearly: PLANS.yearly.amount }
+    });
+  }
+
+  if (!enabled()) return json(503, { error: 'Subscriptions are not open yet.' });
+
+  try {
+    if (event.httpMethod === 'GET' && q.session_id) {
+      if (!SESSION_RE.test(q.session_id)) return json(400, { error: 'Bad session.' });
+      const s = await stripe('GET', '/checkout/sessions/' + q.session_id, { 'expand[0]': 'subscription' });
+      const sub = s.subscription;
+      const active = s.status === 'complete' && sub && ACTIVE.indexOf(sub.status) !== -1;
+      const interval = sub && sub.items && sub.items.data[0] && sub.items.data[0].price.recurring.interval;
+      return json(200, {
+        active: !!active,
+        email: (s.customer_details && s.customer_details.email) || s.customer_email || null,
+        customer: active ? s.customer : null,
+        plan: interval === 'year' ? 'yearly' : 'monthly',
+        amount: s.amount_total,
+        currency: s.currency
+      });
+    }
+
+    if (event.httpMethod === 'GET' && q.customer) {
+      if (!CUSTOMER_RE.test(q.customer)) return json(400, { error: 'Bad customer.' });
+      const hit = await anyActive(q.customer);
+      return json(200, { active: !!hit, plan: hit ? hit.plan : null });
+    }
+
+    if (event.httpMethod === 'POST') {
+      let body = {};
+      try { body = JSON.parse(event.body || '{}'); } catch (e) { return json(400, { error: 'Bad request.' }); }
+      const email = typeof body.email === 'string' ? body.email.trim().toLowerCase() : '';
+      if (email && (email.length > 254 || !EMAIL_RE.test(email))) return json(400, { error: 'That email does not look right.' });
+
+      if (body.action === 'checkout') {
+        if (!PLANS[body.plan]) return json(400, { error: 'Pick monthly or yearly.' });
+        const base = origin(event);
+        const source = String(body.source || '').slice(0, 200);
+        const session = await stripe('POST', '/checkout/sessions', {
+          mode: 'subscription',
+          'line_items[0][price]': await priceFor(body.plan),
+          'line_items[0][quantity]': 1,
+          customer_email: email || undefined,
+          allow_promotion_codes: 'true',
+          success_url: base + '/subscribe/welcome/?session_id={CHECKOUT_SESSION_ID}',
+          cancel_url: base + '/subscribe/?canceled=1',
+          metadata: { plan: body.plan, source: source },
+          subscription_data: { metadata: { plan: body.plan, source: source } }
+        });
+        return json(200, { url: session.url });
+      }
+
+      if (body.action === 'restore') {
+        if (!email) return json(400, { error: 'Enter the email you subscribed with.' });
+        const customers = await stripe('GET', '/customers', { email: email, limit: 10 });
+        for (const c of customers.data || []) {
+          const hit = await anyActive(c.id);
+          // No customer id goes back: an email is not proof of who is asking.
+          if (hit) return json(200, { active: true, plan: hit.plan });
+        }
+        return json(200, { active: false });
+      }
+    }
+
+    return json(400, { error: 'Unknown request.' });
+  } catch (err) {
+    console.error('subscription:', err.message);
+    return json(502, { error: 'The payment service did not answer. Try again in a minute.' });
+  }
+};

@@ -781,6 +781,8 @@ STORY_PAGE_TEMPLATE = """<!DOCTYPE html>
     }}
   }}
 </script>
+<!-- T-0131: email wall and paywall; off wherever no Stripe key is set -->
+<script src="/assets/ntk-access.js" data-gate="story" data-key="{story_key}"></script>
 
 </body>
 </html>
@@ -894,7 +896,7 @@ def build_story_page(story, image_rel_url, image_abs_url, canonical_url, card_ab
         headline_js=jsEsc(headline), lede_js=jsEsc(story.get("lede", "")),
         truth_js=jsEsc(story.get("truth", "")), prob_js=jsEsc(story.get("prob", "")),
         poss_js=jsEsc(story.get("poss", "")), lies_js=jsEsc(story.get("lies", "")),
-        backstory_link=backstory_link)
+        backstory_link=backstory_link, story_key=html_esc(story.get("key", "")))
 
 
 ARCHIVE_TEMPLATE = """<!DOCTYPE html>

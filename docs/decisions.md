@@ -42,6 +42,16 @@ caught-up confidence.
 **Design assumption:** the reader did not read yesterday and will not read
 tomorrow.
 
+**Truths are free; the rest is paid.** Decided 2026-12-03, by the editor
+(T-0131). Today, the digest and every story's Truths stay free. An email
+unlocks Probabilities, Possibilities and Lies on three stories; after that,
+and for all of Backstory, a subscription ($7 a month or $70 a year, both
+undecided and meant to be tested). This partly reverses Goal A's "build it free,
+gate later" (Settled, below): the roadmap's test is whether friends will pay,
+and a wall is the only way to ask. No accounts: Stripe holds the subscriber
+list. Email is for occasional notes and offers, not a daily newsletter. NTK
+stays a page people visit, not an inbox they owe.
+
 ---
 
 ## Editorial

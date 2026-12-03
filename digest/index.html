@@ -34,6 +34,8 @@
   gtag('js', new Date());
   gtag('config', 'G-M7RXKXK3L7');
 </script>
+<!-- T-0131: email wall and paywall; off wherever no Stripe key is set -->
+<script src="/assets/ntk-access.js"></script>
 
 <!-- ============================================================
   ROUTE BOOT — runs before the body paints, so a link to /backstory
@@ -605,6 +607,7 @@
   .bp-hd.obj h1 { font-size: 26px; margin-bottom: 8px; }
   .bp-hd .bp-ms { font-style: italic; font-size: 20px; line-height: 1.35; color: rgba(38,31,35,.85); }
   .bp-hd .bp-by { font: 400 13px 'Overpass', sans-serif; color: rgba(38,31,35,.65); }
+  .bp-wrap > .ntk-gate { margin: 20px; }
   .bp-sec { padding: 22px 20px; border-bottom: 1px solid rgba(38,31,35,.22); font-family: 'Newsreader', serif; }
   .bp-stakes, .bp-ctx { font-size: 16px; line-height: 1.55; }
   .bp-lab { font: 600 13px 'Overpass', sans-serif; margin-bottom: 12px; }
@@ -1115,6 +1118,8 @@
   }
 
   .story-sections { padding: 0 0 80px; }
+  .story-sections > .ntk-gate { margin: 20px; }
+  .story-sections > .ntk-meter { padding: 14px 20px 0; margin: 0; }
 
   .story-section { border-bottom: 1px solid rgba(38,31,35,0.1); }
 
@@ -3682,6 +3687,13 @@ function showBsrPage(rid, oi, opts){
   el.innerHTML = '<div class="bp-wrap">' + (oi != null ? bpObjectHtml(r, oi) : bpRowHtml(r)) + '</div>';
   el.classList.add('active');
   var wrap = el.firstChild; if (wrap) wrap.scrollTop = 0;
+  // T-0131: Backstory is for subscribers. The stakes line stays open as the
+  // preview; an object page keeps only its header.
+  if (window.NTKAccess && wrap) {
+    var bpSecs = Array.prototype.slice.call(wrap.querySelectorAll('.bp-sec:not(.bp-dark)'));
+    var bpAfter = oi != null ? wrap.querySelector('.bp-hd') : bpSecs.shift();
+    NTKAccess.gate(wrap, { kind: 'backstory', key: rid, theme: 'cream', after: bpAfter, hide: bpSecs });
+  }
   document.body.style.overflow = 'hidden';
   BSR_PAGE_OPEN = true;
   BSR_PAGE_ROW = rid;
@@ -4264,6 +4276,7 @@ function openStory(index, opts) {
   document.getElementById('prob-body').innerHTML = stripOuterQuotes(s.prob);
   document.getElementById('poss-body').innerHTML = stripOuterQuotes(s.poss);
   document.getElementById('liesRevealed').innerHTML = stripOuterQuotes(s.lies);
+  if (window.NTKAccess) NTKAccess.gateStory(document.getElementById('storySections'), s.key || s.headline, 'cream');
 
   // Reset sections
   ['sec-truth','sec-prob','sec-poss','sec-lies'].forEach(id => {
@@ -4527,8 +4540,9 @@ function shareStory() {
 
 // ── Subscribe modal ──────────────────────────────────────────────
 function handleSubscribeClick() {
-  document.getElementById('subscribeModal').classList.add('show');
+  // T-0131: the Coming-soon modal gave way to a real page.
   track('subscribe_click', { location: 'header' });
+  location.href = '/subscribe';
 }
 
 function closeSubscribeModal(e) {
