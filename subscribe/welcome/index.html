@@ -39,7 +39,9 @@
   if (!id) { show('Nothing to check.', 'This page opens after a checkout. <a href="/subscribe">See the plans</a>.'); return; }
   NTKAccess.verifySession(id).then(function (d) {
     if (d.active) {
-      show('You are <em>in</em>.', 'Thank you for subscribing. Every story is open in full on this browser, Backstory included. Stripe has emailed your receipt' + (d.email ? ' to ' + d.email.replace(/</g, '') : '') + '.');
+      var receipt = /^cs_preview_/.test(id) ? ' This is the preview, so no payment was taken. <a href="/subscribe?paywall=reset">Start over as a new reader</a>.'
+        : ' Stripe has emailed your receipt' + (d.email ? ' to ' + d.email.replace(/</g, '') : '') + '.';
+      show('You are <em>in</em>.', 'Thank you for subscribing. Every story is open in full on this browser, Backstory included.' + receipt);
     } else {
       show('Not finished yet.', 'Stripe has not confirmed this payment. If you were charged, write to <a href="mailto:max.zimbert@icloud.com">max.zimbert@icloud.com</a> and it will be sorted out.');
     }

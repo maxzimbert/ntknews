@@ -14,6 +14,11 @@
 //   STRIPE_PORTAL_URL   optional: the customer portal login link from Stripe's
 //                       settings, where a subscriber cancels or changes a card.
 //   NTK_PAYWALL         optional: "off" turns the paywall off with a key set.
+//
+// Preview mode: on a deploy preview or branch deploy (a host with "--" in
+// it) or localhost, with no key set, the wall runs on fake answers so the
+// editor can read and click through it before Stripe exists. Checkout skips
+// Stripe and lands on the welcome page. Production hosts never get it.
 
 const STRIPE = 'https://api.stripe.com/v1';
 
@@ -39,7 +44,17 @@ function json(status, body) {
 }
 
 function key() { return process.env.STRIPE_SECRET_KEY || ''; }
-function enabled() { return !!key() && (process.env.NTK_PAYWALL || '').toLowerCase() !== 'off'; }
+function killed() { return (process.env.NTK_PAYWALL || '').toLowerCase() === 'off'; }
+function hostOf(event) {
+  const h = (event && event.headers) || {};
+  return (h['x-forwarded-host'] || h.host || '').toLowerCase();
+}
+function previewHost(event) {
+  const host = hostOf(event);
+  return /^[a-z0-9-]+--[a-z0-9-]+\.netlify\.app$/.test(host) || /^(localhost|127\.0\.0\.1)(:\d+)?$/.test(host);
+}
+function demo(event) { return !key() && !killed() && previewHost(event); }
+function enabled(event) { return !killed() && (!!key() || demo(event)); }
 
 // Stripe takes form encoding with bracketed keys: a[b][c]=v.
 function encode(obj, prefix, out) {
@@ -113,20 +128,40 @@ async function anyActive(customerId) {
   return { plan: price && price.recurring && price.recurring.interval === 'year' ? 'yearly' : 'monthly' };
 }
 
+// Fake answers for preview mode. Nothing here reaches Stripe.
+function preview(event, q) {
+  if (event.httpMethod === 'GET' && q.session_id) {
+    const plan = /yearly/.test(q.session_id) ? 'yearly' : 'monthly';
+    return json(200, { active: true, email: null, customer: 'cus_preview', plan: plan, amount: PLANS[plan].amount, currency: 'usd' });
+  }
+  if (event.httpMethod === 'GET' && q.customer) return json(200, { active: true, plan: 'monthly' });
+  if (event.httpMethod === 'POST') {
+    let body = {};
+    try { body = JSON.parse(event.body || '{}'); } catch (e) { return json(400, { error: 'Bad request.' }); }
+    if (body.action === 'checkout') {
+      if (!PLANS[body.plan]) return json(400, { error: 'Pick monthly or yearly.' });
+      return json(200, { url: origin(event) + '/subscribe/welcome/?session_id=cs_preview_' + body.plan + Date.now() });
+    }
+    if (body.action === 'restore') return json(200, { active: /@/.test(body.email || ''), plan: 'monthly' });
+  }
+  return json(400, { error: 'Unknown request.' });
+}
+
 exports.handler = async function (event) {
   const q = event.queryStringParameters || {};
 
   if (event.httpMethod === 'GET' && q.config) {
     const k = key();
     return json(200, {
-      enabled: enabled(),
-      mode: k.indexOf('sk_live_') === 0 ? 'live' : 'test',
+      enabled: enabled(event),
+      mode: demo(event) ? 'preview' : k.indexOf('sk_live_') === 0 ? 'live' : 'test',
       portal: process.env.STRIPE_PORTAL_URL || null,
       plans: { monthly: PLANS.monthly.amount, yearly: PLANS.yearly.amount }
     });
   }
 
-  if (!enabled()) return json(503, { error: 'Subscriptions are not open yet.' });
+  if (!enabled(event)) return json(503, { error: 'Subscriptions are not open yet.' });
+  if (demo(event)) return preview(event, q);
 
   try {
     if (event.httpMethod === 'GET' && q.session_id) {

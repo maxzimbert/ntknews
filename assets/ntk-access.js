@@ -193,6 +193,8 @@
   function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 
   var TEST_NOTE = '<div class="g-test">Test mode: no card is charged. Pay with 4242 4242 4242 4242, any future date, any three digits.</div>';
+  var PREVIEW_NOTE = '<div class="g-test">Preview: Stripe is not connected, so subscribing skips payment. <a href="?paywall=reset">Start over as a new reader</a>.</div>';
+  function note(cfg) { return cfg.mode === 'preview' ? PREVIEW_NOTE : cfg.mode === 'test' ? TEST_NOTE : ''; }
   var WHAT = '<ul class="g-what">' +
     '<li><strong>Probabilities</strong> <em>what will likely happen next</em></li>' +
     '<li><strong>Possibilities</strong> <em>what could happen, and what would have to go right</em></li>' +
@@ -204,7 +206,7 @@
   }
 
   function emailStep(cfg, kind) {
-    return (cfg.mode === 'test' ? TEST_NOTE : '') +
+    return note(cfg) +
       '<h3>Read the rest of this story free.</h3>' +
       '<p>Truths are free for everyone. Leave your email and the next ' + FREE_STORIES + ' stories are yours in full:</p>' + WHAT +
       '<form class="g-email"><input type="email" name="email" required autocomplete="email" placeholder="you@example.com" aria-label="Your email"><button type="submit">Keep reading</button></form>' +
@@ -218,7 +220,7 @@
     var head = kind === 'backstory'
       ? '<h3>Backstory is for subscribers.</h3><p>Every story NTK runs has a history. Backstory lays it out: where it started, the documents behind it, and how today follows from them.</p>'
       : '<h3>You have read your ' + FREE_STORIES + ' free stories.</h3><p>Truths stay free. Subscribe to read every story in full, with Backstory, the documents and history behind the news.</p>' + WHAT;
-    return (cfg.mode === 'test' ? TEST_NOTE : '') + head +
+    return note(cfg) + head +
       '<div class="g-plans"><button type="button" data-plan="monthly">$7 a month</button><button type="button" data-plan="yearly" class="g-ghost">$70 a year, two months free</button></div>' +
       '<div class="g-err" role="alert"></div>' +
       '<p class="g-fine">Cancel anytime. Payment through Stripe; NTK never sees your card.</p>' +
@@ -343,6 +345,17 @@
   }
 
   ensureGtag();
+
+  // ?paywall=reset forgets this browser's email, meter and subscription, so
+  // a tester can walk the wall again as a new reader.
+  try {
+    var qs = new URLSearchParams(location.search);
+    if (qs.get('paywall') === 'reset') {
+      localStorage.removeItem(ACC_KEY); sessionStorage.removeItem(CFG_KEY);
+      qs.delete('paywall');
+      history.replaceState(null, '', location.pathname + (qs.toString() ? '?' + qs : '') + location.hash);
+    }
+  } catch (e) {}
 
   window.NTKAccess = {
     FREE_STORIES: FREE_STORIES,

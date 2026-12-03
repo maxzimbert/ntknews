@@ -14,7 +14,7 @@ Asked for by the editor 2026-12-03: replace the "Coming soon" subscribe modal wi
 - `netlify/functions/subscription.js` talks to Stripe over its REST API, with no SDK and no database. It creates Checkout sessions (prices made on first use under lookup key `ntk_<plan>_<amount>`), confirms a returning session, rechecks a customer, and restores access by email.
 - `subscribe/welcome/` is where Checkout returns. It confirms the session server-side before it opens the browser.
 - Emails go to Netlify Forms, form `ntk-email` (declared hidden in `subscribe/index.html`).
-- The wall turns on only where `STRIPE_SECRET_KEY` is set for that deploy context, and fails open. Production has no key, so merging changes nothing for readers except the Subscribe button, which now opens `/subscribe` ("Subscriptions are not open yet").
+- The wall turns on only where `STRIPE_SECRET_KEY` is set for that deploy context, and fails open. One exception, added 2026-12-03 so the editor could read it before Stripe existed: a deploy preview or branch deploy with no key runs the wall in **preview mode**, on fake answers, and checkout skips straight to the welcome page. `?paywall=reset` on any page forgets the browser's email, meter and subscription. Production has no key, so merging changes nothing for readers except the Subscribe button, which now opens `/subscribe` ("Subscriptions are not open yet").
 - Backfilled into the 5 story pages of `digest/2026-11-30/` and 238 existing `backstory/**` pages. Older editions stay open.
 
 Tested 2026-12-03 against a local server with Stripe faked: email wall → meter → paywall → checkout → welcome → open, Backstory gated in-app and static, and the no-key mode with nothing gated. **Not tested against real Stripe.** The editor has no Stripe account yet.
@@ -54,6 +54,16 @@ const bad = m => { console.log('bad: ' + m); process.exit(1); };
   if (JSON.parse(r.body).enabled !== false) bad('paywall on with no key: production would wall readers');
   r = await h({ httpMethod: 'POST', queryStringParameters: {}, body: '{"action":"checkout","plan":"monthly"}' });
   if (r.statusCode !== 503) bad('checkout ran with no key');
+  // Preview mode: deploy previews wall readers on fake answers; production hosts never do.
+  for (const host of ['ntknews.org', 'www.ntknews.org', 'rainbow-sherbet-b2f0e9.netlify.app']) {
+    r = await h({ httpMethod: 'GET', queryStringParameters: { config: '1' }, headers: { host } });
+    if (JSON.parse(r.body).enabled !== false) bad('preview mode reached production host ' + host);
+  }
+  const pv = { host: 'deploy-preview-1--rainbow-sherbet-b2f0e9.netlify.app' };
+  r = await h({ httpMethod: 'GET', queryStringParameters: { config: '1' }, headers: pv });
+  if (JSON.parse(r.body).mode !== 'preview') bad('deploy preview without a key is not in preview mode');
+  r = await h({ httpMethod: 'POST', queryStringParameters: {}, headers: pv, body: '{"action":"checkout","plan":"yearly"}' });
+  if (!/^https:\/\/deploy-preview-1--[^/]+\/subscribe\/welcome\/\?session_id=cs_preview_yearly/.test(JSON.parse(r.body).url)) bad('preview checkout does not skip to welcome');
   process.env.STRIPE_SECRET_KEY = 'sk_test_x';
   const seen = [];
   global.fetch = async (u, o) => { seen.push(decodeURIComponent(o.body || '')); const s = String(u);
