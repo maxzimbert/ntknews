@@ -6,6 +6,8 @@
 //   GET  ?customer=cus_...    is this customer still subscribed
 //   POST {action:'checkout', plan, email?, source?}   start a Checkout session
 //   POST {action:'restore', email}                    does this email hold a subscription
+//   POST {action:'prefs', customer|email, hour, tz}   when the daily email arrives
+//                                                     (kept as metadata on the Stripe customer)
 //
 // Environment (Netlify, scoped by deploy context):
 //   STRIPE_SECRET_KEY   sk_test_... on deploy previews and branch deploys,
@@ -128,6 +130,14 @@ async function anyActive(customerId) {
   return { plan: price && price.recurring && price.recurring.interval === 'year' ? 'yearly' : 'monthly' };
 }
 
+// The daily email's arrival: a whole hour 0-23 in an IANA time zone.
+function badPrefs(body) {
+  const hour = Number(body.hour);
+  if (!Number.isInteger(hour) || hour < 0 || hour > 23) return 'Pick an hour.';
+  if (typeof body.tz !== 'string' || !/^[A-Za-z_]+(\/[A-Za-z0-9_+-]+){0,2}$/.test(body.tz) || body.tz.length > 64) return 'Unknown time zone.';
+  return null;
+}
+
 // Fake answers for preview mode. Nothing here reaches Stripe.
 function preview(event, q) {
   if (event.httpMethod === 'GET' && q.session_id) {
@@ -143,6 +153,10 @@ function preview(event, q) {
       return json(200, { url: origin(event) + '/subscribe/welcome/?session_id=cs_preview_' + body.plan + Date.now() });
     }
     if (body.action === 'restore') return json(200, { active: /@/.test(body.email || ''), plan: 'monthly' });
+    if (body.action === 'prefs') {
+      const bad = badPrefs(body);
+      return bad ? json(400, { error: bad }) : json(200, { saved: true });
+    }
   }
   return json(400, { error: 'Unknown request.' });
 }
@@ -219,6 +233,21 @@ exports.handler = async function (event) {
           if (hit) return json(200, { active: true, plan: hit.plan });
         }
         return json(200, { active: false });
+      }
+
+      if (body.action === 'prefs') {
+        const bad = badPrefs(body);
+        if (bad) return json(400, { error: bad });
+        let ids = [];
+        if (typeof body.customer === 'string' && CUSTOMER_RE.test(body.customer)) ids = [body.customer];
+        else if (email) ids = ((await stripe('GET', '/customers', { email: email, limit: 10 })).data || []).map(function (c) { return c.id; });
+        let saved = 0;
+        for (const id of ids) {
+          if (!(await anyActive(id))) continue;
+          await stripe('POST', '/customers/' + id, { metadata: { email_hour: String(Number(body.hour)), email_tz: body.tz } });
+          saved++;
+        }
+        return saved ? json(200, { saved: true }) : json(404, { error: 'No subscription found for this browser.' });
       }
     }
 

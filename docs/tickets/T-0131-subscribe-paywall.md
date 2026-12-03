@@ -1,6 +1,6 @@
 ---
 id: T-0131
-title: Truths are free, the rest of a story and all of Backstory are behind an email wall and a Stripe subscription
+title: Truths are free; the rest of every story and all of Backstory are for Stripe subscribers
 status: BUILT
 tags: [digest, feature]
 anchor: assets/ntk-access.js
@@ -8,16 +8,19 @@ anchor: assets/ntk-access.js
 
 ## What
 
-Asked for by the editor 2026-12-03: replace the "Coming soon" subscribe modal with a real `/subscribe` page, $7 a month or $70 a year, and an NYT-style wall. Truths, Today and the digest stay free. Leaving an email unlocks Probabilities, Possibilities and Lies on `FREE_STORIES` (3) stories. After that, and for every Backstory page, the reader has to subscribe.
+Asked for by the editor 2026-12-03: replace the "Coming soon" subscribe modal with a real `/subscribe` page, $7 a month or $70 a year, and a paywall. Truths, Today and the digest stay free. Probabilities, Possibilities and Lies keep their header and opening line for everyone; touching one unfurls the subscribe card inside it. Backstory pages keep their stakes line and the rest is for subscribers.
 
-- `assets/ntk-access.js` is one shared script for the wall, the meter, checkout, restore and GA events (`email_wall_view`, `sign_up`, `free_story_used`, `paywall_view`, `begin_checkout`, `purchase`, `subscription_restore`). It runs in the app (`openStory`, `showBsrPage`), on story permalinks (`build_digest.py` template), on Backstory pages (`build_backstory_pages.py` template) and on `/subscribe`. It also loads GA on pages that lacked it. Before this, measured 2026-12-03, only `digest/index.html` carried gtag, so a friend arriving from a shared link was never counted.
-- `netlify/functions/subscription.js` talks to Stripe over its REST API, with no SDK and no database. It creates Checkout sessions (prices made on first use under lookup key `ntk_<plan>_<amount>`), confirms a returning session, rechecks a customer, and restores access by email.
+The first version had an email wall (an email unlocked three stories). The editor cut it the same day: "I don't want emails I want subs, which comes with emails." The unfurling teaser replaced a card that sat open under Truths, after a look at paywall research (decks and ledes as teasers help; keep the offer next to where the text stops).
+
+- `assets/ntk-access.js` is one shared script for the teasers, the subscribe card, checkout, restore and GA events (`paywall_view` with the section touched, `begin_checkout`, `purchase`, `subscription_restore`, `email_time_set`). It runs in the app (`openStory`, `showBsrPage`), on story permalinks (`build_digest.py` template), on Backstory pages (`build_backstory_pages.py` template) and on `/subscribe`. It also loads GA on pages that lacked it. Before this, measured 2026-12-03, only `digest/index.html` carried gtag, so a friend arriving from a shared link was never counted.
+- `netlify/functions/subscription.js` talks to Stripe over its REST API, with no SDK and no database. It creates Checkout sessions (prices made on first use under lookup key `ntk_<plan>_<amount>`), confirms a returning session, rechecks a customer, restores access by email, and stores the daily email's hour and time zone as metadata on the Stripe customer (`email_hour`, `email_tz`).
+- `/me` has an **Email arrival** setting for subscribers that writes that hour.
+- **The daily email itself is not built.** `/subscribe`'s FAQ promises one digest a day. Nothing sends it yet: that needs an email provider and a scheduled job that reads `email_hour` from Stripe.
 - `subscribe/welcome/` is where Checkout returns. It confirms the session server-side before it opens the browser.
-- Emails go to Netlify Forms, form `ntk-email` (declared hidden in `subscribe/index.html`).
-- The wall turns on only where `STRIPE_SECRET_KEY` is set for that deploy context, and fails open. One exception, added 2026-12-03 so the editor could read it before Stripe existed: a deploy preview or branch deploy with no key runs the wall in **preview mode**, on fake answers, and checkout skips straight to the welcome page. `?paywall=reset` on any page forgets the browser's email, meter and subscription. Production has no key, so merging changes nothing for readers except the Subscribe button, which now opens `/subscribe` ("Subscriptions are not open yet").
+- The wall turns on only where `STRIPE_SECRET_KEY` is set for that deploy context, and fails open. One exception: a deploy preview or branch deploy with no key runs the wall in **preview mode**, on fake answers, and checkout skips straight to the welcome page. `?paywall=reset` on any page forgets the browser's subscription. Production hosts never get preview mode, so merging changes nothing for readers except the Subscribe button, which now opens `/subscribe` ("Subscriptions are not open yet").
 - Backfilled into the 5 story pages of `digest/2026-11-30/` and 238 existing `backstory/**` pages. Older editions stay open.
 
-Tested 2026-12-03 against a local server with Stripe faked: email wall → meter → paywall → checkout → welcome → open, Backstory gated in-app and static, and the no-key mode with nothing gated. **Not tested against real Stripe.** The editor has no Stripe account yet.
+Tested 2026-12-03 against a local server with Stripe faked, in both test and preview modes: teasers and unfurl on permalinks and in the app (including reopening a second story), Backstory gated in-app and static, checkout to welcome, the /me setting, and the no-key production mode with nothing gated. **Not tested against real Stripe.** The editor has no Stripe account yet.
 
 ## Why
 
@@ -42,7 +45,8 @@ grep -q 'src="/assets/ntk-access.js" data-gate="story"' ntk-pulse/build_digest.p
 grep -q 'src="/assets/ntk-access.js" data-gate="backstory"' editorial/build_backstory_pages.py
 grep -q 'NTKAccess.gateStory(document.getElementById(.storySections.)' digest/index.html
 grep -q "NTKAccess.gate(wrap, { kind: 'backstory'" digest/index.html
-grep -q '<form name="ntk-email" netlify' subscribe/index.html
+grep -q "action === 'prefs'" netlify/functions/subscription.js
+grep -q 'id="profileEmail"' digest/index.html
 cat > /tmp/t0131check.js <<'JS'
 const path = require('path');
 const fn = path.resolve('netlify/functions/subscription.js');
@@ -83,7 +87,8 @@ node /tmp/t0131check.js | grep -qx ok || { node /tmp/t0131check.js; exit 1; }
 # The page's prices are copy; they must match PLANS.
 grep -q 'Subscribe for \$7 a month' subscribe/index.html
 grep -q 'Subscribe for \$70 a year' subscribe/index.html
-grep -q "data-plan=\"monthly\">\$7 a month" assets/ntk-access.js
+grep -q 'data-plan="monthly">Subscribe for \$7 a month' assets/ntk-access.js
+grep -q 'data-plan="yearly" class="g-ghost">\$70 a year' assets/ntk-access.js
 ```
 
 Manual, before VERIFIED: the editor sets a `sk_test_` key on deploy previews, completes one checkout with 4242 4242 4242 4242, and sees the subscription in Stripe's test dashboard and the email in Netlify Forms.

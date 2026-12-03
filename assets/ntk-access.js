@@ -1,13 +1,15 @@
-/* NTK access: the email wall and the paywall (T-0131).
+/* NTK access: the paywall (T-0131).
  *
- * Truths are free to everyone. Probabilities, Possibilities and Lies are
- * free for FREE_STORIES stories once a reader leaves an email, then need a
- * subscription. Backstory needs a subscription.
+ * Truths are free to everyone. Probabilities, Possibilities and Lies show
+ * their header and opening line to everyone; the rest is for subscribers,
+ * and touching a locked section unfurls the subscribe card inside it.
+ * Backstory pages keep their stakes line open and the rest for subscribers.
+ * There is no email step: the editor wants subscriptions, which bring email.
  *
  * The paywall is on only where the server says so: /.netlify/functions/
  * subscription?config=1 reports enabled when a Stripe key is set for that
- * deploy context. No key (production today) means no wall, and any failure
- * to reach the function means no wall. The story text is in the page either
+ * deploy context, or in preview mode on a deploy preview. Any failure to
+ * reach the function means no wall. The story text is in the page either
  * way; this is a polite wall, not a lock.
  *
  * Used by digest/index.html, the story permalinks (ntk-pulse/build_digest.py),
@@ -17,12 +19,12 @@
   'use strict';
   if (window.NTKAccess) return;
 
-  var FREE_STORIES = 3;
   var API = '/.netlify/functions/subscription';
   var GA_ID = 'G-M7RXKXK3L7';
   var ACC_KEY = 'ntk_access';
   var CFG_KEY = 'ntk_paywall_cfg';
   var RECHECK_MS = 3 * 24 * 3600 * 1000;
+  var SECTION_NAMES = { 'sec-2': 'Probabilities', 'sec-3': 'Possibilities', 'sec-4': 'Lies' };
 
   // ── storage, every read and write guarded ─────────────────────────
   function load(k, store) {
@@ -33,8 +35,7 @@
   }
   function state() {
     var s = load(ACC_KEY) || {};
-    s.tier = s.tier || 'anon';           // anon | email | sub
-    s.unlocked = s.unlocked || [];       // story keys opened with the email meter
+    s.tier = s.tier === 'sub' ? 'sub' : 'anon';
     return s;
   }
   function setState(s) { save(ACC_KEY, s); }
@@ -84,8 +85,8 @@
     return cfgPromise;
   }
 
-  // A subscriber is rechecked every few days, quietly; a lapsed one drops
-  // back to the email tier with the meter spent.
+  // A subscriber is rechecked every few days, quietly. A lapsed one is
+  // locked out again.
   function recheck() {
     var s = state();
     if (s.tier !== 'sub' || (s.checked && Date.now() - s.checked < RECHECK_MS)) return;
@@ -95,31 +96,16 @@
     q.then(function (d) {
       var now = state();
       if (d.active) { now.checked = Date.now(); now.plan = d.plan || now.plan; }
-      else { now.tier = 'email'; now.lapsed = true; delete now.customer; }
+      else { now.tier = 'anon'; delete now.customer; }
       setState(now);
     }).catch(function () {});
   }
 
   // ── actions ───────────────────────────────────────────────────────
-  function giveEmail(email, source) {
-    var s = state();
-    s.email = email;
-    if (s.tier === 'anon') s.tier = 'email';
-    setState(s);
-    track('sign_up', { method: 'email', source: source || '' });
-    // Netlify Forms keeps the list (Forms tab in the Netlify dashboard).
-    var body = 'form-name=ntk-email&email=' + encodeURIComponent(email) +
-      '&source=' + encodeURIComponent(source || '') +
-      '&page=' + encodeURIComponent(location.pathname);
-    return fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: body })
-      .catch(function () {});
-  }
-
   function checkout(plan, source) {
-    var s = state();
     var value = plan === 'yearly' ? 70 : 7;
     track('begin_checkout', { currency: 'USD', value: value, items: [{ item_id: plan, item_name: 'NTK ' + plan, price: value }], source: source || '' });
-    return api('POST', '', { action: 'checkout', plan: plan, email: s.email || undefined, source: source || location.pathname })
+    return api('POST', '', { action: 'checkout', plan: plan, source: source || location.pathname })
       .then(function (d) { location.href = d.url; return d; });
   }
 
@@ -153,33 +139,53 @@
     });
   }
 
-  // ── the gate ──────────────────────────────────────────────────────
+  // The daily email's arrival hour, kept on the subscriber's Stripe record.
+  function savePrefs(prefs) {
+    var s = state();
+    return api('POST', '', { action: 'prefs', customer: s.customer || undefined,
+      email: s.customer ? undefined : s.email, hour: prefs.hour, tz: prefs.tz }).then(function (d) {
+      var now = state(); now.emailHour = prefs.hour; now.tz = prefs.tz; setState(now);
+      track('email_time_set', { hour: prefs.hour });
+      return d;
+    });
+  }
+
+  // ── styles ────────────────────────────────────────────────────────
   var CSS = [
     '.ntk-gate{--g-ink:#261F23;--g-soft:rgba(38,31,35,.68);--g-rule:rgba(38,31,35,.2);--g-btn:#261F23;--g-btn-ink:#EAD9C5;--g-field:#fff;',
-    ' margin:8px 0 28px;padding:26px 22px;border:1px solid var(--g-rule);border-radius:3px;color:var(--g-ink);font-family:Newsreader,Georgia,serif;text-align:left;}',
+    ' padding:22px 20px;border:1px solid var(--g-rule);border-radius:3px;color:var(--g-ink);font-family:Newsreader,Georgia,serif;text-align:left;}',
     '.ntk-gate.dark{--g-ink:#EAD9C5;--g-soft:rgba(234,217,197,.68);--g-rule:rgba(234,217,197,.2);--g-btn:#01B2A7;--g-btn-ink:#261F23;--g-field:rgba(234,217,197,.06);}',
-    '.ntk-gate h3{font-family:Newsreader,Georgia,serif;font-weight:600;font-size:20px;line-height:1.3;margin:0 0 10px;letter-spacing:0;}',
-    '.ntk-gate p{font-size:16px;line-height:1.5;margin:0 0 16px;color:var(--g-soft);}',
-    '.ntk-gate .g-what{list-style:none;padding:0;margin:0 0 18px;font-size:16px;line-height:1.5;}',
-    '.ntk-gate .g-what li{padding:6px 0;border-top:1px solid var(--g-rule);}',
-    '.ntk-gate .g-what li:first-child{border-top:none;}',
-    '.ntk-gate .g-what em{color:var(--g-soft);}',
-    '.ntk-gate form{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px;}',
+    '.ntk-gate h3{font-family:Newsreader,Georgia,serif;font-weight:600;font-size:20px;line-height:1.3;margin:0 0 8px;letter-spacing:0;font-style:normal;}',
+    '.ntk-gate p{font-size:16px;line-height:1.5;margin:0 0 16px;color:var(--g-soft);font-style:normal;}',
+    '.ntk-gate form{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 0;}',
     '.ntk-gate input[type=email]{flex:1 1 200px;min-width:0;font:16px Newsreader,Georgia,serif;padding:11px 12px;border:1px solid var(--g-rule);border-radius:3px;background:var(--g-field);color:var(--g-ink);}',
     '.ntk-gate button{font-family:Overpass,system-ui,sans-serif;font-size:13px;font-weight:700;letter-spacing:0;border:none;border-radius:999px;padding:12px 20px;background:var(--g-btn);color:var(--g-btn-ink);cursor:pointer;}',
     '.ntk-gate button.g-ghost{background:transparent;color:var(--g-ink);border:1px solid var(--g-rule);}',
     '.ntk-gate button[disabled]{opacity:.55;cursor:default;}',
     '.ntk-gate .g-plans{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px;}',
     '.ntk-gate .g-plans button{flex:1 1 160px;}',
-    '.ntk-gate .g-fine{font-family:Overpass,system-ui,sans-serif;font-size:13px;line-height:1.5;color:var(--g-soft);margin:0 0 6px;}',
+    '.ntk-gate .g-fine{font-family:Overpass,system-ui,sans-serif;font-size:13px;line-height:1.5;color:var(--g-soft);margin:0;}',
     '.ntk-gate .g-links{font-family:Overpass,system-ui,sans-serif;font-size:13px;margin:12px 0 0;display:flex;gap:16px;flex-wrap:wrap;}',
     '.ntk-gate .g-links a,.ntk-gate .g-links button.g-link{color:var(--g-ink);text-decoration:underline;text-underline-offset:3px;background:none;border:none;padding:0;font:inherit;font-weight:400;cursor:pointer;border-radius:0;}',
-    '.ntk-gate .g-err{font-family:Overpass,system-ui,sans-serif;font-size:13px;color:#DC6550;margin:0 0 10px;min-height:0;}',
-    '.ntk-gate .g-test{font-family:Overpass,system-ui,sans-serif;font-size:13px;line-height:1.5;border:1px dashed var(--g-rule);border-radius:3px;padding:8px 10px;margin:0 0 16px;color:var(--g-soft);}',
-    '.ntk-meter{font-family:Overpass,system-ui,sans-serif;font-size:13px;color:rgba(38,31,35,.6);margin:0 0 18px;}',
-    '.ntk-meter.dark{color:rgba(234,217,197,.6);}',
-    '.ntk-meter a{color:inherit;}',
-    '[data-ntk-hidden],.ntk-gate [hidden]{display:none !important;}'
+    '.ntk-gate .g-err{font-family:Overpass,system-ui,sans-serif;font-size:13px;color:#DC6550;margin:0 0 8px;}',
+    '.ntk-gate .g-err:empty{display:none;}',
+    '.ntk-gate .g-test{font-family:Overpass,system-ui,sans-serif;font-size:13px;line-height:1.5;border:1px dashed var(--g-rule);border-radius:3px;padding:8px 10px;margin:0 0 14px;color:var(--g-soft);}',
+    '.ntk-gate .g-test a{color:inherit;}',
+    // A locked section: its opening line, a fade, and a prompt that unfurls the card.
+    '.ntk-teaser{cursor:pointer;}',
+    '.ntk-teaser .t-lede{position:relative;max-height:5.2em;overflow:hidden;}',
+    '.ntk-teaser .t-lede::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2.2em;background:linear-gradient(to bottom,rgba(255,255,255,0),var(--ntk-fade,#fff));}',
+    '.ntk-teaser .t-lede p{margin:0 0 .6em;}',
+    '.lies-section .ntk-teaser{--ntk-fade:#FDF8F7;}',
+    '.ntk-teaser .t-more{display:inline-flex;align-items:center;gap:6px;font-family:Overpass,system-ui,sans-serif;font-size:13px;font-weight:700;color:#016D66;background:none;border:none;padding:6px 0;cursor:pointer;}',
+    '.ntk-teaser .t-more::after{content:"\\25BE";transition:transform .2s ease;}',
+    '.ntk-teaser.open .t-more::after{transform:rotate(180deg);}',
+    '.ntk-teaser .t-card{display:grid;grid-template-rows:0fr;transition:grid-template-rows .28s ease;}',
+    '.ntk-teaser.open .t-card{grid-template-rows:1fr;}',
+    '.ntk-teaser .t-card > div{overflow:hidden;min-height:0;}',
+    '.ntk-teaser .t-card .ntk-gate{margin:10px 0 4px;cursor:default;}',
+    '[data-ntk-hidden],.ntk-gate [hidden]{display:none !important;}',
+    '@media (prefers-reduced-motion:reduce){.ntk-teaser .t-card,.ntk-teaser .t-more::after{transition:none;}}'
   ].join('\n');
 
   function injectCss() {
@@ -190,152 +196,168 @@
     document.head.appendChild(st);
   }
 
-  function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
-
+  // ── the subscribe card ────────────────────────────────────────────
   var TEST_NOTE = '<div class="g-test">Test mode: no card is charged. Pay with 4242 4242 4242 4242, any future date, any three digits.</div>';
   var PREVIEW_NOTE = '<div class="g-test">Preview: Stripe is not connected, so subscribing skips payment. <a href="?paywall=reset">Start over as a new reader</a>.</div>';
   function note(cfg) { return cfg.mode === 'preview' ? PREVIEW_NOTE : cfg.mode === 'test' ? TEST_NOTE : ''; }
-  var WHAT = '<ul class="g-what">' +
-    '<li><strong>Probabilities</strong> <em>what will likely happen next</em></li>' +
-    '<li><strong>Possibilities</strong> <em>what could happen, and what would have to go right</em></li>' +
-    '<li><strong>Lies</strong> <em>the claims being spun, checked against the record</em></li>' +
-    '</ul>';
 
-  function restoreHtml() {
-    return '<form class="g-restore" hidden><input type="email" name="email" required autocomplete="email" placeholder="The email you subscribed with" aria-label="Email you subscribed with"><button type="submit" class="g-ghost">Restore</button></form>';
-  }
+  // Each section's line is the landing page's description of it (index.html, The NTK Method).
+  var LEADS = {
+    Probabilities: 'What will most likely happen next, read from precedent. A forecast that shows its reasoning.',
+    Possibilities: 'What could happen, even if it is less likely. The outcome that would surprise a pundit but not a historian.',
+    Lies: 'Not claims we disagree with. Claims that can be shown false, named, sourced and traced.',
+    backstory: 'Every story NTK runs has a history. Backstory lays it out: where it started, the documents behind it, and how today follows from them.'
+  };
 
-  function emailStep(cfg, kind) {
+  function cardHtml(cfg, what) {
+    var head = what === 'backstory' ? 'Backstory is for subscribers.' : what + ' is for subscribers.';
     return note(cfg) +
-      '<h3>Read the rest of this story free.</h3>' +
-      '<p>Truths are free for everyone. Leave your email and the next ' + FREE_STORIES + ' stories are yours in full:</p>' + WHAT +
-      '<form class="g-email"><input type="email" name="email" required autocomplete="email" placeholder="you@example.com" aria-label="Your email"><button type="submit">Keep reading</button></form>' +
+      '<h3>' + head + '</h3>' +
+      '<p>' + (LEADS[what] || '') + ' Subscribers read every story in full, with Backstory.</p>' +
+      '<div class="g-plans"><button type="button" data-plan="monthly">Subscribe for $7 a month</button><button type="button" data-plan="yearly" class="g-ghost">$70 a year</button></div>' +
       '<div class="g-err" role="alert"></div>' +
-      '<p class="g-fine">We will send occasional notes and offers from NTK. Not a daily newsletter. Unsubscribe anytime.</p>' +
-      '<div class="g-links"><a href="/subscribe">Subscribe for $7 a month</a><button type="button" class="g-link g-show-restore">Already subscribed?</button></div>' +
-      restoreHtml();
-  }
-
-  function payStep(cfg, kind) {
-    var head = kind === 'backstory'
-      ? '<h3>Backstory is for subscribers.</h3><p>Every story NTK runs has a history. Backstory lays it out: where it started, the documents behind it, and how today follows from them.</p>'
-      : '<h3>You have read your ' + FREE_STORIES + ' free stories.</h3><p>Truths stay free. Subscribe to read every story in full, with Backstory, the documents and history behind the news.</p>' + WHAT;
-    return note(cfg) + head +
-      '<div class="g-plans"><button type="button" data-plan="monthly">$7 a month</button><button type="button" data-plan="yearly" class="g-ghost">$70 a year, two months free</button></div>' +
-      '<div class="g-err" role="alert"></div>' +
-      '<p class="g-fine">Cancel anytime. Payment through Stripe; NTK never sees your card.</p>' +
+      '<p class="g-fine">Cancel anytime. Secure payment through Stripe.</p>' +
       '<div class="g-links"><a href="/subscribe">Plans and questions</a><button type="button" class="g-link g-show-restore">Already subscribed?</button></div>' +
-      restoreHtml();
+      '<form class="g-restore" hidden><input type="email" name="email" required autocomplete="email" placeholder="The email you subscribed with" aria-label="Email you subscribed with"><button type="submit" class="g-ghost">Restore</button></form>';
   }
 
-  // Can this reader see it, and does seeing it spend a free story?
-  function decide(kind, key) {
-    var s = state();
-    if (s.tier === 'sub') return { open: true };
-    if (kind === 'backstory') return { open: false, step: 'pay' };
-    if (s.tier === 'anon') return { open: false, step: 'email' };
-    if (key && s.unlocked.indexOf(key) !== -1) return { open: true, metered: true };
-    if (!s.lapsed && s.unlocked.length < FREE_STORIES) return { open: true, metered: true, spend: key };
-    return { open: false, step: 'pay' };
+  function makeCard(cfg, what, dark, onOpen) {
+    var g = document.createElement('div');
+    g.className = 'ntk-gate' + (dark ? ' dark' : '');
+    g.innerHTML = cardHtml(cfg, what);
+    var err = g.querySelector('.g-err');
+    function fail(e) { err.textContent = e.message || String(e); }
+    var source = what + ':' + location.pathname;
+    var plans = Array.prototype.slice.call(g.querySelectorAll('[data-plan]'));
+    plans.forEach(function (b) {
+      b.addEventListener('click', function () {
+        plans.forEach(function (x) { x.disabled = true; });
+        checkout(b.getAttribute('data-plan'), source).catch(function (e2) {
+          plans.forEach(function (x) { x.disabled = false; });
+          fail(e2);
+        });
+      });
+    });
+    var show = g.querySelector('.g-show-restore'), rf = g.querySelector('.g-restore');
+    show.addEventListener('click', function () { rf.hidden = false; rf.email.focus(); });
+    rf.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var btn = rf.querySelector('button'); btn.disabled = true;
+      restore(rf.email.value.trim()).then(function (d) {
+        if (d.active) onOpen();
+        else { btn.disabled = false; fail('No subscription under that email. Check the address on your Stripe receipt.'); }
+      }).catch(function (e2) { btn.disabled = false; fail(e2); });
+    });
+    // Clicks inside the card never fold it back up.
+    g.addEventListener('click', function (e) { e.stopPropagation(); });
+    return g;
   }
 
-  function clear(container) {
-    (container._ntkHidden || []).forEach(function (el) { el.removeAttribute('data-ntk-hidden'); });
-    container._ntkHidden = [];
-    Array.prototype.forEach.call(container.querySelectorAll('.ntk-gate,.ntk-meter'), function (el) { el.remove(); });
+  // ── stories ───────────────────────────────────────────────────────
+  // Each locked section keeps its header and its opening line. Everything
+  // else in its body is hidden, and a teaser sits in its place. Touching the
+  // section, in the app or on a permalink, unfurls the card.
+  function unlockStory(sections) {
+    (sections._ntkHidden || []).forEach(function (el) { el.removeAttribute('data-ntk-hidden'); });
+    sections._ntkHidden = [];
+    Array.prototype.forEach.call(sections.querySelectorAll('.ntk-teaser'), function (el) { el.remove(); });
+    Array.prototype.forEach.call(sections.querySelectorAll('.section-header'), function (h) { h._ntkUnfurl = null; });
   }
 
-  // gate(container, { kind: 'story'|'backstory', key, theme: 'cream'|'dark',
-  //                   after: element to place the gate after, hide: [elements] })
-  // Resolves true when the content is open.
-  function gate(container, opts) {
-    if (!container) return Promise.resolve(true);
-    clear(container);
+  function gateStory(sections, key, theme) {
+    if (!sections) return Promise.resolve(true);
+    unlockStory(sections);
     return config().then(function (cfg) {
+      unlockStory(sections);
       if (!cfg.enabled) return true;
-      injectCss();
       recheck();
-      clear(container);
-      var d = decide(opts.kind, opts.key);
-      var dark = opts.theme === 'dark';
-      if (d.open) {
-        if (d.spend) {
-          var s = state(); s.unlocked.push(d.spend); setState(s);
-          track('free_story_used', { n: s.unlocked.length, story: opts.key || '' });
-        }
-        if (d.metered && opts.after) {
-          var left = Math.max(0, FREE_STORIES - state().unlocked.length);
-          var m = document.createElement('div');
-          m.className = 'ntk-meter' + (dark ? ' dark' : '');
-          m.innerHTML = left ? (left + (left === 1 ? ' free story' : ' free stories') + ' left. <a href="/subscribe">Subscribe</a> for all of them.')
-                             : 'That was your last free story. <a href="/subscribe">Subscribe</a> to keep reading.';
-          opts.after.parentNode.insertBefore(m, opts.after.nextSibling);
-        }
-        return true;
+      if (state().tier === 'sub') return true;
+      injectCss();
+      var dark = theme === 'dark';
+      var teasers = [];
+      function setOpen(t, on) {
+        t.classList.toggle('open', on);
+        t.querySelector('.t-more').setAttribute('aria-expanded', on ? 'true' : 'false');
       }
-      container._ntkHidden = (opts.hide || []).filter(Boolean);
-      container._ntkHidden.forEach(function (el) { el.setAttribute('data-ntk-hidden', ''); });
-      var g = document.createElement('div');
-      g.className = 'ntk-gate' + (dark ? ' dark' : '');
-      g.innerHTML = d.step === 'email' ? emailStep(cfg, opts.kind) : payStep(cfg, opts.kind);
-      if (opts.after && opts.after.parentNode) opts.after.parentNode.insertBefore(g, opts.after.nextSibling);
-      else container.insertBefore(g, container.firstChild);
-      wire(g, container, opts);
-      track(d.step === 'email' ? 'email_wall_view' : 'paywall_view', { kind: opts.kind, story: opts.key || '' });
+      Array.prototype.forEach.call(sections.querySelectorAll('.sec-2,.sec-3,.sec-4'), function (sec) {
+        var body = sec.querySelector('.section-body');
+        if (!body) return;
+        var cls = ['sec-2', 'sec-3', 'sec-4'].filter(function (c) { return sec.classList.contains(c); })[0];
+        var name = SECTION_NAMES[cls];
+        // Copy the opening line before hiding: hiding marks the original.
+        var p = body.querySelector('p');
+        var lede = p ? p.outerHTML : '';
+        Array.prototype.forEach.call(body.children, function (c) {
+          c.setAttribute('data-ntk-hidden', ''); sections._ntkHidden.push(c);
+        });
+        var t = document.createElement('div');
+        t.className = 'ntk-teaser';
+        t.innerHTML = '<div class="t-lede">' + lede + '</div>' +
+          '<button type="button" class="t-more" aria-expanded="false">Read ' + name + ' with a subscription</button>' +
+          '<div class="t-card"><div></div></div>';
+        t.querySelector('.t-card > div').appendChild(makeCard(cfg, name, dark, function () { gateStory(sections, key, theme); }));
+        body.insertBefore(t, body.firstChild);
+        teasers.push(t);
+        function unfurl() {
+          if (t.classList.contains('open')) return;
+          teasers.forEach(function (o) { setOpen(o, false); });
+          setOpen(t, true);
+          track('paywall_view', { kind: 'story', section: name, story: key || '' });
+        }
+        t.addEventListener('click', function (e) {
+          // The prompt toggles; anywhere else on the teaser only opens.
+          if (e.target.closest('.t-more') && t.classList.contains('open')) setOpen(t, false);
+          else unfurl();
+        });
+        // In the app a section opens from its header: opening it is the touch.
+        // On a permalink the body is always showing, so the header unfurls too.
+        // The app reuses one story view, so the header listener goes on once
+        // and calls whichever teaser is current.
+        var header = sec.querySelector('.section-header');
+        if (header) {
+          header._ntkUnfurl = function () {
+            setTimeout(function () { if (t.isConnected && getComputedStyle(body).display !== 'none') unfurl(); }, 0);
+          };
+          if (!header._ntkBound) {
+            header._ntkBound = true;
+            header.addEventListener('click', function () { if (header._ntkUnfurl) header._ntkUnfurl(); });
+          }
+        }
+      });
       return false;
     });
   }
 
-  function wire(g, container, opts) {
-    var err = g.querySelector('.g-err');
-    function fail(e) { if (err) err.textContent = e.message || String(e); }
-    var source = (opts.kind || '') + ':' + (opts.key || location.pathname);
-
-    var ef = g.querySelector('.g-email');
-    if (ef) ef.addEventListener('submit', function (e) {
-      e.preventDefault();
-      var email = ef.email.value.trim();
-      if (!email) return;
-      ef.querySelector('button').disabled = true;
-      giveEmail(email, source).then(function () { gate(container, opts); });
-    });
-
-    Array.prototype.forEach.call(g.querySelectorAll('[data-plan]'), function (b) {
-      b.addEventListener('click', function () {
-        Array.prototype.forEach.call(g.querySelectorAll('[data-plan]'), function (x) { x.disabled = true; });
-        checkout(b.getAttribute('data-plan'), source).catch(function (e) {
-          Array.prototype.forEach.call(g.querySelectorAll('[data-plan]'), function (x) { x.disabled = false; });
-          fail(e);
-        });
-      });
-    });
-
-    var show = g.querySelector('.g-show-restore');
-    var rf = g.querySelector('.g-restore');
-    if (show && rf) show.addEventListener('click', function () { rf.hidden = false; rf.email.focus(); });
-    if (rf) rf.addEventListener('submit', function (e) {
-      e.preventDefault();
-      var btn = rf.querySelector('button');
-      btn.disabled = true;
-      restore(rf.email.value.trim()).then(function (d) {
-        if (d.active) gate(container, opts);
-        else { btn.disabled = false; fail('No subscription under that email. Check the address on your Stripe receipt.'); }
-      }).catch(function (e) { btn.disabled = false; fail(e); });
+  // ── Backstory ─────────────────────────────────────────────────────
+  // gate(container, { theme, after, hide }): the stakes line stays as the
+  // preview, the rest hides, and the card sits open after it.
+  function gate(container, opts) {
+    if (!container) return Promise.resolve(true);
+    function clear() {
+      (container._ntkHidden || []).forEach(function (el) { el.removeAttribute('data-ntk-hidden'); });
+      container._ntkHidden = [];
+      Array.prototype.forEach.call(container.querySelectorAll('.ntk-bs-gate'), function (el) { el.remove(); });
+    }
+    clear();
+    return config().then(function (cfg) {
+      clear();
+      if (!cfg.enabled) return true;
+      recheck();
+      if (state().tier === 'sub') return true;
+      injectCss();
+      container._ntkHidden = (opts.hide || []).filter(Boolean);
+      container._ntkHidden.forEach(function (el) { el.setAttribute('data-ntk-hidden', ''); });
+      var g = makeCard(cfg, 'backstory', opts.theme === 'dark', function () { gate(container, opts); });
+      g.classList.add('ntk-bs-gate');
+      if (opts.after && opts.after.parentNode) opts.after.parentNode.insertBefore(g, opts.after.nextSibling);
+      else container.insertBefore(g, container.firstChild);
+      track('paywall_view', { kind: 'backstory', story: opts.key || '' });
+      return false;
     });
   }
 
-  // ── convenience wrappers for the two page shapes ──────────────────
-  // A story: .story-sections with .sec-1 (Truths) then .sec-2/3/4.
-  function gateStory(sections, key, theme) {
-    if (!sections) return Promise.resolve(true);
-    var first = sections.querySelector('.sec-1');
-    var rest = Array.prototype.slice.call(sections.querySelectorAll('.sec-2,.sec-3,.sec-4'));
-    return gate(sections, { kind: 'story', key: key, theme: theme, after: first, hide: rest });
-  }
-
-  // A Backstory page: everything after the first <section> stays behind the gate.
   function gateBackstoryPage() {
-    // The "In the digest" section links back to today's free story and stays.
+    // The "In the digest" section links back to today's story and stays.
     var secs = Array.prototype.slice.call(document.querySelectorAll('body > section:not(.digest)'));
     if (!secs.length) return Promise.resolve(true);
     // A row page keeps its stakes line as the preview; an object page (one
@@ -346,8 +368,8 @@
 
   ensureGtag();
 
-  // ?paywall=reset forgets this browser's email, meter and subscription, so
-  // a tester can walk the wall again as a new reader.
+  // ?paywall=reset forgets this browser's subscription, so a tester can
+  // walk the wall again as a new reader.
   try {
     var qs = new URLSearchParams(location.search);
     if (qs.get('paywall') === 'reset') {
@@ -358,10 +380,9 @@
   } catch (e) {}
 
   window.NTKAccess = {
-    FREE_STORIES: FREE_STORIES,
     config: config, state: state, track: track,
     gate: gate, gateStory: gateStory, gateBackstoryPage: gateBackstoryPage,
-    giveEmail: giveEmail, checkout: checkout, verifySession: verifySession, restore: restore,
+    checkout: checkout, verifySession: verifySession, restore: restore, savePrefs: savePrefs,
     reset: function () { try { localStorage.removeItem(ACC_KEY); sessionStorage.removeItem(CFG_KEY); } catch (e) {} cfgPromise = null; }
   };
 
