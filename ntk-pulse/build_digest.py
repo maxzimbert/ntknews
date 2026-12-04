@@ -1072,6 +1072,19 @@ def main():
     live_index_path.write_text(new_html)
     log(f"live homepage regenerated: {live_index_path}")
 
+    # 3a. The edition's one-line record, read by the morning alert
+    # (netlify/functions/deploy-succeeded.js). It alerts once per new date,
+    # and only while published_at is recent, so a re-deploy never re-alerts.
+    edition_path = digest_dir / "data" / "edition.json"
+    edition_path.parent.mkdir(parents=True, exist_ok=True)
+    edition_path.write_text(json.dumps({
+        "date": date_str,
+        "published_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "lead": (stories[0].get("headline", "") if stories else ""),
+        "count": len(stories),
+    }, ensure_ascii=False, indent=2) + "\n")
+    log(f"edition record written: {edition_path}")
+
     # 3b. Root landing page's lead-story teaser — separate file from the
     # digest app above, was never wired to real data until now.
     root_index_path = repo_root / "index.html"
