@@ -31,7 +31,11 @@ const PUSH_HOSTS = [
   /\.notify\.windows\.com$/,           // Edge
 ];
 
-function store() { return getStore({ name: 'ntk-push', consistency: 'strong' }); }
+// Default (eventual) consistency. 'strong' throws BlobsConsistencyError in
+// these Lambda-style functions (seen on the PR #123 preview, 2026-12-04).
+// The cost: a write can take up to a minute to be read back everywhere,
+// which matters only if two deploys land within a minute of each other.
+function store() { return getStore({ name: 'ntk-push' }); }
 
 function subId(endpoint) {
   return crypto.createHash('sha256').update(endpoint).digest('hex').slice(0, 32);
