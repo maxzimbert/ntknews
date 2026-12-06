@@ -42,6 +42,17 @@ caught-up confidence.
 **Design assumption:** the reader did not read yesterday and will not read
 tomorrow.
 
+**Truths are free; the rest is paid.** Decided 2026-12-03, by the editor
+(T-0131). Today, the digest and every story's Truths stay free.
+Probabilities, Possibilities, Lies and Backstory are for subscribers ($7 a
+month or $70 a year, both undecided and meant to be tested). No email-for-
+access tier: the editor wants subscriptions, which bring email. This partly reverses Goal A's "build it free,
+gate later" (Settled, below): the roadmap's test is whether friends will pay,
+and a wall is the only way to ask. No accounts: Stripe holds the subscriber
+list. Subscribers get one digest email a day, at an hour they set on /me.
+This sits against "State, not stream" above: the editor chose it knowingly.
+If the email starts to read like a backlog, that rule is the one breaking.
+
 ---
 
 ## Editorial

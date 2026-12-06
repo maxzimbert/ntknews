@@ -121,5 +121,7 @@ document.getElementById('share').addEventListener('click', function() {
   if (navigator.clipboard) navigator.clipboard.writeText(url).then(done, function() {});
 });
 </script>
+<!-- T-0131: Backstory is for subscribers; off wherever no Stripe key is set -->
+<script src="/assets/ntk-access.js" data-gate="backstory"></script>
 </body>
 </html>
