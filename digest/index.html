@@ -4,6 +4,16 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
 <title>NTK — Need to Know</title>
+<!-- Installable app (morning alert). The manifest's start_url is /digest,
+     the reader's home screen; scope is / so /today, /backstory and /me stay
+     inside the app window. See sw.js and netlify/functions/push.js. -->
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="NTK">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="theme-color" content="#261F23">
 
 <!-- Link preview for every address this file serves: /today, /digest,
      /backstory, /me and the frozen editions copied from it. build_digest.py
@@ -1972,6 +1982,24 @@
   .profile-back { display: block; width: 100%; text-align: left; background: none; border: 0; border-bottom: 1px solid rgba(234,217,197,.1); padding: 14px 20px; cursor: pointer; font: 600 13px 'Overpass', sans-serif; color: #EAD9C5; }
   .profile-view { min-height: 100vh; background: #1E181B; padding-bottom: 80px; }
   .profile-inner { padding: 24px 20px 40px; }
+
+  /* Morning alert: the card at the top of Profile, and the one-time ask the
+     first time NTK is opened from the home screen (#alertAsk, which reuses
+     the .beat-info sheet). */
+  .alert-card:empty { display: none; }
+  .alert-card { margin-bottom: 26px; padding-bottom: 20px; border-bottom: 1px solid rgba(234,217,197,0.1); }
+  .alert-kicker { font-family: 'Overpass', sans-serif; font-size: 10px; font-weight: 700; color: var(--teal); margin-bottom: 8px; }
+  .alert-line { font-family: 'Newsreader', serif; font-size: 16px; line-height: 1.45; color: rgba(234,217,197,0.85); }
+  .alert-line + .alert-line { margin-top: 8px; }
+  .alert-steps { margin: 8px 0 0 20px; font-family: 'Newsreader', serif; font-size: 16px; line-height: 1.5; color: rgba(234,217,197,0.85); }
+  .alert-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 14px; }
+  .alert-btn { padding: 9px 18px; border-radius: 3px; border: 1px solid var(--teal); background: var(--teal); color: var(--dark); font-family: 'Overpass', sans-serif; font-size: 13px; font-weight: 700; cursor: pointer; }
+  .alert-btn.ghost { background: transparent; color: rgba(234,217,197,0.82); border-color: rgba(234,217,197,0.28); }
+  .alert-btn:disabled { opacity: 0.5; cursor: default; }
+  .alert-name { display: flex; gap: 8px; margin-top: 14px; }
+  .alert-name input { flex: 1; min-width: 0; padding: 8px 10px; border-radius: 3px; border: 1px solid rgba(234,217,197,0.2); background: rgba(234,217,197,0.06); color: #EAD9C5; font-family: 'Overpass', sans-serif; font-size: 16px; }
+  .alert-note { font-family: 'Overpass', sans-serif; font-size: 13px; color: rgba(234,217,197,0.5); margin-top: 8px; }
+  #alertAsk .beat-info-title { color: #EAD9C5; }   /* .beat-info leaves the title colour to the beat that opens it */
 
   /* The record: reader-wide lines above the beats. Newsreader, because it is
      written about the reader rather than labelled; no numerals in Overpass. */
@@ -4935,6 +4963,7 @@ document.addEventListener('DOMContentLoaded', function() {
     </header>
     <div id="profileBack"></div>
     <div class="profile-inner">
+      <div id="alertCard" class="alert-card" aria-live="polite"></div>
       <div id="profileRecord" class="rec"></div>
       <div class="beats-sheet-kicker">Your beats</div>
       <div class="beats-sheet-title">What you've been tracking</div>
@@ -5018,6 +5047,20 @@ document.addEventListener('DOMContentLoaded', function() {
   <div id="inspectSheetBody" class="inspect-sheet-body"></div>
 </div>
 
+<!-- Morning alert, the one-time ask. Shown once, the first time NTK is opened
+     from the home screen, because that is the only place an iPhone allows
+     web notifications and the permission prompt needs a tap to appear. -->
+<div id="alertAskOverlay" class="beat-info-overlay" onclick="ntkAlert.dismissAsk()"></div>
+<div id="alertAsk" class="beat-info" role="dialog" aria-modal="true" aria-labelledby="alertAskTitle">
+  <div class="beat-info-kicker">Morning alert</div>
+  <div class="beat-info-title" id="alertAskTitle">Want to know when it’s out?</div>
+  <div class="beat-info-body">One notification a day, when the digest is published. Nothing else, ever.</div>
+  <div class="alert-actions">
+    <button type="button" class="alert-btn" onclick="ntkAlert.turnOn(true)">Turn on</button>
+    <button type="button" class="alert-btn ghost" onclick="ntkAlert.dismissAsk()">Not now</button>
+  </div>
+</div>
+
 <div id="beatToast" class="beat-toast">
   <div class="beat-toast-text" id="beatToastText"></div>
 </div>
@@ -5040,6 +5083,168 @@ document.addEventListener('DOMContentLoaded', function() {
   document.documentElement.removeAttribute('data-boot-tab');
 })();
 initInspectBar();
+</script>
+
+<script>
+// ── MORNING ALERT ─────────────────────────────────────────────────
+// One push notification a day, when the digest is published. Server side:
+// netlify/functions/push.js (subscribe, status, test) and
+// deploy-succeeded.js (sends after a publish deploys). sw.js shows it.
+//
+// The two known weak spots, and what this code does about each:
+//  1. Subscriptions lapse silently (iPhone especially). Every day the app is
+//     opened with alerts on, it re-checks: a missing subscription is
+//     re-created, and the server is told the phone is still here (lastSeen),
+//     so the editor's status view shows who has gone quiet.
+//  2. A new phone, or deleting the app, loses the reader with no fallback.
+//     The server moves any phone the push service rejects to a "gone" list,
+//     with the optional first name, so the editor knows whom to text.
+var ntkAlert = (function () {
+  var API = '/.netlify/functions/push';
+  var LS_ON = 'ntk_alert_on', LS_ASKED = 'ntk_alert_asked', LS_CHECK = 'ntk_alert_checked', LS_NAME = 'ntk_alert_name';
+  var installEvt = null;
+
+  var ua = navigator.userAgent || '';
+  var isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var isAndroid = /Android/.test(ua);
+  var standalone = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
+  var staged = location.pathname.indexOf('/ntknews-staging/') === 0;
+  var canPush = !staged && 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
+
+  function ls(k, v) { try { if (v === undefined) return localStorage.getItem(k); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) { return null; } }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function platform() { return isIOS ? 'ios' : isAndroid ? 'android' : 'other'; }
+
+  function urlB64(s) {
+    var pad = '='.repeat((4 - s.length % 4) % 4);
+    var raw = atob((s + pad).replace(/-/g, '+').replace(/_/g, '/'));
+    var out = new Uint8Array(raw.length);
+    for (var i = 0; i < raw.length; i++) out[i] = raw.charCodeAt(i);
+    return out;
+  }
+
+  function reg() { return navigator.serviceWorker.ready; }
+
+  function send(sub) {
+    return fetch(API + '?mode=subscribe', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ subscription: sub.toJSON ? sub.toJSON() : sub, name: ls(LS_NAME) || '', platform: platform() })
+    }).then(function (r) { if (!r.ok) throw new Error('subscribe ' + r.status); ls(LS_CHECK, String(Date.now())); return r; });
+  }
+
+  function subscribe() {
+    return fetch(API + '?mode=key').then(function (r) { if (!r.ok) throw new Error('key ' + r.status); return r.json(); })
+      .then(function (k) { return reg().then(function (g) {
+        return g.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: urlB64(k.key) });
+      }); })
+      .then(function (sub) { return send(sub).then(function () { return sub; }); });
+  }
+
+  // fromAsk: the tap came from the first-launch sheet.
+  function turnOn(fromAsk) {
+    if (fromAsk) closeAsk();
+    ls(LS_ASKED, '1');
+    if (!canPush) { render(); return; }
+    render('working');
+    Notification.requestPermission().then(function (p) {
+      if (p !== 'granted') { render(); return; }
+      return subscribe().then(function () { ls(LS_ON, '1'); render(); });
+    }).catch(function () { render('error'); });
+  }
+
+  function turnOff() {
+    ls(LS_ON, null);
+    reg().then(function (g) { return g.pushManager.getSubscription(); }).then(function (sub) {
+      if (!sub) return;
+      fetch(API + '?mode=unsubscribe', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ endpoint: sub.endpoint }) }).catch(function () {});
+      return sub.unsubscribe();
+    }).catch(function () {}).then(function () { render(); });
+  }
+
+  function saveName() {
+    var el = document.getElementById('alertNameInput');
+    if (!el) return;
+    ls(LS_NAME, el.value.trim().slice(0, 40));
+    reg().then(function (g) { return g.pushManager.getSubscription(); })
+      .then(function (sub) { if (sub) return send(sub); })
+      .then(function () { render('saved'); }).catch(function () { render('error'); });
+  }
+
+  // Weak spot 1. Runs on every load; does network work at most once a day.
+  function recheck() {
+    if (!canPush || ls(LS_ON) !== '1' || Notification.permission !== 'granted') return;
+    reg().then(function (g) { return g.pushManager.getSubscription(); }).then(function (sub) {
+      if (!sub) return subscribe();           // lapsed: quietly make a new one
+      var last = +(ls(LS_CHECK) || 0);
+      if (Date.now() - last > 20 * 3600 * 1000) return send(sub);
+    }).catch(function () {});
+  }
+
+  function install() {
+    if (!installEvt) return;
+    installEvt.prompt();
+    installEvt.userChoice.then(function () { installEvt = null; render(); });
+  }
+
+  function state() {
+    if (!canPush) return (isIOS && !standalone) ? 'ios-browser' : 'unsupported';
+    if (Notification.permission === 'denied') return 'denied';
+    if (ls(LS_ON) === '1' && Notification.permission === 'granted') return 'on';
+    return 'off';
+  }
+
+  function render(flash) {
+    var el = document.getElementById('alertCard');
+    if (!el) return;
+    var s = state(), h = '<div class="alert-kicker">Morning alert</div>';
+    if (s === 'ios-browser') {
+      h += '<div class="alert-line">On iPhone, the alert comes through NTK on your Home Screen.</div>' +
+           '<ol class="alert-steps"><li>Tap the Share button in Safari.</li><li>Tap Add to Home Screen.</li>' +
+           '<li>Open NTK from the new icon.</li><li>Turn the alert on there.</li></ol>';
+    } else if (s === 'unsupported') {
+      h += '<div class="alert-line">This browser can’t show alerts. On your phone, open ntknews.org/digest in Safari on iPhone or Chrome on Android.</div>';
+    } else if (s === 'denied') {
+      h += '<div class="alert-line">Notifications for NTK are off in your phone’s settings. Turn them on there and come back here.</div>';
+    } else if (s === 'on') {
+      h += '<div class="alert-line">On. One notification a day, when the digest is out.</div>' +
+           '<div class="alert-name"><input id="alertNameInput" type="text" maxlength="40" autocomplete="given-name" placeholder="Your first name (optional)" value="' + esc(ls(LS_NAME) || '') + '">' +
+           '<button type="button" class="alert-btn ghost" onclick="ntkAlert.saveName()">Save</button></div>' +
+           '<div class="alert-note">' + (flash === 'saved' ? 'Saved.' : 'Only the editor sees it, to check the alert is reaching you.') + '</div>' +
+           '<div class="alert-actions"><button type="button" class="alert-btn ghost" onclick="ntkAlert.turnOff()">Turn off</button></div>';
+    } else {
+      h += '<div class="alert-line">One notification a day, when the digest is out. Nothing else, ever.</div>' +
+           '<div class="alert-actions"><button type="button" class="alert-btn" onclick="ntkAlert.turnOn()"' + (flash === 'working' ? ' disabled' : '') + '>' +
+           (flash === 'working' ? 'Turning on…' : 'Turn on the alert') + '</button>' +
+           (installEvt ? '<button type="button" class="alert-btn ghost" onclick="ntkAlert.install()">Add NTK to Home Screen</button>' : '') + '</div>';
+    }
+    if (flash === 'error') h += '<div class="alert-note">That didn’t go through. Try again in a minute.</div>';
+    el.innerHTML = h;
+  }
+
+  function openAsk() {
+    document.getElementById('alertAskOverlay').classList.add('open');
+    document.getElementById('alertAsk').classList.add('open');
+  }
+  function closeAsk() {
+    document.getElementById('alertAskOverlay').classList.remove('open');
+    document.getElementById('alertAsk').classList.remove('open');
+  }
+  function dismissAsk() { ls(LS_ASKED, '1'); closeAsk(); }
+
+  // Boot.
+  window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); installEvt = e; render(); });
+  if (canPush) {
+    navigator.serviceWorker.register('/sw.js', { scope: '/' }).catch(function () {});
+    recheck();
+  }
+  render();
+  // First open from the home screen, alert never decided: ask once.
+  if (canPush && standalone && Notification.permission === 'default' && !ls(LS_ASKED)) {
+    setTimeout(openAsk, 1200);
+  }
+
+  return { turnOn: turnOn, turnOff: turnOff, saveName: saveName, install: install, dismissAsk: dismissAsk, render: render, _state: state };
+})();
 </script>
 
 </body>
