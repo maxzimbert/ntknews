@@ -602,6 +602,14 @@ model call in Pulse. The one model call outside Pulse is `build_digest.py`'s fun
 notes is to commit them to `lineup-publish.json` in this public repo. The editor's answer: "Leave them private." Do
 not route the notes into the publish payload, or any other committed file, without asking.
 
+**The alert is asked for at the end of a digest, at most twice, and judged by days returned (2026-12-07, T-0131).** The
+editor's bet is that the morning alert is "make or break" for readers coming back. So the ask waits until a reader
+reaches the end mark where alerts can work (the home-screen app on iPhone), never on arrival or straight after
+onboarding. A card goes first and the system box opens only from its yes, at most two soft asks per reader, with a fixed
+fallback for every other path (T-0131's ladder). Success is visits per week, at most one a day, with the alert on
+against off; sessions per day stays an anti-metric. Do not move the ask earlier, add a third, or count sessions to judge
+the alert without new evidence from the funnel events T-0131 defines.
+
 ## Open questions, not defaults
 
 These are genuinely unresolved. Don't assume either way.
