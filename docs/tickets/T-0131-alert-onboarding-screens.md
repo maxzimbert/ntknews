@@ -1,12 +1,29 @@
 ---
 id: T-0131
-title: New readers are walked onto the home screen and asked for the alert once they have finished a digest, with a fixed fallback for every way that fails
-status: DECIDED
+title: At public launch, new readers are walked onto the home screen and asked for the alert once they have finished a digest, with a fixed fallback for every way that fails
+status: PROPOSED
 tags: [digest, feature]
 anchor: digest/index.html
 ---
 
 ## What
+
+**Parked on 2026-12-07 for a public launch, to be enacted in about two months.** The editor asked whether the design below was over-engineered for the next 20 to 60 readers. It was: they are friends who arrive from the editor's own text, which already tells them NTK can alert them. For that group, asking at the first open where alerts can work is expected, not premature. And the editor texting anyone missing from the status list beats any automated fallback. So the friends phase is the small version, **T-0132**: ask at that first open, ask once more at the end of a later digest after a "Not now", a centred ask card, alert taps tagged `src=alert`, and the core funnel events. This ticket is the full design, kept for when readers arrive who don't know the editor.
+
+**When to enact it:** readers start arriving from links the editor didn't send (social, press, a share), or the group outgrows what one person can follow up by text. Re-read the sources first: browser rules change.
+
+**Already built by T-0132, so not needed from this ticket:**
+- the centred card;
+- the two-ask cap;
+- the second ask at the end mark;
+- `src=alert` on alert taps;
+- the events `alert_ask_shown`, `alert_ask_yes`, `alert_ask_no`, `alert_permission` and `alert_open`.
+
+**What enacting this changes:**
+- the first ask moves from first open to the first finished digest;
+- the fallback rows A to D and F are added;
+- the second ask gets the drawn-alert preview;
+- the onboarding cards and their events are built.
 
 Opened 2026-12-03 as the design half of the morning alert (T-0130). The flow and fallback were decided with the editor on 2026-12-07. The editor's bet, in his words: the notification is "essential (make or break)" to retention and returning visits. He asked for the fallback to come from best practice for opt-ins and click-throughs, not from him. Not yet decided: the copy (see the end of this section) and the five onboarding cards themselves (`ntk-ftue-cards-outline.md`, untracked in the editor's checkout).
 

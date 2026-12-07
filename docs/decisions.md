@@ -602,13 +602,15 @@ model call in Pulse. The one model call outside Pulse is `build_digest.py`'s fun
 notes is to commit them to `lineup-publish.json` in this public repo. The editor's answer: "Leave them private." Do
 not route the notes into the publish payload, or any other committed file, without asking.
 
-**The alert is asked for at the end of a digest, at most twice, and judged by days returned (2026-12-07, T-0131).** The
-editor's bet is that the morning alert is "make or break" for readers coming back. So the ask waits until a reader
-reaches the end mark where alerts can work (the home-screen app on iPhone), never on arrival or straight after
-onboarding. A card goes first and the system box opens only from its yes, at most two soft asks per reader, with a fixed
-fallback for every other path (T-0131's ladder). Success is visits per week, at most one a day, with the alert on
-against off; sessions per day stays an anti-metric. Do not move the ask earlier, add a third, or count sessions to judge
-the alert without new evidence from the funnel events T-0131 defines.
+**The alert is asked for at most twice, and judged by days returned (2026-12-07, T-0132 now, T-0131 at public launch).**
+The editor's bet is that the morning alert is "make or break" for readers coming back. For the friends phase (readers
+who arrive from the editor's own text), the ask comes at the first open where alerts can work: the home-screen app on
+iPhone, the browser on Android. Their text gave them the reason. One more ask follows, at the end of a later digest,
+after a "Not now"; then only the Profile card. The system box opens only from a tap on NTK's card. For a public launch,
+T-0131 moves the first ask to the first finished digest and adds a fallback for every other path. The editor parked that
+design on 2026-12-07 as over-built for 20 to 60 friends. Success is visits per week, at most one a day, with the alert on
+against off; sessions per day stays an anti-metric. Do not add a third ask, count sessions to judge the alert, or leave
+the friends-phase timing in place once strangers arrive, without new evidence.
 
 ## Open questions, not defaults
 
