@@ -3,9 +3,9 @@
 > **Status (2026-12-07):** a draft, not built. Moved here from the editor's untracked notes so it survives until the public
 > launch. Its last open question, where the notification ask goes, is settled: friends phase in `docs/tickets/T-0132-alert-second-ask.md`,
 > public launch in `docs/tickets/T-0131-alert-onboarding-screens.md` (after the first finished digest, not after "Start reading").
-> The companion file it names, `ntk-marketing-page-recommendations.md`, is still untracked in the editor's checkout.
+> Its companion, the landing-page recommendations, is at `docs/marketing-page-recommendations.md`.
 
-*First-time user experience: the onboarding card sequence shown when someone opens NTK for the first time. Companion to `ntk-marketing-page-recommendations.md` (see its section 18).*
+*First-time user experience: the onboarding card sequence shown when someone opens NTK for the first time. Companion to `docs/marketing-page-recommendations.md` (it cites a section 18 that file does not have).*
 
 ## The job
 
