@@ -118,7 +118,7 @@ function editionPayload(edition) {
   return {
     title: 'Today’s digest is out',
     body: edition.lead || 'Today’s need-to-know stories are ready.',
-    url: '/digest',
+    url: '/digest?src=alert',   // lets the app count a visit that began from the alert
     tag: 'ntk-edition',
   };
 }

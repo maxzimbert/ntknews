@@ -118,7 +118,7 @@ exports.handler = async (event) => {
       const result = await lib.sendAll({
         title: 'NTK test alert',
         body: 'If you can read this, the morning alert works on this phone.',
-        url: '/digest', tag: 'ntk-test',
+        url: '/digest?src=alert-test', tag: 'ntk-test',
       }, filter);
       return reply(200, Object.assign({ origin }, result));
     } catch (e) { return reply(500, { error: String(e.message || e) }); }
