@@ -20,7 +20,7 @@ self.addEventListener('push', function (event) {
     renotify: false,
     icon: '/icons/ntk-192.png',
     badge: '/icons/ntk-badge-96.png',
-    data: { url: data.url || '/digest' }
+    data: { url: data.url || '/digest?src=alert' }
   }));
 });
 

@@ -2000,6 +2000,9 @@
   .alert-name input { flex: 1; min-width: 0; padding: 8px 10px; border-radius: 3px; border: 1px solid rgba(234,217,197,0.2); background: rgba(234,217,197,0.06); color: #EAD9C5; font-family: 'Overpass', sans-serif; font-size: 16px; }
   .alert-note { font-family: 'Overpass', sans-serif; font-size: 13px; color: rgba(234,217,197,0.5); margin-top: 8px; }
   #alertAsk .beat-info-title { color: #EAD9C5; }   /* .beat-info leaves the title colour to the beat that opens it */
+  /* Centred, not a bottom sheet: easier to see, and iPhone's own Allow box
+     appears in the same place, so the two read as one step (T-0132). */
+  #alertAsk { top: 0; bottom: 0; height: max-content; margin: auto; }
 
   /* The record: reader-wide lines above the beats. Newsreader, because it is
      written about the reader rather than labelled; no numerals in Overpass. */
@@ -5047,9 +5050,9 @@ document.addEventListener('DOMContentLoaded', function() {
   <div id="inspectSheetBody" class="inspect-sheet-body"></div>
 </div>
 
-<!-- Morning alert, the one-time ask. Shown once, the first time NTK is opened
-     from the home screen, because that is the only place an iPhone allows
-     web notifications and the permission prompt needs a tap to appear. -->
+<!-- Morning alert, the ask. At most twice per reader (T-0132): the first open
+     where alerts can work, and once more at the end of a later digest after a
+     "Not now". The system prompt opens only from the Turn on tap. -->
 <div id="alertAskOverlay" class="beat-info-overlay" onclick="ntkAlert.dismissAsk()"></div>
 <div id="alertAsk" class="beat-info" role="dialog" aria-modal="true" aria-labelledby="alertAskTitle">
   <div class="beat-info-kicker">Morning alert</div>
@@ -5102,6 +5105,9 @@ initInspectBar();
 var ntkAlert = (function () {
   var API = '/.netlify/functions/push';
   var LS_ON = 'ntk_alert_on', LS_ASKED = 'ntk_alert_asked', LS_CHECK = 'ntk_alert_checked', LS_NAME = 'ntk_alert_name';
+  // T-0132: how many times the ask has been shown, and the day of the last "Not now".
+  var LS_ASKS = 'ntk_alert_asks', LS_DECLINED = 'ntk_alert_declined';
+  var MAX_ASKS = 2;
   var installEvt = null;
 
   var ua = navigator.userAgent || '';
@@ -5140,13 +5146,22 @@ var ntkAlert = (function () {
       .then(function (sub) { return send(sub).then(function () { return sub; }); });
   }
 
-  // fromAsk: the tap came from the first-launch sheet.
+  function today() { var d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); }
+  function ev(name, extra) {
+    if (typeof track !== 'function') return;
+    var p = { platform: platform(), standalone: standalone };
+    for (var k in extra || {}) p[k] = extra[k];
+    track(name, p);
+  }
+
+  // fromAsk: the tap came from the ask card, not the Profile button.
   function turnOn(fromAsk) {
-    if (fromAsk) closeAsk();
+    if (fromAsk) { closeAsk(); ev('alert_ask_yes', { n: +(ls(LS_ASKS) || 1) }); }
     ls(LS_ASKED, '1');
     if (!canPush) { render(); return; }
     render('working');
     Notification.requestPermission().then(function (p) {
+      ev('alert_permission', { result: p });
       if (p !== 'granted') { render(); return; }
       return subscribe().then(function () { ls(LS_ON, '1'); render(); });
     }).catch(function () { render('error'); });
@@ -5222,6 +5237,9 @@ var ntkAlert = (function () {
   }
 
   function openAsk() {
+    var n = +(ls(LS_ASKS) || 0) + 1;
+    ls(LS_ASKS, String(n));
+    ev('alert_ask_shown', { n: n });
     document.getElementById('alertAskOverlay').classList.add('open');
     document.getElementById('alertAsk').classList.add('open');
   }
@@ -5229,7 +5247,36 @@ var ntkAlert = (function () {
     document.getElementById('alertAskOverlay').classList.remove('open');
     document.getElementById('alertAsk').classList.remove('open');
   }
-  function dismissAsk() { ls(LS_ASKED, '1'); closeAsk(); }
+  function dismissAsk() {
+    ls(LS_ASKED, '1'); ls(LS_DECLINED, today());
+    ev('alert_ask_no', { n: +(ls(LS_ASKS) || 1) });
+    closeAsk();
+  }
+
+  // Alerts can work here, nobody has decided, and the reader hasn't opted in.
+  function askable() {
+    return canPush && (standalone || isAndroid) && Notification.permission === 'default' && ls(LS_ON) !== '1';
+  }
+
+  // The second (and last) ask: a reader who said "Not now" reaches the end
+  // mark of a digest on a later day. Checked on scroll, so it fires when the
+  // "— 30 —" comes into view, never on load.
+  function watchEndMark() {
+    var waiting = false;
+    function check() {
+      waiting = false;
+      if (!askable() || +(ls(LS_ASKS) || 0) >= MAX_ASKS) return detach();
+      var d = ls(LS_DECLINED);
+      if (!d || d === today()) return;
+      var mark = document.querySelector('#digestView.active .mot-footer');
+      if (!mark) return;
+      var r = mark.getBoundingClientRect();
+      if (r.top < window.innerHeight && r.bottom > 0) { detach(); openAsk(); }
+    }
+    function onScroll() { if (!waiting) { waiting = true; setTimeout(check, 250); } }
+    function detach() { window.removeEventListener('scroll', onScroll); }
+    window.addEventListener('scroll', onScroll, { passive: true });
+  }
 
   // Boot.
   window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); installEvt = e; render(); });
@@ -5238,10 +5285,27 @@ var ntkAlert = (function () {
     recheck();
   }
   render();
-  // First open from the home screen, alert never decided: ask once.
-  if (canPush && standalone && Notification.permission === 'default' && !ls(LS_ASKED)) {
+
+  // A visit that began from an alert: count it, then drop the tag so a
+  // reload is not counted twice. Never interrupted by an ask.
+  var params = new URLSearchParams(location.search);
+  var fromAlert = /^alert/.test(params.get('src') || '');
+  if (fromAlert) {
+    ev('alert_open', { kind: params.get('src') });
+    params.delete('src');
+    var q = params.toString();
+    history.replaceState(history.state, '', location.pathname + (q ? '?' + q : '') + location.hash);
+  }
+
+  // First ask (T-0132, the friends phase): the first open where alerts can
+  // work. Readers arrive from the editor's text, which already told them NTK
+  // can ping them, so asking straight away is expected, not premature. On
+  // iPhone that is the first open from the home screen; Android can ask in
+  // the browser. The public-launch timing (after a finished digest) is T-0131.
+  if (!fromAlert && askable() && !ls(LS_ASKED)) {
     setTimeout(openAsk, 1200);
   }
+  if (!fromAlert) watchEndMark();
 
   return { turnOn: turnOn, turnOff: turnOff, saveName: saveName, install: install, dismissAsk: dismissAsk, render: render, _state: state };
 })();
