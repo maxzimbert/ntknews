@@ -25,7 +25,7 @@ anchor: digest/index.html
 - the second ask gets the drawn-alert preview;
 - the onboarding cards and their events are built.
 
-Opened 2026-12-03 as the design half of the morning alert (T-0130). The flow and fallback were decided with the editor on 2026-12-07. The editor's bet, in his words: the notification is "essential (make or break)" to retention and returning visits. He asked for the fallback to come from best practice for opt-ins and click-throughs, not from him. Not yet decided: the copy (see the end of this section) and the five onboarding cards themselves (`ntk-ftue-cards-outline.md`, untracked in the editor's checkout).
+Opened 2026-12-03 as the design half of the morning alert (T-0130). The flow and fallback were decided with the editor on 2026-12-07. The editor's bet, in his words: the notification is "essential (make or break)" to retention and returning visits. He asked for the fallback to come from best practice for opt-ins and click-throughs, not from him. Not yet decided: the copy (see the end of this section) and the five onboarding cards themselves (`docs/ftue-cards-outline.md`).
 
 Audience (editor, 2026-12-03): about 75% iPhone, 25% Android. On iPhone, a web app can only ask for notifications once it has been added to the home screen and opened from there, and only straight after a tap. Android Chrome can ask in the browser.
 
