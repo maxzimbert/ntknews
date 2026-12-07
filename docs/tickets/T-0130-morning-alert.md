@@ -19,7 +19,9 @@ What was built:
 
 **Setup the code cannot do:** three Netlify environment variables, `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY` and `PUSH_ADMIN_KEY`. Without them the app says alerts aren't set up and nothing sends.
 
-**Unverified as of 2026-12-03:** delivery to a real iPhone or Android phone. The functions were tested against stand-in storage and a stand-in push service, and the page was checked in a desktop browser, where notifications are blocked. That `deploy-succeeded` fires on this site and that Blobs works in deploy previews are also unconfirmed. This ticket moves to VERIFIED only after a phone receives a test alert and a real edition alert.
+**Confirmed 2026-12-07 on the PR #123 deploy preview:** the editor's iPhone, added to the home screen, subscribed through the one-time ask and received a test alert on the lock screen (Apple's push service answered 201). Blobs reads and writes work there. Two things found on the way: `consistency: 'strong'` throws `BlobsConsistencyError` in these Lambda-style functions, so the store uses the default; and with the default, a new phone can take up to a minute to appear in `list()` (status and sends), though `get()` sees it at once. That lag only costs a phone that subscribes in the minute before an edition alert, which then gets the next one.
+
+**Still unverified:** Android delivery, and the edition alert itself: that `deploy-succeeded` fires after a real production publish and sends once. This ticket moves to VERIFIED after the first real edition alert arrives post-merge.
 
 ## Why
 
