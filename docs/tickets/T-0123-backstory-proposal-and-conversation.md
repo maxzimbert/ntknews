@@ -1,7 +1,7 @@
 ---
 id: T-0123
 title: Each story's Backstory starts as a proposal the editor settles in conversation with Opus in Pulse, then is built once
-status: BUILT
+status: VERIFIED
 tags: [backstory, feature]
 anchor: ntk-pulse/pulse.html:5114
 ---
@@ -31,6 +31,9 @@ Wanted, the first ship:
 7. Carried from the T-0117 branch, nothing else: a beginning must connect to the story; a beginning is never
    dropped over sentence length; a changed story refreshes We are here alone.
 8. Two warnings only: a link that does not load, and the story changed since its page was built.
+
+Verified 2026-12-08: the check passes on main after PR 125. The editor has used it in live Pulse since 2026-11-20,
+and the edition of 2026-11-30 published with it.
 
 ## Why
 

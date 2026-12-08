@@ -1,7 +1,7 @@
 ---
 id: T-0124
 title: After Build, the same Backstory conversation carries on and replaces Direct the research
-status: BUILT
+status: VERIFIED
 tags: [backstory, feature]
 anchor: ntk-pulse/pulse.html:5294
 ---
@@ -18,6 +18,9 @@ is. Then the first two controls are removed.
 
 *Changed by the editor, 2026-11-17, when this ship started:* "please make sure I can still remove things, line edit,
 revise". Only Direct the research is replaced. Revise on each part, edit words and remove all stay.
+
+Verified 2026-12-08: the check passes on main after PR 125. The editor has used it in live Pulse since 2026-11-20,
+and the edition of 2026-11-30 published with it.
 
 ## Why
 

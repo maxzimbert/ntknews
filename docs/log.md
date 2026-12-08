@@ -284,3 +284,10 @@ the same day and still failed there.
 and died on the first call. T-0015's check extracts its own copy of the table, so it stayed green.
 A tool nobody runs rots exactly as fast as a document nobody reads; the fix is a check that runs
 it (T-0100 does).
+
+## 2026-12-08 — two BUILT tickets went red for a week and nothing said so
+
+T-0129 (#120) sent every Pulse model call through `withNotes`. The conversation test builds its own copy of the
+Backstory block and lacked it, so every proposal failed in the test and T-0123 and T-0124 read OPEN from
+2026-11-30. Pulse was fine. The rot run fails only on VERIFIED tickets, so a BUILT ticket whose check breaks is
+silent: promote a ticket once its check has passed in real use, or its check guards nothing.
