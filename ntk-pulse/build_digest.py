@@ -946,6 +946,20 @@ ARCHIVE_TEMPLATE = """<!DOCTYPE html>
 """
 
 
+def write_edition_json(path, date_str, stories, today):
+    edition = {
+        "date": date_str,
+        "publishedAt": datetime.now(timezone.utc).isoformat(),
+        "today": (today or {}).get("text", ""),
+        "stories": [{"headline": s.get("headline", ""), "lede": s.get("lede", ""),
+                     "category": s.get("category", ""), "permalink": s["permalink"]}
+                    for s in stories],
+    }
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(edition, indent=1, ensure_ascii=False) + "\n")
+    log(f"  edition.json: {len(stories)} stories for the subscriber email")
+
+
 def rebuild_archive(digest_dir, base_url):
     date_dirs = sorted([d for d in digest_dir.iterdir()
                         if d.is_dir() and re.match(r"\d{4}-\d{2}-\d{2}$", d.name)], reverse=True)
@@ -1116,6 +1130,11 @@ def main():
         log(f"  story page: {slug}/  (image: {'yes' if image_abs_url else 'no'}, card: {'yes' if card_abs_url else 'no'})")
 
     (dated_dir / "_headlines.json").write_text(json.dumps(headlines_meta, indent=1))
+
+    # 5b. T-0133: the edition the subscriber email is built from
+    # (scripts/digest-email.mjs reads it from ntknews.org). Only what the
+    # email shows: it points at the site, it does not replace it.
+    write_edition_json(digest_dir / "data" / "edition.json", date_str, stories, today)
 
     # 6. Archive, rebuilt from what's actually on disk.
     rebuild_archive(digest_dir, base_url)

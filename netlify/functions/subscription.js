@@ -8,6 +8,10 @@
 //   POST {action:'restore', email}                    does this email hold a subscription
 //   POST {action:'prefs', customer|email, hour, tz}   when the daily email arrives
 //                                                     (kept as metadata on the Stripe customer)
+//   GET  ?unsub=cus_...&t=...  T-0133: the daily email's unsubscribe page (asks first:
+//                              mail scanners open links, and a GET must not unsubscribe)
+//   POST ?unsub=cus_...&t=...  unsubscribe: the page's button, or a mail app's one-click
+//                              (RFC 8058). Sets email_off=1; reading access is untouched.
 //
 // Environment (Netlify, scoped by deploy context):
 //   STRIPE_SECRET_KEY   sk_test_... on deploy previews and branch deploys,
@@ -16,6 +20,8 @@
 //   STRIPE_PORTAL_URL   optional: the customer portal login link from Stripe's
 //                       settings, where a subscriber cancels or changes a card.
 //   NTK_PAYWALL         optional: "off" turns the paywall off with a key set.
+//   EMAIL_UNSUB_SECRET  signs the daily email's unsubscribe links (T-0133); the
+//                       same value is a GitHub Actions secret for the sender.
 //
 // Preview mode: on a deploy preview or branch deploy (a host with "--" in
 // it) or localhost, with no key set, the wall runs on fake answers so the
@@ -121,6 +127,40 @@ function origin(event) {
   return proto + '://' + host;
 }
 
+// T-0133: the daily email's unsubscribe link carries an HMAC of the customer id,
+// so a link cannot be forged for someone else. scripts/digest-email.mjs signs it.
+const crypto = require('crypto');
+function unsubToken(customerId) {
+  const secret = process.env.EMAIL_UNSUB_SECRET || '';
+  if (!secret) return null;
+  return crypto.createHmac('sha256', secret).update('unsub:' + customerId).digest('base64url').slice(0, 32);
+}
+function unsubOk(q) {
+  const want = CUSTOMER_RE.test(q.unsub || '') && unsubToken(q.unsub);
+  if (!want || typeof q.t !== 'string' || q.t.length !== want.length) return false;
+  return crypto.timingSafeEqual(Buffer.from(q.t), Buffer.from(want));
+}
+function page(status, title, bodyHtml) {
+  return {
+    statusCode: status,
+    headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex' },
+    body: '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">' +
+      '<title>' + title + '</title><style>body{margin:0;background:#f7f5f0;color:#1a1a1a;font:17px/1.55 Georgia,serif}' +
+      'main{max-width:480px;margin:12vh auto;padding:0 16px}h1{font-size:24px;line-height:1.3}a{color:#1a1a1a}' +
+      'button{font:600 15px/1 -apple-system,Helvetica,Arial,sans-serif;background:#1a1a1a;color:#fff;border:0;border-radius:4px;padding:13px 20px;cursor:pointer}' +
+      '</style></head><body><main><h1>' + title + '</h1>' + bodyHtml + '</main></body></html>'
+  };
+}
+async function unsubscribe(event, q) {
+  if (!key() || !unsubOk(q)) return page(400, 'That link does not work', '<p>It may have been cut short by your mail app. Try the unsubscribe link in a newer email, or reply to any of them and the editor will stop it.</p>');
+  if (event.httpMethod === 'GET') {
+    return page(200, 'Stop the daily email?', '<p>Your subscription and your reading access stay as they are. Only the email stops.</p>' +
+      '<form method="post"><button type="submit">Stop the daily email</button></form>');
+  }
+  await stripe('POST', '/customers/' + q.unsub, { metadata: { email_off: '1' } });
+  return page(200, 'No more daily email', '<p>Done. Your subscription and reading access are unchanged. To get the email again, pick a time at <a href="/me">ntknews.org/me</a>.</p>');
+}
+
 async function anyActive(customerId) {
   const subs = await stripe('GET', '/subscriptions', { customer: customerId, status: 'all', limit: 10 });
   const live = (subs.data || []).filter(function (s) { return ACTIVE.indexOf(s.status) !== -1; });
@@ -172,6 +212,11 @@ exports.handler = async function (event) {
       portal: process.env.STRIPE_PORTAL_URL || null,
       plans: { monthly: PLANS.monthly.amount, yearly: PLANS.yearly.amount }
     });
+  }
+
+  if (q.unsub) {
+    try { return await unsubscribe(event, q); }
+    catch (e) { return page(502, 'Something went wrong', '<p>Nothing changed. Try the link again in a minute.</p>'); }
   }
 
   if (!enabled(event)) return json(503, { error: 'Subscriptions are not open yet.' });
@@ -244,7 +289,7 @@ exports.handler = async function (event) {
         let saved = 0;
         for (const id of ids) {
           if (!(await anyActive(id))) continue;
-          await stripe('POST', '/customers/' + id, { metadata: { email_hour: String(Number(body.hour)), email_tz: body.tz } });
+          await stripe('POST', '/customers/' + id, { metadata: { email_hour: String(Number(body.hour)), email_tz: body.tz, email_off: '' } });
           saved++;
         }
         return saved ? json(200, { saved: true }) : json(404, { error: 'No subscription found for this browser.' });

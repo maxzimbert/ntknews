@@ -1,0 +1,65 @@
+name: Subscriber daily email
+
+# T-0133. Hourly, a few minutes past: each active Stripe subscriber whose
+# local hour matches the one they set on /me gets today's edition, once.
+# scripts/digest-email.mjs holds the rules; Stripe metadata holds what was sent,
+# so a late, skipped or doubled run cannot send anyone two.
+#
+# Does nothing until the secrets exist. Off switch: set the repository
+# variable DIGEST_EMAIL to "off".
+
+on:
+  schedule:
+    - cron: '7 * * * *'
+  workflow_dispatch:
+    inputs:
+      only:
+        description: 'Just this Stripe customer (cus_...), for a test send'
+        required: false
+      force:
+        description: 'With "only": send now, whatever the hour or what was sent'
+        type: boolean
+        default: false
+      dry_run:
+        description: 'Build and log the email, send nothing'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: digest-email
+  cancel-in-progress: false
+
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    if: vars.DIGEST_EMAIL != 'off'
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          sparse-checkout: scripts
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+      - name: Send
+        env:
+          STRIPE_SECRET_KEY: ${{ secrets.STRIPE_SECRET_KEY }}
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          EMAIL_UNSUB_SECRET: ${{ secrets.EMAIL_UNSUB_SECRET }}
+          EMAIL_FROM: ${{ vars.EMAIL_FROM }}
+          EMAIL_REPLY_TO: ${{ vars.EMAIL_REPLY_TO }}
+          NTK_POSTAL_ADDRESS: ${{ vars.NTK_POSTAL_ADDRESS }}
+          STRIPE_PORTAL_URL: ${{ vars.STRIPE_PORTAL_URL }}
+          ONLY: ${{ inputs.only }}
+          FORCE: ${{ inputs.force }}
+          DRY: ${{ inputs.dry_run }}
+        run: |
+          if [ -z "$STRIPE_SECRET_KEY" ]; then echo "No STRIPE_SECRET_KEY secret yet: nothing to do."; exit 0; fi
+          args=()
+          [ -n "$ONLY" ] && args+=(--only "$ONLY")
+          [ "$FORCE" = "true" ] && args+=(--force)
+          [ "$DRY" = "true" ] && args+=(--dry-run)
+          node scripts/digest-email.mjs "${args[@]}"
