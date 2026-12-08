@@ -177,6 +177,8 @@ function world(gh) {
     bsWithHashes: async (ss) => { ss.forEach(s => { s.bs_story_hash = JSON.stringify([s.headline, s.lede, s.truth]); s.bs_text_hash = JSON.stringify([s.headline, s.lede, s.truth, s.backstory_row]); s.bs_hash = JSON.stringify([s.bs_text_hash, s.bs_edits || null]); }); return ss; },
   };
   env.bsxStoryChanged = new Function(fnSrc('bsxStoryChanged') + '; return bsxStoryChanged;')();
+  // T-0129: every model call adds the standing notes through withNotes; the real one, with no notes kept
+  env.withNotes = new Function('notesBlock', fnSrc('withNotes') + '; return withNotes;')(() => '');
   const L = new Function('env', 'with (env) {' + BSX + '\n; return {' + EXPORTS + '}; }')(env);
   return { L, env, PK, calls, ghWrites, draft: () => (gh['ntk-pulse/data/backstory-draft.json'] || {}).data, entry: (k) => (((gh['ntk-pulse/data/backstory-draft.json'] || {}).data || {}).stories || []).find(d => d.story_id === k) || {} };
 }
