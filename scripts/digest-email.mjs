@@ -9,9 +9,9 @@
 //   email_day   the subscriber's local date it was sent on (one email a local day)
 //   email_off   "1" after they unsubscribe; saving an hour on /me clears it
 //
-// The email is short on purpose: the lead paragraph of Today and the five
-// headlines, each linking to ntknews.org. It points at the edition, it is not
-// the edition. If it starts to read like a backlog, "State, not stream" is
+// What the email holds was set by the editor (2026-12-08): Today, the lead
+// photo, the stories as a numbered list linking to each, the lead story's first
+// Truths portion, yesterday's Moment of Then. Every link goes to ntknews.org. If it starts to read like a backlog, "State, not stream" is
 // the rule breaking (docs/decisions.md, 2026-12-03).
 //
 // Environment:
@@ -97,11 +97,55 @@ function esc(s) {
   return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 }
 
-// Today's lead paragraph, without Pulse's [STORY: id | label] markers.
-export function leadParagraph(text) {
-  const first = String(text || '').split(/\n\s*\n/)[0] || '';
-  return first.replace(/\s*\[STORY:[^\]]*\]/g, '').trim();
+// Today, rendered the way the app renders it (renderTodayOverviewHtml in
+// digest/index.html): [STORY: key | label] becomes a link to that story,
+// **bold**, *italic*, and a block of "- " lines becomes a list.
+export function todayHtml(text, stories, date, style) {
+  const byKey = Object.fromEntries((stories || []).map((s) => [s.key, s.permalink]));
+  let safe = esc(text || '');
+  safe = safe.replace(/\[STORY:\s*([^|\]]+?)\s*\|\s*([^\]]+?)\s*\]/g, (m, key, label) => {
+    const url = byKey[key.trim()];
+    return url ? `(<a href="${esc(track(url, date))}" style="${style.link}">${label.trim()}</a>)` : label.trim();
+  });
+  safe = safe.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>').replace(/\*([^*]+)\*/g, '<em>$1</em>');
+  return safe.split(/\n{2,}/).map((block) => {
+    const lines = block.split('\n').map((l) => l.trim()).filter(Boolean);
+    if (!lines.length) return '';
+    if (lines.every((l) => /^[-*]\s+/.test(l))) {
+      return `<ul style="${style.list}">` + lines.map((l) => `<li style="margin:0 0 6px">${l.replace(/^[-*]\s+/, '')}</li>`).join('') + '</ul>';
+    }
+    return `<p style="${style.p}">${lines.join('<br>')}</p>`;
+  }).join('\n');
 }
+
+export function todayText(text) {
+  return String(text || '')
+    .replace(/\s*\[STORY:[^\]]*\]/g, '')
+    .replace(/\*\*([^*]+)\*\*/g, '$1').replace(/\*([^*]+)\*/g, '$1').trim();
+}
+
+// The first Truths portion of a story: its first bold heading and the
+// paragraphs up to the next one. Only p, strong, em and http(s) links survive.
+export function firstTruth(html) {
+  const parts = String(html || '').split(/(?=<p>\s*<strong>)/);
+  const first = (parts[0].trim() ? parts[0] : parts[1] || '').trim();
+  const m = first.match(/^<p>\s*<strong>([\s\S]*?)<\/strong>\s*<\/p>([\s\S]*)$/);
+  const clean = (s) => s
+    .replace(/<a\s[^>]*href="(https?:\/\/[^"]+)"[^>]*>/gi, (x, href) => `\u0000a${href}\u0000`)
+    .replace(/<(\/?)(p|strong|em|\/a)>/gi, '\u0000$1$2\u0000')
+    .replace(/<\/a>/gi, '\u0000/a\u0000')
+    .replace(/<[^>]+>/g, '')
+    .replace(/\u0000a(https?:\/\/[^\u0000]+)\u0000/g, '<a href="$1">')
+    .replace(/\u0000(\/?)(p|strong|em)\u0000/g, '<$1$2>')
+    .replace(/\u0000\/a\u0000/g, '</a>');
+  const heading = m ? clean(m[1]).replace(/<[^>]+>/g, '') : '';
+  const body = clean(m ? m[2] : first).trim();
+  const paras = [...body.matchAll(/<p>([\s\S]*?)<\/p>/g)].map((x) => x[1].trim()).filter(Boolean);
+  return { heading, paragraphs: paras.length ? paras : (body ? [body] : []) };
+}
+
+const plainHtml = (s) => String(s).replace(/<a href="([^"]+)">([\s\S]*?)<\/a>/g, '$2').replace(/<[^>]+>/g, '')
+  .replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&');
 
 function track(url, date) {
   const u = new URL(url);
@@ -116,25 +160,51 @@ function prettyDate(iso) {
   return d.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', timeZone: 'UTC' });
 }
 
-// The email: subject, html, text. `ctx` carries the per-subscriber links.
+const FEEDBACK = 'max.zimbert@icloud.com';
+
+// The email, in the order the editor set on 2026-12-08: Today, the lead
+// story's photo, the stories as a numbered list, the lead story's first
+// Truths portion, yesterday's Moment of Then, a feedback line, the footer.
 export function buildEmail(edition, ctx) {
   const stories = edition.stories || [];
   const lead = stories[0] || {};
-  const firstSentence = (lead.headline || 'Today\'s edition').split(/(?<=[.?!])\s+/)[0];
-  const subject = firstSentence;
-  const when = prettyDate(edition.date);
-  const para = leadParagraph(edition.today);
-  const todayUrl = track(SITE + '/today', edition.date);
-  const bold = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
-  const plain = (s) => String(s).replace(/\*\*(.+?)\*\*/g, '$1');
+  const date = edition.date;
+  const subject = (lead.headline || 'Today\'s edition').split(/(?<=[.?!])\s+/)[0];
+  const when = prettyDate(date);
+  const todayUrl = track(SITE + '/today', date);
+  const truth = firstTruth(lead.truth);
+  const fact = edition.previousMomentOfThen || '';
 
   const ink = '#1a1a1a', muted = '#6b6b6b', rule = '#e4e0d8';
-  const storyHtml = stories.map((s) => `
-      <tr><td style="padding:14px 0;border-top:1px solid ${rule}">
-        ${s.category ? `<div style="font:600 11px/1.4 -apple-system,Helvetica,Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:${muted}">${esc(s.category)}</div>` : ''}
-        <a href="${esc(track(s.permalink, edition.date))}" style="font:600 18px/1.35 Georgia,serif;color:${ink};text-decoration:none">${esc(s.headline)}</a>
+  const sans = '-apple-system,Helvetica,Arial,sans-serif';
+  const style = {
+    p: `font:17px/1.55 Georgia,serif;color:${ink};margin:0 0 14px`,
+    list: `font:17px/1.55 Georgia,serif;color:${ink};margin:0 0 14px;padding-left:22px`,
+    link: `color:${ink};text-decoration:underline`
+  };
+  const label = (t) => `<div style="font:700 11px/1.4 ${sans};letter-spacing:.1em;text-transform:uppercase;color:${muted};margin:26px 0 10px">${t}</div>`;
+  const link = (url, text, css) => `<a href="${esc(track(url, date))}" style="${css}">${text}</a>`;
+
+  const hero = lead.image
+    ? `<a href="${esc(track(lead.permalink, date))}"><img src="${esc(lead.image)}" width="504" alt="${esc(lead.headline)}" style="display:block;width:100%;max-width:504px;height:auto;border:0;border-radius:4px;margin:22px 0 4px"></a>`
+    : '';
+
+  const list = stories.map((s, i) => `
+      <tr><td valign="top" style="padding:12px 12px 12px 0;border-top:1px solid ${rule};font:700 18px/1.35 Georgia,serif;color:${muted};width:22px">${i + 1}.</td>
+      <td style="padding:12px 0;border-top:1px solid ${rule}">
+        ${link(s.permalink, esc(s.headline), `font:600 18px/1.35 Georgia,serif;color:${ink};text-decoration:none`)}
         ${s.lede ? `<div style="font:15px/1.5 Georgia,serif;color:${muted};padding-top:4px">${esc(s.lede)}</div>` : ''}
       </td></tr>`).join('');
+
+  const truthHtml = truth.paragraphs.length ? `
+  ${label('Truths, from story 1')}
+  ${truth.heading ? `<p style="font:600 19px/1.35 Georgia,serif;color:${ink};margin:0 0 10px">${truth.heading}</p>` : ''}
+  ${truth.paragraphs.map((p) => `<p style="${style.p}">${p.replace(/<a href="/g, `<a style="${style.link}" href="`)}</p>`).join('\n  ')}
+  <p style="margin:0">${link(lead.permalink, 'Read the whole story &rarr;', `font:600 15px/1.4 ${sans};color:${ink}`)}</p>` : '';
+
+  const factHtml = fact ? `
+  ${label('Yesterday\'s Moment of Then')}
+  <p style="font:italic 16px/1.55 Georgia,serif;color:${ink};margin:0">${esc(fact)}</p>` : '';
 
   const html = `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -142,13 +212,20 @@ export function buildEmail(edition, ctx) {
 <body style="margin:0;padding:0;background:#f7f5f0">
 <div style="display:none;max-height:0;overflow:hidden">${esc(lead.lede || '')}</div>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f7f5f0"><tr><td align="center" style="padding:24px 16px">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#ffffff;border-radius:6px"><tr><td style="padding:28px 28px 8px">
-  <div style="font:700 13px/1.4 -apple-system,Helvetica,Arial,sans-serif;letter-spacing:.06em;color:${ink}">NTK NEWS <span style="font-weight:400;color:${muted}">&middot; ${esc(when)}</span></div>
-  ${para ? `<p style="font:17px/1.55 Georgia,serif;color:${ink};margin:18px 0 6px">${bold(para)}</p>` : ''}
-  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-top:12px">${storyHtml}</table>
-  <p style="margin:20px 0 28px"><a href="${esc(todayUrl)}" style="display:inline-block;background:${ink};color:#ffffff;font:600 15px/1 -apple-system,Helvetica,Arial,sans-serif;padding:13px 20px;border-radius:4px;text-decoration:none">Read today's edition</a></p>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#ffffff;border-radius:6px"><tr><td style="padding:28px 28px 30px">
+  <div style="font:700 13px/1.4 ${sans};letter-spacing:.06em;color:${ink}">NTK NEWS <span style="font-weight:400;color:${muted}">&middot; ${esc(when)}</span></div>
+  ${label('Today')}
+  ${todayHtml(edition.today, stories, date, style)}
+  ${hero}
+  ${label('The digest')}
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0">${list}</table>
+  <p style="margin:18px 0 0"><a href="${esc(todayUrl)}" style="display:inline-block;background:${ink};color:#ffffff;font:600 15px/1 ${sans};padding:13px 20px;border-radius:4px;text-decoration:none">Read today's edition</a></p>
+  ${truthHtml}
+  ${factHtml}
 </td></tr></table>
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px"><tr><td style="padding:18px 28px;font:12px/1.6 -apple-system,Helvetica,Arial,sans-serif;color:${muted}">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px"><tr><td style="padding:18px 28px 0;font:14px/1.6 ${sans};color:${ink}">
+  Something wrong, or something you want? <a href="mailto:${FEEDBACK}?subject=${encodeURIComponent('NTK feedback, ' + date)}" style="color:${ink}">Send feedback to ${FEEDBACK}</a>
+</td></tr><tr><td style="padding:14px 28px 18px;font:12px/1.6 ${sans};color:${muted}">
   You get this because you subscribe to NTK News: one email a day, at the hour you set at <a href="${SITE}/me" style="color:${muted}">ntknews.org/me</a>.<br>
   <a href="${esc(ctx.unsubscribe)}" style="color:${muted}">Unsubscribe from these emails</a> (your subscription and reading access stay)${ctx.portal ? ` &middot; <a href="${esc(ctx.portal)}" style="color:${muted}">Manage billing</a>` : ''}.<br>
   NTK News &middot; ${esc(ctx.address)}
@@ -159,10 +236,16 @@ export function buildEmail(edition, ctx) {
   const text = [
     `NTK News, ${when}`,
     '',
-    para ? plain(para) : null,
-    para ? '' : null,
-    ...stories.flatMap((s) => [s.headline, s.lede, track(s.permalink, edition.date), '']),
+    'TODAY',
+    todayText(edition.today),
+    '',
+    'THE DIGEST',
+    ...stories.flatMap((s, i) => [`${i + 1}. ${s.headline}`, `   ${s.lede}`, `   ${track(s.permalink, date)}`, '']),
     `Read today's edition: ${todayUrl}`,
+    ...(truth.paragraphs.length ? ['', 'TRUTHS, FROM STORY 1', truth.heading, '', ...truth.paragraphs.map(plainHtml).flatMap((p) => [p, '']), `Read the whole story: ${track(lead.permalink, date)}`] : []),
+    ...(fact ? ['', "YESTERDAY'S MOMENT OF THEN", fact] : []),
+    '',
+    `Send feedback to ${FEEDBACK}`,
     '',
     '--',
     `You get this because you subscribe to NTK News: one email a day, at the hour you set at ${SITE}/me.`,

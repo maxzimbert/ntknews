@@ -946,15 +946,32 @@ ARCHIVE_TEMPLATE = """<!DOCTYPE html>
 """
 
 
-def write_edition_json(path, date_str, stories, today):
+def read_js_string(html, name):
+    """The value of `const <name> = "...";` in the app, or "" if absent."""
+    m = re.search(r'const ' + re.escape(name) + r' = ("(?:[^"\\]|\\.)*");', html)
+    if not m:
+        return ""
+    try:
+        return json.loads(m.group(1))
+    except ValueError:
+        return ""
+
+
+def write_edition_json(path, date_str, stories, today, images, previous_fact):
+    """The email's shape, set by the editor 2026-12-08: Today in full, the lead
+    story's photo, the stories as a numbered list, the lead story's first
+    Truths portion, yesterday's Moment of Then."""
     edition = {
         "date": date_str,
         "publishedAt": datetime.now(timezone.utc).isoformat(),
         "today": (today or {}).get("text", ""),
-        "stories": [{"headline": s.get("headline", ""), "lede": s.get("lede", ""),
-                     "category": s.get("category", ""), "permalink": s["permalink"]}
-                    for s in stories],
+        "previousMomentOfThen": previous_fact or "",
+        "stories": [{"key": s.get("key", ""), "headline": s.get("headline", ""), "lede": s.get("lede", ""),
+                     "category": s.get("category", ""), "permalink": s["permalink"], "image": img}
+                    for s, img in zip(stories, images)],
     }
+    if stories:
+        edition["stories"][0]["truth"] = stories[0].get("truth", "")
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(edition, indent=1, ensure_ascii=False) + "\n")
     log(f"  edition.json: {len(stories)} stories for the subscriber email")
@@ -1082,6 +1099,9 @@ def main():
     log(f"  edition card: {'yes' if edition_card else 'no, using the site default'}")
 
     current_html = live_index_path.read_text()
+    # T-0133: the Moment of Then being replaced is yesterday's; the email shows
+    # that one, so today's stays a reward for finishing the digest in the app.
+    previous_fact = read_js_string(current_html, "funFact")
     new_html = regenerate_homepage(current_html, stories, fun_fact)
     new_html = regenerate_today(new_html, today)
     new_html = regenerate_og_edition(new_html, edition_image_url)
@@ -1110,6 +1130,7 @@ def main():
     # homepage's stories array and the actual page built on disk can never
     # drift apart from each other.
     headlines_meta = []
+    image_by_slug = {}
     for story, slug in zip(stories, slugs):
         story_dir = dated_dir / slug
         story_dir.mkdir(parents=True, exist_ok=True)
@@ -1122,6 +1143,7 @@ def main():
                 image_rel_url = f"../../images/{img_name}"
                 image_abs_url = f"{base_url}/digest/images/{img_name}"
 
+        image_by_slug[slug] = image_abs_url
         card_abs_url = f"{canonical_url}share/og.jpg" if render_og_card(story, story_dir, repo_root) else None
 
         page = build_story_page(story, image_rel_url, image_abs_url, canonical_url, card_abs_url)
@@ -1134,7 +1156,8 @@ def main():
     # 5b. T-0133: the edition the subscriber email is built from
     # (scripts/digest-email.mjs reads it from ntknews.org). Only what the
     # email shows: it points at the site, it does not replace it.
-    write_edition_json(digest_dir / "data" / "edition.json", date_str, stories, today)
+    write_edition_json(digest_dir / "data" / "edition.json", date_str, stories, today,
+                       [image_by_slug.get(sl) for sl in slugs], previous_fact)
 
     # 6. Archive, rebuilt from what's actually on disk.
     rebuild_archive(digest_dir, base_url)
