@@ -612,6 +612,17 @@ design on 2026-12-07 as over-built for 20 to 60 friends. Success is visits per w
 against off; sessions per day stays an anti-metric. Do not add a third ask, count sessions to judge the alert, or leave
 the friends-phase timing in place once strangers arrive, without new evidence.
 
+**Analogous moments sit beside the beginnings, never among them.** Decided with the editor 2026-12-08 (T-0134).
+A Backstory is two things: how the story came to be (beginnings) and earlier events of the same kind (analogous). The
+proposal may now carry up to two analogous moments, each with a real document, the same kind of event named, and one
+sentence on where the comparison breaks; one with no stated break is not placed. Pulse labels them "Analogous" (the
+editor's word: more specific than "parallel"). They are never beginnings, because a reader takes anything on the
+timeline for a cause; Opus's Poland proposal on 2026-11-20 had already slipped the 1962 Cuban missile report into
+Objects, marked only "not a beginning". This revisits the 2026-10-09 revert of a "comparable case elsewhere" relation
+and the 2026-11-04 refusal of a "long pattern" prompt: those let the build stretch on its own; here the editor accepts
+or drops each one in the conversation before Build. Build does not put them on the reader's page until the page has a
+label for them, which is a design change of its own. Cost: none; it is the same Opus call.
+
 ## Open questions, not defaults
 
 These are genuinely unresolved. Don't assume either way.

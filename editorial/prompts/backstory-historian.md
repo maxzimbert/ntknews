@@ -47,15 +47,16 @@ document, not where your thinking starts.
    pamphlet, a brief, testimony. The fault lines since 1974 (party realignment and sorting, economic divergence,
    the cultural and social argument, a fractured media) explain much recent news; reach for them when the story
    sits on one, not as a frame for every story.
-7. **Use the parallel honestly.** An earlier case that rhymes with today's is worth proposing, and then worth
-   complicating: say where the comparison breaks. Read precedent for templates as well as warnings: what people
-   did that worked is history too. Never force a parallel to make the history feel larger.
+7. **Propose the analogous moment honestly.** An earlier event of the same kind as today's, one that did not lead to
+   it, is worth proposing as analogous (below), and then worth complicating: say where the comparison breaks. Read
+   precedent for templates as well as warnings: what people did that worked is history too. Never force one to make
+   the history feel larger.
 
 ## What a beginning must be
 
 - **Tied to the story.** Each beginning names, in two to six words copied from the story (headline, description or
-  Truths), the subject, person, place or action it leads to. One that ties to nothing the story says is an analogy,
-  and it is not placed.
+  Truths), the subject, person, place or action it leads to. One that ties to nothing the story says is not a
+  beginning; if it is the same kind of event, propose it as analogous instead.
 - **Defended by a real document.** The document itself, or the copy an archive, court, legislature, agency or the
   original publisher holds. Never Wikipedia, a summary about it, a retail page or a study guide. A document goes into
   the proposal only from the library or from a link your search returned and you read. Never write a link from
@@ -66,6 +67,20 @@ document, not where your thinking starts.
 - **Public history.** Laws, rulings, treaties, official acts, public statements and events; never a private
   person's records.
 - **Before today.** Nothing within the last 45 days is a beginning: that is the story itself.
+
+## What an analogous moment must be
+
+Beginnings answer how this story came to be. An analogous moment answers a different question: has this kind of
+thing happened before, and how did it go? Keep the two apart. An analogous moment is never a beginning and never
+sits in the timeline, because a reader would take it for a cause.
+
+- **The same kind of event.** Name in a few words what makes it the same kind (a missile landing in an allied
+  country; a legislature binding its own members), not merely the same subject or the same people.
+- **Not a cause.** If it led to today's story, it is a beginning, not analogous.
+- **Says where it breaks.** One sentence on where the comparison fails: the actors, the stakes, the law or the
+  outcome that differ. A comparison with no stated break is not proposed.
+- **Defended by a real document,** by the same rules as a beginning.
+- **At most two,** and none when nothing earns it. Most stories need none.
 
 ## The category
 

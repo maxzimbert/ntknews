@@ -64,7 +64,10 @@ const replies = {
       { year: '1989', id: 'm-reform', ties_to: 'members of Congress', asked: false },
       { year: '2012', id: 'm-stock', ties_to: 'STOCK Act of 2012', asked: false },
       { year: '1918', id: 'm-fourteen', ties_to: 'League of Nations covenant', asked: false }],
-    later: [], lacks: 'No House or Senate ethics committee rulings on stock trades.' }),
+    later: [], lacks: 'No House or Senate ethics committee rulings on stock trades.',
+    // T-0134: one analogous moment that says where it breaks, and one that does not
+    analogous: [{ year: '1978', id: 'm-humphrey', same_kind: 'Congress binding an institution by statute', breaks: 'It bound the central bank, not Congress itself.' },
+      { year: '1913', id: 'm-fedact', same_kind: 'a new federal rule', breaks: '' }] }),
   proposeS2: () => ({ reply: '', category: 'The Federal Reserve', contest: 'Whether the central bank should answer first for stable prices, or share that duty equally with keeping people at work.',
     starts: '1978', beginnings: [
       { year: '1913', id: 'm-fedact', ties_to: 'Federal Reserve', asked: false },
@@ -375,6 +378,24 @@ const GH = { 'editorial/research-ledger.json': { data: JSON.parse(JSON.stringify
   check('editor: what the editor typed is never rewritten',
     before.title === TYPED && ch.title === TYPED && e.chat[0].text === EDITOR_SAYS && e.chat[0].role === 'editor' && prop.contest === 'Who polices lawmakers\u2019 trades?' && ch.contest === prop.contest,
     { title: [before.title, ch.title], said: e.chat[0] });
+
+  // ── T-0134: analogous moments ───────────────────────────────────────────────────────────────────────────
+  const an1 = e1.proposal.analogous || [], left1 = e1.proposal.left_out || [];
+  check('analogous: a proposal keeps analogous moments apart from the beginnings and Objects, each saying where it breaks',
+    an1.length === 1 && an1[0].object_id === 'm-humphrey' && /central bank/.test(an1[0].breaks)
+    && !e1.proposal.beginnings.some(b => b.object_id === 'm-humphrey') && !e1.proposal.objects.includes('m-humphrey')
+    && left1.some(d => /Federal Reserve Act/.test(d.title) && /where the comparison breaks/.test(d.reason)),
+    { an1, left1 });
+  check('analogous: Pulse shows them under ANALOGOUS, apart from the beginnings',
+    /ANALOGOUS[\s\S]*Full Employment and Balanced Growth Act[\s\S]*where it breaks/.test(page) && page.indexOf('ANALOGOUS') > page.indexOf('BEGINNINGS'), page.slice(0, 300));
+  const built = w.entry('s1');
+  check("analogous: they stay through the conversation and Build leaves them off the reader's page",
+    (built.proposal.analogous || []).some(a => a.object_id === 'm-humphrey') && !(before.case || []).some(o => o.object_id === 'm-humphrey')
+    && !(before.beginnings || []).some(b => b.object_id === 'm-humphrey'),
+    { analogous: built.proposal.analogous, kase: (before.case || []).map(o => o.object_id) });
+  const dA = { beginnings: [], later: [], docs: { x: { title: 'Act X' } }, analogous: [] }, dB = Object.assign({}, dA, { analogous: [{ year: '1950', object_id: 'x', breaks: 'b' }] });
+  check('analogous: a turn says when one is added or dropped', w.L.bspDiff(dA, dB).join() === 'added analogous 1950: Act X' && w.L.bspDiff(dB, dA).join() === 'dropped analogous 1950: Act X',
+    [w.L.bspDiff(dA, dB), w.L.bspDiff(dB, dA)]);
 
   // ── T-0117's machinery stays gone; the cost is measured ─────────────────────────────────────────────────────
   check("t-0117: no holds, verdicts, Ship anyway or three scopes in Pulse", !/Ship anyway|held: weak|shipped_anyway|scope_picks|bsxSelfReview|bsxHold\(/.test(html), null);

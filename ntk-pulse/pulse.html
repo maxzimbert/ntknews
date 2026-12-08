@@ -5360,10 +5360,22 @@ function bspShape(j, lib, story, prev, urls){
     docs[r.id]=r.doc; later.push(r.id);
   });
   later.sort((a,b)=>String(docs[a].year).localeCompare(String(docs[b].year)));
+  // T-0134: analogous moments, up to two: the same kind of event, not a cause of this one. Not tied to the story's words
+  // (that is what makes them analogous rather than beginnings), but each must say where the comparison breaks.
+  const analogous=[];
+  (Array.isArray(j.analogous)?j.analogous:((prev&&prev.analogous)||[]).map(a=>({id:a.object_id, year:a.year, same_kind:a.same_kind, breaks:a.breaks}))).forEach(a=>{
+    const r=resolve(a); if (!r.id){ dropped.push({year:String((a&&a.year)||'').slice(0,4), title:r.title, reason:r.reason}); return; }
+    const year=String((a&&a.year)||r.doc.year||'').slice(0,4), breaks=String((a&&a.breaks)||'').trim().slice(0,300);
+    if (!/^\d{4}$/.test(year)){ dropped.push({year:'', title:r.doc.title, reason:'it has no year'}); return; }
+    if (!breaks){ dropped.push({year:year, title:r.doc.title, reason:'an analogous moment must say where the comparison breaks'}); return; }
+    if (begs.some(b=>b.object_id===r.id) || later.includes(r.id) || analogous.some(x=>x.object_id===r.id) || analogous.length>=2) return;
+    docs[r.id]=r.doc; analogous.push({year:year, object_id:r.id, same_kind:String(a.same_kind||'').trim().slice(0,120), breaks:breaks});
+  });
+  analogous.sort((a,b)=>a.year.localeCompare(b.year));
   let starts=String(j.starts||(prev&&prev.starts)||'').trim().slice(0,4);
   if (!/^\d{4}$/.test(starts) || (+starts>=now && !j.starts_asked)){ const sb=begs.filter(b=>+b.year<now).slice(-1)[0]; starts=sb?sb.year:''; }
   const proposal={v:1, category:String(j.category||(prev&&prev.category)||'').trim().slice(0,60), contest:String(j.contest||(prev&&prev.contest)||'').trim(),
-    starts:starts, beginnings:begs, later:later, objects:begs.map(b=>b.object_id).concat(later), docs:docs,
+    starts:starts, beginnings:begs, later:later, objects:begs.map(b=>b.object_id).concat(later), analogous:analogous, docs:docs,
     lacks:String(j.lacks===undefined?((prev&&prev.lacks)||''):(j.lacks||'')).trim().slice(0,2000),
     missing:bspMissing(j.missing===undefined?((prev&&prev.missing)||[]):j.missing, begs, docs)};
   return {proposal:proposal, dropped:dropped};
@@ -5409,13 +5421,16 @@ function bspDiff(a, b){
   (a.beginnings||[]).forEach(x=>{ if (!bb[x.object_id]) out.push('dropped beginning '+x.year+': '+t(a, x.object_id)); });
   (b.later||[]).forEach(id=>{ if (!(a.later||[]).includes(id) && !ab[id]) out.push('added document: '+t(b, id)); });
   (a.later||[]).forEach(id=>{ if (!(b.later||[]).includes(id) && !bb[id]) out.push('dropped document: '+t(a, id)); });
+  const an=p=>(p.analogous||[]).map(x=>x.object_id), aa=an(a), ba=an(b);
+  (b.analogous||[]).forEach(x=>{ if (!aa.includes(x.object_id)) out.push('added analogous '+x.year+': '+t(b, x.object_id)); });
+  (a.analogous||[]).forEach(x=>{ if (!ba.includes(x.object_id)) out.push('dropped analogous '+x.year+': '+t(a, x.object_id)); });
   return out;
 }
-const BSP_SHAPE='JSON only: {"reply":"one or two sentences to the editor","category":"two to five words","contest":"Whether ...","starts":"YYYY","beginnings":[{"year":"YYYY","id":"a library id, or the id of a document already in the proposal","ties_to":"two to six words copied from the story","asked":false},{"year":"YYYY","found":{"title":"the document\'s exact title","author":"who issued or wrote it","year":"YYYY","source":"the archive or publisher","source_url":"the exact link the search returned","source_kind":"document | news","why_no_primary":"news only: why no primary source would do","evidence_quote":"one sentence copied from that page"},"ties_to":"...","asked":false}],"later":["Objects beyond the documents of the beginnings: up to two ids, or {\\"found\\":{...}}"],"lacks":"one line on what the library lacks for this history, or empty","missing":[{"year":"YYYY","event":"the event, named so it can be looked up","why":"one sentence: how it led to today","look_for":"the document that would defend it"}],"parts":{"title|stakes|here":"after Build only: a note on a part to rewrite"}}';
+const BSP_SHAPE='JSON only: {"reply":"one or two sentences to the editor","category":"two to five words","contest":"Whether ...","starts":"YYYY","beginnings":[{"year":"YYYY","id":"a library id, or the id of a document already in the proposal","ties_to":"two to six words copied from the story","asked":false},{"year":"YYYY","found":{"title":"the document\'s exact title","author":"who issued or wrote it","year":"YYYY","source":"the archive or publisher","source_url":"the exact link the search returned","source_kind":"document | news","why_no_primary":"news only: why no primary source would do","evidence_quote":"one sentence copied from that page"},"ties_to":"...","asked":false}],"later":["Objects beyond the documents of the beginnings: up to two ids, or {\\"found\\":{...}}"],"analogous":[{"year":"YYYY","id":"a library id, or a document already in the proposal; or found:{...} as in beginnings","same_kind":"a few words: what makes it the same kind of event","breaks":"one sentence: where the comparison breaks"}],"lacks":"one line on what the library lacks for this history, or empty","missing":[{"year":"YYYY","event":"the event, named so it can be looked up","why":"one sentence: how it led to today","look_for":"the document that would defend it"}],"parts":{"title|stakes|here":"after Build only: a note on a part to rewrite"}}';
 // One Opus call on a proposal: the first one (no prev, no message) or a turn of the conversation.
 function bspPrompt(method, story, lib, cands, prev, chat, rowNames, editorRow, message, page){
   const propDocs=prev?Object.values(prev.docs||{}).map(d=>'- '+d.id+' | '+d.year+' | '+(d.source_kind==='news'?'[NEWS REPORT] ':d.source_kind==='library'?'[EDITOR\'S LIBRARY] ':d.kind==='web'?'[FOUND ON THE WEB] ':'')+String(d.title).slice(0,110)+' | '+String(d.author||'').slice(0,50)).join('\n'):'';
-  const cur=prev?JSON.stringify({category:prev.category, contest:prev.contest, starts:prev.starts, beginnings:prev.beginnings.map(b=>({year:b.year, id:b.object_id, ties_to:b.ties_to, asked:!!b.asked})), later:prev.later, lacks:prev.lacks}):'';
+  const cur=prev?JSON.stringify({category:prev.category, contest:prev.contest, starts:prev.starts, beginnings:prev.beginnings.map(b=>({year:b.year, id:b.object_id, ties_to:b.ties_to, asked:!!b.asked})), later:prev.later, analogous:(prev.analogous||[]).map(a=>({year:a.year, id:a.object_id, same_kind:a.same_kind, breaks:a.breaks})), lacks:prev.lacks}):'';
   const talk=(chat||[]).filter(m=>m.role==='editor'||m.role==='historian').map(m=>(m.role==='editor'?'EDITOR: ':'YOU: ')+m.text+(m.changed&&m.changed.length?' [changed: '+m.changed.join('; ')+']':'')).join('\n');
   // the checks a web find must pass, said up front, so Opus picks a source that will be placed (2026-11-18: UPI, Variety
   // and Amazon's own press site were found, then turned down, and the reply said all were placed)
@@ -5592,7 +5607,7 @@ function bspFromPage(c, prop){
   const begs=(c.beginnings||[]).map(b=>Object.assign({year:String(b.year).slice(0,4), object_id:b.object_id, ties_to:b.ties_to||(old[b.object_id]||{}).ties_to||'', asked:true}));
   const later=(c.case||[]).map(o=>o.object_id).filter(i=>!on.has(i));
   return {v:1, category:c.row||prop.category||'', contest:c.contest||prop.contest||'', starts:(c.starts&&c.starts.year)||prop.starts||'',
-    beginnings:begs, later:later, objects:begs.map(b=>b.object_id).concat(later), docs:docs, lacks:prop.lacks||'', missing:prop.missing||[], at:prop.at||new Date().toISOString()};
+    beginnings:begs, later:later, objects:begs.map(b=>b.object_id).concat(later), analogous:prop.analogous||[], docs:docs, lacks:prop.lacks||'', missing:prop.missing||[], at:prop.at||new Date().toISOString()};
 }
 // The parts a message after Build may ask to rewrite alone. Each is a short note in the editor's sense, which the
 // part's revise (bsxRevise) does exactly as asked.
@@ -5635,8 +5650,10 @@ function bspKeepVersions(list, prev, next, label){
 // year and tie), otherwise as one of the Objects. Nothing else changes.
 function bspAddBack(cur, ver, id){
   const next=JSON.parse(JSON.stringify(cur||{})), v=ver||{}, doc=(v.docs||{})[id];
-  if (!doc || (next.objects||[]).includes(id)) return next;
+  if (!doc || (next.objects||[]).includes(id) || (next.analogous||[]).some(x=>x.object_id===id)) return next;
   next.docs=Object.assign({}, next.docs||{}, {[id]:doc});
+  const an=(v.analogous||[]).find(x=>x.object_id===id);   // T-0134: an analogous moment comes back as one
+  if (an){ next.analogous=(next.analogous||[]).concat([an]).sort((a,c)=>String(a.year).localeCompare(String(c.year))); return next; }
   const b=(v.beginnings||[]).find(x=>x.object_id===id);
   if (b){ next.beginnings=(next.beginnings||[]).concat([Object.assign({}, b, {asked:true})]).sort((a,c)=>String(a.year).localeCompare(String(c.year))); }
   else next.later=(next.later||[]).concat([id]);
@@ -6210,6 +6227,10 @@ function bspProposalHtml(p, tickable){
     +row('BEGINNINGS', (p.beginnings||[]).map(b=>`<div style="margin:3px 0"><b>${esc(b.year)}</b> ${bspDocHtml(p, b.object_id)}${b.ties_to?` <span style="font:11px sans-serif;color:var(--dim)">ties to “${esc(b.ties_to)}”</span>`:''}</div>`).join('')||'<i>none</i>')
     // Objects: every document on the page's case, the beginnings' own and the others (the editor, 2026-11-17: "name it Objects")
     +row('OBJECTS', (p.objects||[]).slice().sort((a,b)=>String(((p.docs||{})[a]||{}).year).localeCompare(String(((p.docs||{})[b]||{}).year))).map(id=>`<div style="margin:3px 0"><b>${esc(((p.docs||{})[id]||{}).year||'')}</b> ${bspDocHtml(p, id)}${(p.beginnings||[]).some(b=>b.object_id===id)?'':' <span style="font:11px sans-serif;color:var(--dim)">not a beginning</span>'}</div>`).join('')||'<span style="color:var(--dim)">none</span>')
+    // T-0134: analogous moments, apart from the beginnings: the same kind of event, for comparison. Pulse only for now:
+    // Build does not put them on the reader's page until the page has a label for them.
+    +row('ANALOGOUS', (p.analogous||[]).map(a=>`<div style="margin:3px 0"><b>${esc(a.year)}</b> ${bspDocHtml(p, a.object_id)}${a.same_kind?` <span style="font:11px sans-serif;color:var(--dim)">same kind: ${esc(a.same_kind)}</span>`:''}<br><span style="font-size:12px;color:var(--dim)">where it breaks: ${esc(a.breaks)}</span></div>`).join('')
+      +`<div style="font:11px sans-serif;color:var(--dim);margin-top:2px">${(p.analogous||[]).length?'Not a beginning: the same kind of event, for comparison. Shown here only; not on the reader\'s page yet.':'none proposed'}</div>`)
     +(p.lacks?`<div style="font-size:12.5px;color:var(--dim);margin-top:6px;white-space:pre-wrap">What the library lacks: ${esc(p.lacks)}</div>`:'')
     +((p.missing||[]).length?`<div style="margin-top:8px;border-top:1px solid var(--rule);padding-top:6px"><b style="font:700 10.5px sans-serif;letter-spacing:.06em">EVENTS WITHOUT A DOCUMENT YET</b>
       ${tickable?'<div style="font-size:11.5px;color:var(--dim);margin:2px 0 4px">Tick the ones you want, and Opus finds a document for each and adds it to the beginnings and Objects.</div>':''}
