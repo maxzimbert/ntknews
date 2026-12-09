@@ -18,6 +18,8 @@ anchor: scripts/digest-email.mjs
 - Unsubscribe: `subscription.js` takes `?unsub=cus_…&t=<HMAC>`. GET shows a confirm page, because mail scanners open links. POST, from that page or a mail app's one-click, sets `email_off=1`. Reading access is untouched. Saving an hour on `/me` clears `email_off`.
 - Provider: Resend, picked by the editor 2026-12-08. It goes through Resend's REST API, with no SDK. `send()` is the only function that knows which provider it is.
 
+Setup so far, 2026-12-09: Resend's domain `mail.ntknews.org` is verified (its DNS lives at Northwest Registered Agent, not Netlify). GitHub has the secrets `RESEND_API_KEY`, `STRIPE_SECRET_KEY` (sandbox) and `EMAIL_UNSUB_SECRET`, and the variables `EMAIL_FROM`, `EMAIL_REPLY_TO` and `NTK_POSTAL_ADDRESS`. Netlify has `EMAIL_UNSUB_SECRET` and `STRIPE_SECRET_KEY`. Netlify skips builds where no file changed (`ignore` in `netlify.toml`), so an empty commit will not pick up a new variable. Change a file, or use Clear cache and deploy.
+
 ## Why
 
 The editor's subscription decision (`docs/decisions.md`, 2026-12-03) includes one email a day, and records that this sits against "State, not stream". The first build sent only Today's first paragraph and the headlines, so the site stayed the destination. The editor widened it on 2026-12-08 to the full Today, the lead photo, story 1's first Truths portion and yesterday's Moment of Then. Truths are free on the site anyway (T-0131), and the paid sections stay out of the email. If it grows into a recap of what you missed, "State, not stream" is the rule breaking.
