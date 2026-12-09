@@ -26,6 +26,16 @@ Next, roughly in order, each waiting on the one before:
 
 ---
 
+## Subscriber email (captured 2026-12-09)
+
+- **Improve email delivery timing from GitHub scheduler to more precision (T-0136, proposed).** The daily email
+  (T-0133) lands 7 to 40 minutes after the subscriber's hour, because GitHub starts scheduled runs late. The leading
+  option is Resend's `scheduled_at` (queue each email for the exact minute after a publish, and cancel it on
+  unsubscribe or an hour change). The others are a Netlify scheduled function (after the live Stripe key) and an
+  outside timer. Verify Resend's scheduling limits on the free plan first.
+
+---
+
 ## Backstory per story: open, not to solve yet (captured 2026-10-28)
 
 The build is T-0109 (draft before publish), T-0110 (compose per story), T-0111 (research once),

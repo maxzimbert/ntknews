@@ -2,7 +2,7 @@
 id: T-0133
 title: Each subscriber gets one short digest email a day at the hour they set on /me
 status: BUILT
-tags: [digest, email, feature]
+tags: [digest, feature]
 anchor: scripts/digest-email.mjs
 ---
 
