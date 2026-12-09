@@ -1,27 +1,35 @@
 name: Subscriber daily email
 
-# T-0133. Hourly, a few minutes past: each active Stripe subscriber whose
-# local hour matches the one they set on /me gets today's edition, once.
-# scripts/digest-email.mjs holds the rules; Stripe metadata holds what was sent,
-# so a late, skipped or doubled run cannot send anyone two.
+# T-0133 / T-0136. Queues each active Stripe subscriber's email with Resend
+# for the exact minute of the hour they set on /me. Resend does the timing;
+# this job only has to run once after a publish, at any time.
+#
+# Triggers:
+#   - when "NTK Pulse — Publish to Digest" finishes. Not a push trigger: the
+#     publish job commits with GITHUB_TOKEN, and GitHub starts no workflow from
+#     those commits. workflow_run is the exception that fires.
+#   - hourly, as a backstop for anyone the publish run missed (a subscriber who
+#     joined after it). GitHub drops scheduled runs under load (none ran for 8+
+#     hours on 2026-12-09), so nothing depends on this one.
+#   - by hand.
+# Stripe metadata records what is queued, so extra runs never queue twice.
 #
 # Does nothing until the secrets exist. Off switch: set the repository
 # variable DIGEST_EMAIL to "off".
 
 on:
+  workflow_run:
+    workflows: ['NTK Pulse — Publish to Digest']
+    types: [completed]
   schedule:
-    - cron: '7 * * * *'
+    - cron: '23 * * * *'
   workflow_dispatch:
     inputs:
       only:
-        description: 'Just this Stripe customer (cus_...), for a test send'
+        description: 'Just this Stripe customer (cus_...)'
         required: false
-      force:
-        description: 'With "only": send now, whatever the hour or what was sent'
-        type: boolean
-        default: false
       dry_run:
-        description: 'Build and log the email, send nothing'
+        description: 'Say what would be queued, queue nothing'
         type: boolean
         default: false
 
@@ -33,18 +41,23 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  send:
+  queue:
     runs-on: ubuntu-latest
     timeout-minutes: 20
-    if: vars.DIGEST_EMAIL != 'off'
+    if: vars.DIGEST_EMAIL != 'off' && (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success')
     steps:
+      # The edition comes from main as the publish job left it, so this never
+      # waits on Netlify's deploy of the same commit.
       - uses: actions/checkout@v5
         with:
-          sparse-checkout: scripts
+          ref: main
+          sparse-checkout: |
+            scripts
+            digest/data
       - uses: actions/setup-node@v5
         with:
           node-version: '22'
-      - name: Send
+      - name: Queue
         env:
           STRIPE_SECRET_KEY: ${{ secrets.STRIPE_SECRET_KEY }}
           RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
@@ -54,12 +67,10 @@ jobs:
           NTK_POSTAL_ADDRESS: ${{ vars.NTK_POSTAL_ADDRESS }}
           STRIPE_PORTAL_URL: ${{ vars.STRIPE_PORTAL_URL }}
           ONLY: ${{ inputs.only }}
-          FORCE: ${{ inputs.force }}
           DRY: ${{ inputs.dry_run }}
         run: |
           if [ -z "$STRIPE_SECRET_KEY" ]; then echo "No STRIPE_SECRET_KEY secret yet: nothing to do."; exit 0; fi
-          args=()
+          args=(--edition digest/data/edition.json)
           [ -n "$ONLY" ] && args+=(--only "$ONLY")
-          [ "$FORCE" = "true" ] && args+=(--force)
           [ "$DRY" = "true" ] && args+=(--dry-run)
           node scripts/digest-email.mjs "${args[@]}"
