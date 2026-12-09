@@ -44,6 +44,8 @@
   gtag('js', new Date());
   gtag('config', 'G-M7RXKXK3L7');
 </script>
+<!-- T-0131: email wall and paywall; off wherever no Stripe key is set -->
+<script src="/assets/ntk-access.js"></script>
 
 <!-- ============================================================
   ROUTE BOOT — runs before the body paints, so a link to /backstory
@@ -615,6 +617,7 @@
   .bp-hd.obj h1 { font-size: 26px; margin-bottom: 8px; }
   .bp-hd .bp-ms { font-style: italic; font-size: 20px; line-height: 1.35; color: rgba(38,31,35,.85); }
   .bp-hd .bp-by { font: 400 13px 'Overpass', sans-serif; color: rgba(38,31,35,.65); }
+  .bp-wrap > .ntk-gate { margin: 20px; }
   .bp-sec { padding: 22px 20px; border-bottom: 1px solid rgba(38,31,35,.22); font-family: 'Newsreader', serif; }
   .bp-stakes, .bp-ctx { font-size: 16px; line-height: 1.55; }
   .bp-lab { font: 600 13px 'Overpass', sans-serif; margin-bottom: 12px; }
@@ -2008,6 +2011,14 @@
      written about the reader rather than labelled; no numerals in Overpass. */
   .rec:empty { display: none; }
   .rec { margin-bottom: 26px; padding-bottom: 20px; border-bottom: 1px solid rgba(234,217,197,0.1); }
+  .pf-email { margin: 0 0 28px; padding-bottom: 20px; border-bottom: 1px solid rgba(234,217,197,0.1); }
+  .pf-email-line { display: block; font-family: 'Newsreader', serif; font-size: 16px; line-height: 1.45; color: rgba(234,217,197,0.85); margin-bottom: 10px; }
+  .pf-email-line a { color: var(--teal); }
+  .pf-email-row { display: flex; gap: 8px; flex-wrap: wrap; }
+  .pf-email-row select { font: 16px 'Newsreader', serif; padding: 9px 10px; border-radius: 3px; border: 1px solid rgba(234,217,197,0.2); background: rgba(234,217,197,0.06); color: #EAD9C5; }
+  .pf-email-row button { font: 700 13px 'Overpass', sans-serif; border: none; border-radius: 999px; padding: 11px 18px; background: var(--teal); color: var(--dark); cursor: pointer; }
+  .pf-email-row button[disabled] { opacity: .55; }
+  .pf-email-note { font-family: 'Overpass', sans-serif; font-size: 13px; color: rgba(234,217,197,0.55); margin-top: 8px; }
   .rec-kicker { font-family: 'Overpass', sans-serif; font-size: 10px; font-weight: 700; letter-spacing: 0; color: var(--teal); margin-bottom: 8px; }
   .rec-lines { display: flex; flex-wrap: wrap; gap: 4px 0; }
   .rec-line { font-family: 'Newsreader', serif; font-size: 16px; line-height: 1.45; color: rgba(234,217,197,0.85); }
@@ -3713,6 +3724,13 @@ function showBsrPage(rid, oi, opts){
   el.innerHTML = '<div class="bp-wrap">' + (oi != null ? bpObjectHtml(r, oi) : bpRowHtml(r)) + '</div>';
   el.classList.add('active');
   var wrap = el.firstChild; if (wrap) wrap.scrollTop = 0;
+  // T-0131: Backstory is for subscribers. The stakes line stays open as the
+  // preview; an object page keeps only its header.
+  if (window.NTKAccess && wrap) {
+    var bpSecs = Array.prototype.slice.call(wrap.querySelectorAll('.bp-sec:not(.bp-dark)'));
+    var bpAfter = oi != null ? wrap.querySelector('.bp-hd') : bpSecs.shift();
+    NTKAccess.gate(wrap, { kind: 'backstory', key: rid, theme: 'cream', after: bpAfter, hide: bpSecs });
+  }
   document.body.style.overflow = 'hidden';
   BSR_PAGE_OPEN = true;
   BSR_PAGE_ROW = rid;
@@ -4175,8 +4193,48 @@ function openBeatCard(cat) {
 }
 window.openBeatCard = openBeatCard;
 
+// T-0131: when a subscriber's daily email arrives. The hour is kept on their
+// Stripe record (subscription function, action prefs), so whatever sends the
+// email can read it. Shown only where the paywall is on.
+function renderEmailPref() {
+  var box = document.getElementById('profileEmail');
+  if (!box || !window.NTKAccess) return;
+  NTKAccess.config().then(function (cfg) {
+    if (!cfg.enabled) { box.hidden = true; return; }
+    var s = NTKAccess.state();
+    box.hidden = false;
+    if (s.tier !== 'sub') {
+      box.innerHTML = '<div class="rec-kicker">Email arrival</div>'
+        + '<div class="pf-email-line">Subscribers get one digest a day, at the hour they choose. <a href="/subscribe">Subscribe</a></div>';
+      return;
+    }
+    var tz = 'UTC';
+    try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC'; } catch (e) {}
+    var hour = typeof s.emailHour === 'number' ? s.emailHour : 7;
+    var opts = '';
+    for (var h = 0; h < 24; h++) {
+      var label = (h % 12 || 12) + ':00 ' + (h < 12 ? 'AM' : 'PM');
+      opts += '<option value="' + h + '"' + (h === hour ? ' selected' : '') + '>' + label + '</option>';
+    }
+    box.innerHTML = '<div class="rec-kicker">Email arrival</div>'
+      + '<label class="pf-email-line" for="pfEmailHour">Your daily digest arrives at</label>'
+      + '<div class="pf-email-row"><select id="pfEmailHour">' + opts + '</select>'
+      + '<button type="button" id="pfEmailSave">Set email arrival</button></div>'
+      + '<div class="pf-email-note" id="pfEmailNote">' + tz.replace(/_/g, ' ') + ' time' + (s.email ? ', to ' + escAttr(s.email) : '') + '.</div>';
+    document.getElementById('pfEmailSave').addEventListener('click', function () {
+      var btn = this, note = document.getElementById('pfEmailNote');
+      btn.disabled = true;
+      NTKAccess.savePrefs({ hour: parseInt(document.getElementById('pfEmailHour').value, 10), tz: tz }).then(function () {
+        note.textContent = 'Saved. Your digest will arrive at that hour, ' + tz.replace(/_/g, ' ') + ' time.';
+        btn.disabled = false;
+      }).catch(function (e) { note.textContent = e.message; btn.disabled = false; });
+    });
+  });
+}
+
 function renderProfileTab() {
   profileBackStrip();
+  renderEmailPref();
   var data = beatsLoad();
   var list  = document.getElementById('profileDomainList');
   var pills = document.getElementById('profileScalePills');
@@ -4295,6 +4353,7 @@ function openStory(index, opts) {
   document.getElementById('prob-body').innerHTML = stripOuterQuotes(s.prob);
   document.getElementById('poss-body').innerHTML = stripOuterQuotes(s.poss);
   document.getElementById('liesRevealed').innerHTML = stripOuterQuotes(s.lies);
+  if (window.NTKAccess) NTKAccess.gateStory(document.getElementById('storySections'), s.key || s.headline, 'cream');
 
   // Reset sections
   ['sec-truth','sec-prob','sec-poss','sec-lies'].forEach(id => {
@@ -4558,8 +4617,9 @@ function shareStory() {
 
 // ── Subscribe modal ──────────────────────────────────────────────
 function handleSubscribeClick() {
-  document.getElementById('subscribeModal').classList.add('show');
+  // T-0131: the Coming-soon modal gave way to a real page.
   track('subscribe_click', { location: 'header' });
+  location.href = '/subscribe';
 }
 
 function closeSubscribeModal(e) {
@@ -4968,6 +5028,7 @@ document.addEventListener('DOMContentLoaded', function() {
     <div class="profile-inner">
       <div id="alertCard" class="alert-card" aria-live="polite"></div>
       <div id="profileRecord" class="rec"></div>
+      <div id="profileEmail" class="pf-email" hidden></div>
       <div class="beats-sheet-kicker">Your beats</div>
       <div class="beats-sheet-title">What you've been tracking</div>
       <div id="profileDomainList"></div>
