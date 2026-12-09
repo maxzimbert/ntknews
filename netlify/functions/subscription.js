@@ -22,6 +22,10 @@
 //   NTK_PAYWALL         optional: "off" turns the paywall off with a key set.
 //   EMAIL_UNSUB_SECRET  signs the daily email's unsubscribe links (T-0133); the
 //                       same value is a GitHub Actions secret for the sender.
+//   RESEND_API_KEY, EMAIL_FROM, EMAIL_REPLY_TO, NTK_POSTAL_ADDRESS
+//                       T-0136: let unsubscribe and an hour change on /me cancel
+//                       and re-queue the email already handed to Resend. Without
+//                       them the hour still saves; a queued email goes at the old one.
 //
 // Preview mode: on a deploy preview or branch deploy (a host with "--" in
 // it) or localhost, with no key set, the wall runs on fake answers so the
@@ -130,6 +134,22 @@ function origin(event) {
 // T-0133: the daily email's unsubscribe link carries an HMAC of the customer id,
 // so a link cannot be forged for someone else. scripts/digest-email.mjs signs it.
 const crypto = require('crypto');
+// T-0136: the daily email's queue (Resend scheduled sends), shared with the sender.
+const mail = require('../../scripts/digest-email-core.cjs');
+function mailOn() { return !!(process.env.RESEND_API_KEY && process.env.EMAIL_FROM && process.env.EMAIL_UNSUB_SECRET); }
+
+// Re-queue one customer's email after an hour change: cancel what is waiting,
+// then queue today's edition for the new hour. Best-effort: the hour is saved
+// either way, and the next publish queues it if this fails.
+async function requeue(event, customer) {
+  if (!mailOn()) return 'mail not configured here';
+  const now = new Date();
+  if (await mail.dropQueued(process.env, customer, now)) customer = await stripe('GET', '/customers/' + customer.id);
+  const res = await fetch(origin(event) + '/digest/data/edition.json?t=' + now.getTime());
+  if (!res.ok) return 'no edition';
+  const r = await mail.queueOne(process.env, customer, await res.json(), now);
+  return r.line;
+}
 function unsubToken(customerId) {
   const secret = process.env.EMAIL_UNSUB_SECRET || '';
   if (!secret) return null;
@@ -157,7 +177,12 @@ async function unsubscribe(event, q) {
     return page(200, 'Stop the daily email?', '<p>Your subscription and your reading access stay as they are. Only the email stops.</p>' +
       '<form method="post"><button type="submit">Stop the daily email</button></form>');
   }
-  await stripe('POST', '/customers/' + q.unsub, { metadata: { email_off: '1' } });
+  const c = await stripe('POST', '/customers/' + q.unsub, { metadata: { email_off: '1' } });
+  // T-0136: an email already handed to Resend for later would still go out. Cancel it.
+  if (mailOn()) {
+    try { await mail.dropQueued(process.env, c, new Date()); }
+    catch (e) { console.log('unsubscribe: could not cancel queued email for ' + c.id + ': ' + e.message); }
+  }
   return page(200, 'No more daily email', '<p>Done. Your subscription and reading access are unchanged. To get the email again, pick a time at <a href="/me">ntknews.org/me</a>.</p>');
 }
 
@@ -289,8 +314,10 @@ exports.handler = async function (event) {
         let saved = 0;
         for (const id of ids) {
           if (!(await anyActive(id))) continue;
-          await stripe('POST', '/customers/' + id, { metadata: { email_hour: String(Number(body.hour)), email_tz: body.tz, email_off: '' } });
+          const c = await stripe('POST', '/customers/' + id, { metadata: { email_hour: String(Number(body.hour)), email_tz: body.tz, email_off: '' } });
           saved++;
+          try { console.log('prefs requeue: ' + (await requeue(event, c))); }
+          catch (e) { console.log('prefs requeue failed for ' + id + ': ' + e.message); }
         }
         return saved ? json(200, { saved: true }) : json(404, { error: 'No subscription found for this browser.' });
       }

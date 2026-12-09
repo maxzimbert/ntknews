@@ -11,6 +11,7 @@ anchor: scripts/digest-email.mjs
 `/subscribe`'s FAQ (T-0131) promises "one digest per day", timed at `/me`. This builds it. Measured 2026-12-08 against faked Stripe and Resend only: **not sent through either for real.** The editor has no Stripe account and no email provider yet.
 
 - `ntk-pulse/build_digest.py` writes `digest/data/edition.json` at every publish (`write_edition_json`): date, publish time, the Today overview, the previous Moment of Then, each story's key, headline, lede, category, permalink and photo URL, and story 1's Truths. Backfilled once from the live 2026-11-30 edition (Moment of Then from the edition before it, via git).
+- **Timing replaced by T-0136 (2026-12-09):** emails are now queued with Resend for the exact minute, right after each publish. The hourly window below is history.
 - `scripts/digest-email.mjs` runs hourly (`.github/workflows/digest-email.yml`, `7 * * * *`). It lists active Stripe subscriptions, and for each customer whose local hour (`email_hour` in `email_tz`, default 7 in America/New_York) arrived within the last 3 hours, sends the edition once. It writes `email_last` (edition date) and `email_day` (subscriber's local date) back to the Stripe customer, so a late, skipped or doubled cron run cannot send twice, and nobody gets two in one local day. An edition more than 24 hours old is not sent at all: no edition today, no email today.
 - The email, in the order the editor set on 2026-12-08: **Today** in full, rendered as the app renders it (story markers become links to each story, bullets stay bullets); the **lead story's photo** as the hero; **the digest** as a numbered list, each headline linking to its story with its lede under it, then a "Read today's edition" button; the **first Truths portion of story 1** (its first heading and the paragraphs before the next one) with "Read the whole story"; **yesterday's Moment of Then**; a **send feedback** line to max.zimbert@icloud.com above the footer. Every ntknews.org link carries `utm_source=email&utm_medium=digest&utm_campaign=<date>`.
 - Yesterday's, not today's, Moment of Then, because in the app today's is the reward for opening every story. `build_digest.py` reads it from the `funFact` the publish is about to replace. If no new fact was generated that day, the two are the same.
@@ -43,7 +44,7 @@ set -e
 node --check scripts/digest-email.mjs
 node --check netlify/functions/subscription.js
 grep -q 'write_edition_json(digest_dir / "data" / "edition.json"' ntk-pulse/build_digest.py
-grep -q "cron: '7 \* \* \* \*'" .github/workflows/digest-email.yml
+grep -q "workflows: \['NTK Pulse — Publish to Digest'\]" .github/workflows/digest-email.yml
 python3 -c "import json;e=json.load(open('digest/data/edition.json'));assert e['date'] and e['publishedAt'] and e['stories'] and all(s['permalink'].startswith('https://ntknews.org/') for s in e['stories']) and e['stories'][0].get('truth') and 'previousMomentOfThen' in e"
 cat > /tmp/t0133check.mjs <<'JS'
 import path from 'node:path';
@@ -56,15 +57,16 @@ const ed = { date: '2026-11-30', publishedAt: '2026-11-30T20:39:54Z', previousMo
     image: 'https://ntknews.org/digest/images/a.jpg',
     truth: '<p><strong>TRUTH-HEAD</strong></p><p>TRUTH-ONE <a href="https://example.org/x" target="_blank">src</a></p><p><strong>NEXT-HEAD</strong></p><p>TRUTH-TWO</p>' },
     { key: 'k2', headline: 'Story two.', lede: 'L2', category: 'World', permalink: 'https://ntknews.org/digest/2026-11-30/b/' }] };
-const at7ny = new Date('2026-12-01T12:07:00Z');
+// Since T-0136 the email is queued with Resend for the exact minute of the subscriber's hour.
+const pub = new Date('2026-11-30T21:00:00Z');
+const at = (meta) => { const r = m.plan(meta, ed, pub); return r.skip ? 'skip' : r.at.toISOString(); };
 const ny = { email_hour: '7', email_tz: 'America/New_York' };
-if (m.whyNot(ny, ed, at7ny) !== null) bad('7am New York subscriber not sent at 7am New York');
-if (m.whyNot({ email_hour: '7', email_tz: 'America/Los_Angeles' }, ed, at7ny) === null) bad('sent at the wrong hour');
-if (m.whyNot({}, ed, at7ny) !== null) bad('no hour set does not default to 7am New York');
-if (m.whyNot(ny, ed, new Date('2026-12-01T14:07:00Z')) !== null) bad('a late cron run inside the window is dropped');
-if (m.whyNot({ ...ny, email_off: '1' }, ed, at7ny) === null) bad('sent to an unsubscribed customer');
-if (m.whyNot({ ...ny, email_last: '2026-11-30' }, ed, at7ny) === null) bad('sent the same edition twice');
-if (m.whyNot({ ...ny, email_day: '2026-12-01' }, ed, at7ny) === null) bad('sent twice in one local day');
+if (at(ny) !== '2026-12-01T12:00:00.000Z') bad('7am New York subscriber not queued for 7:00 New York');
+if (at({ email_hour: '7', email_tz: 'America/Los_Angeles' }) !== '2026-12-01T15:00:00.000Z') bad('queued at the wrong hour');
+if (at({}) !== '2026-12-01T12:00:00.000Z') bad('no hour set does not default to 7am New York');
+if (at({ ...ny, email_off: '1' }) !== 'skip') bad('queued for an unsubscribed customer');
+if (at({ ...ny, email_last: '2026-11-30' }) !== 'skip') bad('queued the same edition twice');
+if (at({ ...ny, email_day: '2026-12-01' }) !== '2026-12-02T12:00:00.000Z') bad('two emails in one local day');
 const e = m.buildEmail(ed, { unsubscribe: m.unsubLink('cus_abc123', 's3cret'), address: 'PO Box 1, Town, NY 10001' });
 // The editor's order (2026-12-08): Today, lead photo, numbered stories, story 1's first Truths
 // portion, yesterday's Moment of Then, feedback, footer.
