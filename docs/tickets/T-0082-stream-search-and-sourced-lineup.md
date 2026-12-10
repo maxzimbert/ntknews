@@ -83,7 +83,8 @@ def fn(name):
     for k in range(j,len(s)):
         d+= {'{':1,'}':-1}.get(s[k],0)
         if d==0: return s[i:k+1]
-print("let LINEUP=[],LINEUP_MAX=8,STREAM_SETTLED=true,BEAT_TO_CAT={},saveLineup=()=>{};")
+print("let LINEUP=[],STREAM_SETTLED=true,BEAT_TO_CAT={},saveLineup=()=>{};")
+print(re.search(r'const LINEUP_MAX = \d+;', s).group(0)); print(re.search(r'const LINEUP_AUTO_MAX = \d+;', s).group(0))
 print("let STREAM={clusters:[{key:'k1',items:[{url:'https://a.com/1',title:'t',publisher:'p'}]}]};")
 print(s[s.index('const MC_STOPWORDS'):s.index('function mcCosine(')]+fn('mcCosine'))   # the similarity helpers reconnect uses
 for n in ['findReconnectCandidate','materializeEditionStory','syncEditionToLineup']: print(fn(n))
@@ -92,7 +93,12 @@ print("""let EDITION={stories:[{key:'k0',title:'no source anywhere'},{key:'k1',t
 syncEditionToLineup();
 const bad=LINEUP.filter(l=>!l.articles.some(a=>a.url));
 if (bad.length || LINEUP.length!==2 || !EDITION._candidates.some(c=>c.key==='k0')){
-  console.log('bad', JSON.stringify(LINEUP.map(l=>[l.key,l.articles.length]))); process.exit(1); }""")
+  console.log('bad', JSON.stringify(LINEUP.map(l=>[l.key,l.articles.length]))); process.exit(1); }
+// The machine recommends eight however high the editor's ceiling goes (2026-12-10).
+LINEUP=[]; EDITION={stories:Array.from({length:12},(_,i)=>({key:'m'+i,title:'s'+i,urls:['https://c.com/'+i]}))};
+syncEditionToLineup();
+if (LINEUP.length!==8 || EDITION._candidates.length!==4 || LINEUP_MAX<=8){
+  console.log('auto-fill', LINEUP.length, 'candidates', EDITION._candidates.length, 'max', LINEUP_MAX); process.exit(1); }""")
 PY
 node /tmp/t0082-lineup.js
 ```

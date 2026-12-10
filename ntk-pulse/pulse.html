@@ -325,6 +325,10 @@ const CATEGORIES = ['World','Nation','Politics','Money','Tech','Health','Life','
 const BEAT_TO_CAT = { national:'Nation', international:'World', business:'Money',
   tech:'Tech', science:'Tech', health:'Health', education:'Life', culture:'Life', other:'Nation' };
 const LINEUP_MAX = 11;
+// The machine recommends eight. LINEUP_MAX is the editor's ceiling, and 11 is
+// for a black-swan day (docs/decisions.md); auto-fill never reaches past eight,
+// the rest of the edition waits in the recommended list for the editor.
+const LINEUP_AUTO_MAX = 8;
 
 /* ─── persisted state ─── */
 const LS = {
@@ -7309,7 +7313,7 @@ function syncEditionToLineup(){
     }
     if (existing){ continue; }   // never touch authored state
     if (!bootstrap){ candidates.push(s); continue; }   // offer, don't auto-add
-    if (LINEUP.length >= LINEUP_MAX){ candidates.push(s); continue; }
+    if (LINEUP.length >= LINEUP_AUTO_MAX){ candidates.push(s); continue; }
     // Rule: the machine never puts a story in the Lineup without source
     // URLs. A sourceless one stays a candidate; the editor can still add it.
     const story = materializeEditionStory(s);
