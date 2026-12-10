@@ -65,6 +65,9 @@
   #staleBanner b { font-weight: 700; }
   #staleBanner a { color: #fff; text-decoration: underline; }
   #staleBanner .sb-why { display: block; margin-top: 3px; font-size: 12px; opacity: 0.9; }
+  #codeBanner { display: none; background: var(--stale); color: #fff; padding: 10px 14px; font-size: 13px; line-height: 1.45; }
+  #codeBanner.show { display: block; }
+  #codeBanner button { margin-left: 10px; font: inherit; font-weight: 700; padding: 2px 10px; cursor: pointer; }
   header .right { margin-left: auto; display: flex; gap: 10px; align-items: baseline; }
   header .count { color: var(--dim); font-size: 11px; }
   .gear { background: none; border: none; color: var(--dim); font-size: 13px; }
@@ -279,6 +282,7 @@
   </span>
 </header>
 
+<div id="codeBanner"></div>
 <div id="staleBanner"></div>
 
 <div id="notesPanel"></div>
@@ -613,7 +617,7 @@ async function ai(prompt, maxTok=1500, opts){
   // that looks like a network or parsing failure.
   if (d.stop_reason === 'refusal') {
     const cat = d.stop_details?.category;
-    throw new Error('Refused by the model' + (cat ? ` (category: ${cat})` : ''));
+    throw new Error('Refused by the model' + (cat ? ` (category: ${cat})` : '') + (CODE_STALE ? '. This Pulse is out of date: reload it and try again.' : ''));
   }
   // Defense in depth, kept even with thinking disabled above: still filter
   // by block type rather than trusting position, matching the pattern
@@ -7551,6 +7555,39 @@ fetchLastPublished();
 // control lives in Lineup and would otherwise be invisible until the editor
 // happened to open a different tab.
 loadBsrRows();
+
+/* ─── T-0139: is this tab running the Pulse that is live? ───
+   Pulse is one page that never reloads itself, so a tab opened before a fix ships keeps the old code. On
+   2026-12-10 the T-0137 guard was live on Pages, but a tab opened before it still sent the Thune story's
+   scrambled AJC body, and every section was refused. The fingerprint is the text of this page's own <style>
+   and <script> blocks: the browser keeps their source as loaded, so it can be compared with a fresh copy of
+   the same URL. Checked at startup, every 10 minutes and whenever the tab comes back into view. */
+let CODE_STALE=false;
+function codeFingerprint(doc){
+  let h=0;
+  for (const el of doc.querySelectorAll('style, script:not([src])')){
+    const t=el.textContent; for (let i=0;i<t.length;i++) h=(Math.imul(h,31)+t.charCodeAt(i))|0;
+  }
+  return h;
+}
+const CODE_LOADED=codeFingerprint(document);
+async function checkCodeFresh(){
+  if (CODE_STALE || !/^https?:$/.test(location.protocol)) return;
+  try {
+    const r=await fetch(location.pathname+'?v='+Date.now(), {cache:'no-store'});
+    if (!r.ok) return;
+    const live=codeFingerprint(new DOMParser().parseFromString(await r.text(), 'text/html'));
+    if (live===CODE_LOADED) return;
+    CODE_STALE=true;
+    const el=document.getElementById('codeBanner');
+    el.innerHTML='<b>A newer Pulse is live.</b> This tab is running older code, so fixes made since you opened it are not in effect. Reload when nothing is generating; your lineup is kept.<button type="button">Reload</button>';
+    el.querySelector('button').onclick=()=>location.reload();
+    el.className='show';
+  } catch {}
+}
+checkCodeFresh();
+setInterval(checkCodeFresh, 10*60*1000);
+document.addEventListener('visibilitychange', ()=>{ if (document.visibilityState==='visible') checkCodeFresh(); });
 </script>
 </body>
 </html>
