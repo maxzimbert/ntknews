@@ -552,6 +552,31 @@ function parseJSON(raw){
   }
 }
 
+/* ─── T-0137: scrambled source bodies ───
+   Some publishers (AJC, 2026-12-10) serve automated readers a body that starts as real copy and turns into
+   reversed, shuffled words partway down: `ylbacirtxeni" erew ot ot eht eht eht taht`. Anthropic's safety
+   classifier reads that as hidden text and refuses the whole request (stop_reason "refusal", category "bio"),
+   which took out every section of a story. A paragraph is scrambled when its reversed common words ("eht",
+   "dna", "taht") outnumber the plain ones and there are at least three. The body is cut at the first such
+   paragraph; a body scrambled from the top comes back empty, so the source is sent headline only. */
+const SCRAMBLE_WORDS='the and of that this was were for with from his her they has have had will would said who when there are its but not then their which been after'.split(' ');
+const SCRAMBLE_REV=new Set(SCRAMBLE_WORDS.map(w=>w.split('').reverse().join(''))), SCRAMBLE_FWD=new Set(SCRAMBLE_WORDS);
+function scrambledPara(p){
+  let fwd=0, rev=0;
+  for (const w of String(p).toLowerCase().split(/[^a-z']+/)){ if (SCRAMBLE_FWD.has(w)) fwd++; else if (SCRAMBLE_REV.has(w)) rev++; }
+  return rev>=3 && rev>fwd;
+}
+function cleanBody(body){
+  const paras=String(body||'').split(/\n\s*\n/);
+  const i=paras.findIndex(scrambledPara);
+  return i<0 ? String(body||'') : paras.slice(0,i).join('\n\n').trim();
+}
+function bodyScrambled(body){ return String(body||'').split(/\n\s*\n/).some(scrambledPara); }
+function artText(a){
+  const b=cleanBody(a.body);
+  return `TITLE: ${a.title}\nSOURCE: ${a.source}\nURL: ${a.url}\nDATE: ${a.date}\n\n${(b||'[body unavailable — headline only]').slice(0,SETTINGS.bodyLen)}`;
+}
+
 /* ─── API plumbing (ported from ntk-production) ─── */
 async function ai(prompt, maxTok=1500, opts){
   if (!(opts && opts.notes === false)) prompt = withNotes(prompt);
@@ -1095,7 +1120,7 @@ LENGTH: Aim for 200-300 words of prose. The watch list is extra, at most 80 word
 
 function makePrompt(section, articlesText, suppUrls) {
   const suppBlock = suppUrls && suppUrls.length
-    ? '\n\nEDITOR-IMPORTED SOURCES:\n' + suppUrls.map(u=>`URL: ${u.url}\n${u.body||'[unavailable]'}`).join('\n\n---\n\n')
+    ? '\n\nEDITOR-IMPORTED SOURCES:\n' + suppUrls.map(u=>`URL: ${u.url}\n${cleanBody(u.body)||'[unavailable]'}`).join('\n\n---\n\n')
     : '';
   const visualBlock = `
 
@@ -2751,7 +2776,7 @@ async function punchUpHeadline(story){
     // failed to sharpen, just asked a second time.
     const arts = activeArts(story).slice(0, 8);
     const context = arts.map(a=>{
-      const snippet = (a.body||'').trim().slice(0, 600);
+      const snippet = cleanBody(a.body).trim().slice(0, 600);
       return `- [${a.source}] ${a.title}` + (snippet ? `\n  ${snippet}` : '');
     }).join('\n');
     const prompt = `${VOICE_REF}\n\n`+
@@ -3118,7 +3143,7 @@ async function summonContext(story){
           if (story.articles.some(x=>canon(x.url)===canon(a.url))) continue;
           ctx.push({kind:'arc', url:a.url, title:a.title||'Untitled',
             source:a.source?.title||'Unknown', date:a.date||'',
-            note:(a.body||'').slice(0,1200), included:true});
+            note:cleanBody(a.body).slice(0,1200), included:true});
         }
       } catch(e){ setStatus(story,'Arc unavailable: '+e.message,true); }
     }
@@ -3220,9 +3245,7 @@ async function generateStory(story, parent){
   story.busy=true;
   const willPropose = !!(pulseBranch(location) && SETTINGS.ghToken);
   const pid = progStart('story:'+story.key, 'Generate Jefferson', SECS.map(()=>'section').concat(willPropose?['propose']:[]));
-  const artsText = arts.map(a=>
-    `TITLE: ${a.title}\nSOURCE: ${a.source}\nURL: ${a.url}\nDATE: ${a.date}\n\n${(a.body||'[body unavailable — headline only]').slice(0,SETTINGS.bodyLen)}`
-  ).join('\n\n---\n\n');
+  const artsText = arts.map(artText).join('\n\n---\n\n');
   const angleBlock = story.angle ? `\n\nEDITOR'S ANGLE (the editorial frame for this story — honor it): ${story.angle}` : '';
   // Chained generation: sections run in reading order and each call receives
   // the sections already written, verbatim, plus the spent-numbers ledger.
@@ -3260,9 +3283,7 @@ async function reviseSection(story, sectionName, note){
   const arts = activeArts(story);
   if (!arts.length){ setStatus(story,'No active sources — enrich first',true); return; }
   story.busy=true; setStatus(story,'Revising '+sectionName+'…'); render();
-  const artsText = arts.map(a=>
-    `TITLE: ${a.title}\nSOURCE: ${a.source}\nURL: ${a.url}\nDATE: ${a.date}\n\n${(a.body||'[body unavailable — headline only]').slice(0,SETTINGS.bodyLen)}`
-  ).join('\n\n---\n\n');
+  const artsText = arts.map(artText).join('\n\n---\n\n');
   const angleBlock = story.angle ? `\n\nEDITOR'S ANGLE (the editorial frame for this story — honor it): ${story.angle}` : '';
   // Siblings, not "prior": revise keeps the OTHER three sections fixed
   // regardless of reading order, so a mid-package rewrite stays consistent
@@ -4286,6 +4307,9 @@ function renderManualCard(root, mc){
 function bodyChip(a){
   if (a.dupOf) return `<span class="chip dup">syndicated · ${esc(a.dupOf)}</span>`;
   if (isSup(a.url)) return `<span class="chip dup">suppressed</span>`;
+  // T-0137: a scrambled body is cut before it reaches a prompt; the chip shows what is actually sent.
+  if (a.bodyFrom && bodyScrambled(a.body)){ const n=cleanBody(a.body).length;
+    return `<span class="chip thin" title="This publisher served scrambled text; only the readable part is sent to the model">scrambled · ${n?'cut to '+n+'ch':'headline only'}</span>`; }
   if (a.bodyFrom==='er') return `<span class="chip body">er body ${(a.body.length/1000).toFixed(1)}k</span>`;
   if (a.bodyFrom==='fetch') return `<span class="chip thin">meta ${a.body.length}ch</span>`;
   return `<span class="chip thin">headline only</span>`;
