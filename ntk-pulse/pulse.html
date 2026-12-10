@@ -2600,9 +2600,30 @@ function catCaptureInputs(){
     if (el.value!==el.defaultValue) dirty[k]=el.value;
     if (el===ae) focus={k:k,s:el.selectionStart,e:el.selectionEnd};
   });
-  return {dirty:dirty, focus:focus, y:window.scrollY, sel:CAT_SEL};
+  return {dirty:dirty, focus:focus, y:window.scrollY, sel:CAT_SEL, lu:bsrCaptureInputs()};
+}
+// T-0138: the same for each story's Backstory box, now that one story's run redraws the tab while you type to another.
+// A field is known by its story, its class and its place among fields of that class in the story.
+function bsrFieldKeys(){
+  const out=[];
+  document.querySelectorAll('.bsr-lu[data-key]').forEach(lu=>{ const seen={};
+    lu.querySelectorAll(CAT_FIELDS).forEach(el=>{ const c=el.className||el.tagName; seen[c]=(seen[c]||0)+1; out.push([lu.dataset.key+'|'+c+'|'+seen[c], el]); }); });
+  return out;
+}
+function bsrCaptureInputs(){
+  const dirty={}; let focus=null; const ae=document.activeElement;
+  // the row box is saved the moment it changes and redraws as the row's own title, so it is kept only while you are in it
+  bsrFieldKeys().forEach(([k,el])=>{ if (el.value!==el.defaultValue && (el===ae || !el.classList.contains('bsr-lu-row'))) dirty[k]=el.value;
+    if (el===ae) focus={k:k,s:el.selectionStart,e:el.selectionEnd}; });
+  return {dirty:dirty, focus:focus};
+}
+function bsrRestoreInputs(st){
+  if (!st) return;
+  bsrFieldKeys().forEach(([k,el])=>{ if (st.dirty[k]!==undefined) el.value=st.dirty[k];
+    if (st.focus && st.focus.k===k){ el.focus(); try { el.setSelectionRange(st.focus.s, st.focus.e); } catch(e){} } });
 }
 function catRestoreInputs(st){
+  if (st) bsrRestoreInputs(st.lu);
   const ed=document.getElementById('cat-editor'); if (!st || !ed || st.sel!==CAT_SEL) return;
   ed.querySelectorAll(CAT_FIELDS).forEach(el=>{
     const k=catFieldKey(el); if (!k) return;
@@ -5936,6 +5957,16 @@ async function bsxEnsureEntries(draft, keys, byKey){
 // ships exactly these pages.
 let BSX_BUSY=false, BSR_POLLING=false;
 function bsrRunning(){ return BSX_BUSY || BSR_POLLING; }
+// T-0138: a run holds only its own stories. The rest stay open while it goes: what the editor sends to them
+// waits in BSX_NEXT and runs next, in order. BSX_HELD is the run going now, or the last one (its outcome stays shown).
+let BSX_HELD=[];
+function bsxQueuedKeys(){ return (BSX_NEXT||[]).reduce((a,n)=>a.concat(n.keys||[]), []); }
+function bsrHeld(key){ return BSR_POLLING || (BSX_BUSY && BSX_HELD.includes(key)) || bsxQueuedKeys().includes(key); }
+function bsrStateFor(key){
+  if (BSX_HELD.includes(key) && BSR_DRAFT_STATE) return BSR_DRAFT_STATE;
+  const q=(BSX_NEXT||[]).findIndex(n=>(n.keys||[]).includes(key));
+  return q<0 ? '' : 'Sent. Waiting its turn: '+(q===0?'it runs next':q+' request'+(q===1?'':'s')+' ahead of it')+'.';
+}
 // Errors on the Backstory tab are shown, not swallowed: "open" and "preview" once did nothing for the editor and
 // the cause could not be seen from outside (2026-10-30). A red bar names the error; dismissing it clears it.
 const BSR_ERRORS=[];
@@ -5981,7 +6012,7 @@ async function bsxRun(keys, opts){
   // a request made while a run is going waits its turn, and returns only once its own work is done
   if (BSX_BUSY) return new Promise(res=>bsxQueue(keys, opts, res));
   if (opts.prog) progRun(opts.prog);
-  BSX_BUSY=true; BSR_DRAFT_STATE=(opts.restore?'Bringing back':opts.propose?'Proposing':opts.turn?'Thinking about':opts.refresh?'Checking':opts.modify?'Revising':opts.refile?'Moving':'Building')+' '+keys.length+' stor'+(keys.length===1?'y':'ies')+'…'; render();
+  BSX_BUSY=true; BSX_HELD=keys.slice(); BSR_DRAFT_STATE=(opts.restore?'Bringing back':opts.propose?'Proposing':opts.turn?'Thinking about':opts.refresh?'Checking':opts.modify?'Revising':opts.refile?'Moving':'Building')+' '+keys.length+' stor'+(keys.length===1?'y':'ies')+'…'; render();
   try {
     let payload=await bsWithHashes(buildStoryPayload()), byKey=Object.fromEntries(payload.map(s=>[s.key,s]));
     let {data:draft}=await bsxGet(GH_DRAFT_OUT);
@@ -6302,12 +6333,12 @@ function bspCostText(d){
   return 'This story’s Backstory so far: about $'+bspDollars(c).toFixed(2)+' ('+Object.entries(c).map(([m,a])=>a.calls+' '+m.replace(/^claude-|-\d.*$/g,'')+(a.searches?', '+a.searches+' search'+(a.searches===1?'':'es'):'')).join(', ')+')';
 }
 function bspHtml(s, d){
-  const p=d.proposal, chat=d.chat||[], running=bsrRunning();
+  const p=d.proposal, chat=d.chat||[], running=bsrHeld(s.key), st=bsrStateFor(s.key);
   return `<div class="bsr-prev bsp" data-key="${esc(s.key)}" style="flex-basis:100%;margin:6px 0 2px 26px;padding:8px 10px;border:1px solid var(--ink);background:#faf8f3">
     <div style="font-size:11px;color:var(--dim);margin-bottom:6px;display:flex;gap:8px;align-items:center;flex-wrap:wrap">BACKSTORY PROPOSAL &middot; ${esc(rel(p.at))} ago &middot; nothing is written until you press Build
       <button class="mini go bsp-build"${running?' disabled':''} title="Write the page from this proposal, keeping the category, contest, It starts in, beginnings and documents as they stand.">Build</button>
       <button class="mini bsr-prev-close">close</button></div>
-    ${BSR_DRAFT_STATE?`<div style="padding:5px 8px;margin-bottom:6px;border:1px solid var(--ink);font-size:12.5px"><b>${esc(BSR_DRAFT_STATE)}</b></div>`:''}
+    ${st?`<div style="padding:5px 8px;margin-bottom:6px;border:1px solid var(--ink);font-size:12.5px"><b>${esc(st)}</b></div>`:''}
     <div style="border:1px solid var(--rule);background:#fff;padding:8px 10px">${bspProposalHtml(p, !running)}${bspVersionsHtml(s, d, !running)}</div>
     <div style="margin-top:8px"><b style="font:700 11px sans-serif;letter-spacing:.06em">TALK IT THROUGH</b>
       <div style="font-size:12px;color:var(--dim);margin:2px 0 4px">Say what is off: the scope, a beginning, a document, the category. Each answer changes the proposal above. If it looks right, press Build.</div>
@@ -6379,13 +6410,13 @@ function bsc2Html(s, d){
       <a class="mini" href="${esc(bscReaderUrl())}" target="_blank" rel="noopener" style="text-decoration:none;border:1px solid var(--ink);padding:2px 8px">open in the reader app</a>
       <button class="mini bsc2-rebuild">${d.proposal?'rebuild from the proposal':'rebuild from scratch'}</button><button class="mini bsr-prev-close">close</button></div>
     ${bsrStaleNote(d)}
-    ${BSR_DRAFT_STATE?`<div style="padding:5px 8px;margin-bottom:6px;border:1px solid var(--ink);font-size:12.5px"><b>${esc(BSR_DRAFT_STATE)}</b></div>`:''}
+    ${bsrStateFor(s.key)?`<div style="padding:5px 8px;margin-bottom:6px;border:1px solid var(--ink);font-size:12.5px"><b>${esc(bsrStateFor(s.key))}</b></div>`:''}
     <div style="margin-bottom:10px"><div style="font:700 11px sans-serif;letter-spacing:.06em;margin-bottom:4px">THE CARD READERS SEE</div>${card||'<div style="font-size:11px;color:var(--warn)">The reader\u2019s card could not be loaded.</div>'}</div>
     <div class="bsp" style="border:2px solid var(--ink);background:#fff;padding:9px 11px;margin-bottom:8px">
       <b style="font:700 11px sans-serif;letter-spacing:.06em">TALK IT THROUGH</b>
       <div style="font-size:12px;margin:3px 0 6px">The same conversation as before Build. Ask for anything about this history: reach back to a law or a year, add or drop a document, find what the library lacks, rewrite the title, the stakes or We are here. The page follows each answer. The boxes on each part below still revise, edit words and remove.</div>
-      <details${((bp.missing||[]).length)?' open':''} style="font-size:12.5px;margin-bottom:6px"><summary>The proposal this page stands on</summary><div style="border:1px solid var(--rule);padding:6px 9px;margin-top:4px">${bspProposalHtml(bp, !bsrRunning())}</div></details>
-      ${bspVersionsHtml(s, d, !bsrRunning())}
+      <details${((bp.missing||[]).length)?' open':''} style="font-size:12.5px;margin-bottom:6px"><summary>The proposal this page stands on</summary><div style="border:1px solid var(--rule);padding:6px 9px;margin-top:4px">${bspProposalHtml(bp, !bsrHeld(s.key))}</div></details>
+      ${bspVersionsHtml(s, d, !bsrHeld(s.key))}
       ${bspChatHtml(d.chat)}
       <div style="display:flex;gap:6px;margin-top:4px"><textarea class="bsp-msg" rows="2" placeholder="e.g. reach back to the 1949 Export Control Act, or: the stakes should be about the chip industry" style="flex:1;min-width:260px"></textarea><button class="mini go bsp-send">send</button></div>
       ${c.revise_note?`<div style="padding:5px 8px;margin:4px 0;background:#fbe8d0;font-size:12.5px">${esc(c.revise_note)}</div>`:''}
@@ -6445,8 +6476,8 @@ function bsc2Wire(el, s){
   const bb=el.querySelector('.bsc2-build'); if (bb) bb.addEventListener('click',()=>{ bscBusy(bb); bsrRefreshHashes().then(()=>bsxRun([s.key], {propose:true})); });
   bspWire(el, s);
   const box=el.querySelector('.bsc2'); if (!box) return;
-  const running=bsrRunning();
-  box.querySelectorAll('button').forEach(b=>{ if (running && !b.classList.contains('bsr-prev-close')){ b.disabled=true; b.title='A run is going; this is ready again when it finishes'; } });
+  const running=bsrHeld(s.key);
+  box.querySelectorAll('button').forEach(b=>{ if (running && !b.classList.contains('bsr-prev-close')){ b.disabled=true; b.title='This story has a run going or waiting; this is ready again when it finishes'; } });
   // T-0122, step two: a changed story no longer refuses edits; bsxRun checks the page against the story first
   const revise=(comp, note, btn, force)=>{
     const e=bsEdits(s); e.modify=Object.assign({}, e.modify, {[comp]:note});
@@ -6466,8 +6497,9 @@ function bsc2Wire(el, s){
     bscBusy(b); bsxAddResearch(s, {id:r.id, title:r.title, author:r.author, year:r.year, url:r.url, source:r.source, source_kind:r.source_kind,
       why_no_primary:r.why_no_primary, line:r.line, about:r.about}); }));
   box.querySelectorAll('.bsc2-mod-go').forEach(b=>b.addEventListener('click',()=>{
-    const comp=b.dataset.comp, note=box.querySelector(`.bsc2-mod[data-comp="${comp}"]`).value.trim();
+    const comp=b.dataset.comp, inp=box.querySelector(`.bsc2-mod[data-comp="${comp}"]`), note=inp.value.trim();
     if (!note){ alert('Say what to change, then revise.'); return; }
+    inp.value='';
     revise(comp==='documents'?'about':comp, note, b); }));
   // edit words: the card's text becomes editable in place; save writes exactly what was typed
   box.querySelectorAll('.bsc2-words').forEach(b=>b.addEventListener('click',()=>{
@@ -6552,8 +6584,8 @@ async function bsxUseChart(s){
   render();
 }
 async function bsxChart(s, note){
-  if (BSX_BUSY){ alert('A run is going. Ask for the trend line again when it finishes.'); render(); return; }
-  BSR_DRAFT_STATE='Looking for a trend line for '+bsrRowTitle(s.backstoryRow)+'… a minute or so'; BSX_BUSY=true; render();
+  if (BSX_BUSY){ alert('Another story\u2019s run is going. Ask for the trend line again when it finishes.'); render(); return; }
+  BSR_DRAFT_STATE='Looking for a trend line for '+bsrRowTitle(s.backstoryRow)+'… a minute or so'; BSX_BUSY=true; BSX_HELD=[s.key]; render();
   const pid=progStart('bs:'+s.key, 'Trend line', ['trend'], {queue:'bsx'});
   try { BSR_DRAFT_STATE=await bsxFindChart(s, note, false); progDone(pid); }
   catch(e){ BSR_DRAFT_STATE='Trend line search failed: '+e.message; progDone(pid, false, e.message); }
@@ -6567,7 +6599,8 @@ function bspWire(el, s){
   const box=el.querySelector('.bsp'); if (!box) return;
   const send=box.querySelector('.bsp-send'), msg=box.querySelector('.bsp-msg');
   const go=()=>{ const m=msg.value.trim(); if (!m){ alert('Say what is off, then send.'); return; }
-    bscBusy(send); bsrRefreshHashes().then(()=>bsxRun([s.key], {turn:{[s.key]:{message:m}}})); };
+    msg.value=''; bscBusy(send);      // sent: not kept in the box when the tab redraws (T-0138)
+    bsrRefreshHashes().then(()=>bsxRun([s.key], {turn:{[s.key]:{message:m}}})); };
   if (send) send.addEventListener('click', go);
   if (msg) msg.addEventListener('keydown', e=>{ if (e.key==='Enter' && (e.metaKey||e.ctrlKey)) go(); });
   const b=box.querySelector('.bsp-build'); if (b) b.addEventListener('click',()=>{ bscBusy(b); bsrRefreshHashes().then(()=>bsxRun([s.key], {build:true})); });
@@ -6587,7 +6620,7 @@ function bsrStoryPreviewHtml(s){
   const box=inner=>`<div class="bsr-prev" style="flex-basis:100%;margin:6px 0 2px 26px;padding:8px 10px;border:1px dashed var(--rule);background:#faf8f3">
     <div style="font-size:11px;color:var(--dim);margin-bottom:6px">PREVIEW &middot; this story's Backstory as the reader gets it <button class="mini bsr-prev-close">close</button></div>${inner}</div>`;
   // T-0114: a story ships a Backstory only when one was built for it to the contract
-  if (BSR_DRAFT_STATE && bsrRunning()) return box(`<div style="font-size:12.5px"><b>${esc(BSR_DRAFT_STATE)}</b></div>`);
+  if (bsrHeld(s.key) && bsrStateFor(s.key)) return box(`<div style="font-size:12.5px"><b>${esc(bsrStateFor(s.key))}</b></div>`);
   const lastFail=/^Backstory failed|Not done/.test(BSR_DRAFT_STATE||'') && String(BSR_DRAFT_STATE).includes(String(extractTruthsTags((s.packages||{}).truths||'').headline||s.title||s.key).slice(0,30)) ? `<div style="font-size:12.5px;color:var(--stale);margin-bottom:6px"><b>Last try:</b> ${esc(BSR_DRAFT_STATE)}</div>` : '';
   return box(lastFail+`<div style="font-size:12.5px">${bsxHasTruths(s)
     ? 'No proposal yet. Publish waits until every story has its Backstory built.'+` <button class="mini go bsc2-build">propose this story's Backstory</button>`
