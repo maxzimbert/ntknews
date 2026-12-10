@@ -21,7 +21,7 @@ mechanics.
 **No unread counts, ever.** The audience is news-avoidant by definition and
 lapses by design. Backlog-as-debt is the exact mechanism of the avoidance.
 
-**The digest must end.** 4–10 cards with a defined last card. Closure is the
+**The digest must end.** 4–11 cards with a defined last card. Closure is the
 product promise.
 
 *Range corrected 2026-09-18, by the editor.* It read 6–10 and was recorded as
@@ -34,6 +34,13 @@ because an edition that does not fit one sitting stops being finishable.
 This surfaced because a check fired, which is the system working: T-0018
 compared the landing page's claim against a four-story edition and went STALE.
 The threshold it enforced was wrong. The check was right to fire.
+
+*Ceiling raised 2026-12-10, by the editor,* from 10 to 11. Pulse had been
+stopping the Lineup at eight (`LINEUP_MAX` in `ntk-pulse/pulse.html`), two short
+of the range recorded here, so the working ceiling was a constant nobody had
+decided. Both now say 11. The pipeline's weekday target (`SIZE_WEEKDAY` in
+`ntk-pulse/assembly.py`) stays 8 to 10: that is what the machine aims for, not
+what the editor may publish.
 
 **Sessions per day is an anti-metric.** If it rises, the thing they were
 avoiding has been rebuilt. North star is completion rate plus self-reported
