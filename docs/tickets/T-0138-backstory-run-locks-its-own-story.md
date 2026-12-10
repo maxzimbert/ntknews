@@ -1,7 +1,7 @@
 ---
 id: T-0138
 title: A Backstory run in Pulse locks only its own stories, so the editor can work on the next proposal while one searches
-status: BUILT
+status: VERIFIED
 tags: [pulse, feature]
 anchor: ntk-pulse/pulse.html:5964
 ---
@@ -37,8 +37,10 @@ change and redraws as the row's title.
 Checked 2026-12-10 on a local copy with three stub stories (A running, B
 queued, C free). A and B were locked and C was open. Text typed into C, with
 its cursor position, survived a `render()`. Sending C while A ran queued it
-behind B, emptied C's box and locked C. **Not yet checked on the live Pulse
-with a real run.**
+behind B, emptied C's box and locked C. Confirmed by the editor on the live
+Pulse (GitHub Pages) with a real run, 2026-12-10: a second story's send queued
+while the first searched. A normal refresh right after the deploy kept serving
+the old page (Pages sends `max-age=600`); a hard refresh picked it up.
 
 Requests still run **one at a time**. This changes when the editor can work,
 not how long the queue takes to finish.
