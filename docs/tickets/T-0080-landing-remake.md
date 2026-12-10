@@ -73,6 +73,13 @@ news-avoidant stranger (the Jamie persona) decides in seconds, and "News that
 ends" is a line you only appreciate once you know what is ending. Leading with
 the brand line made people work before they got the point.
 
+The story-count rule changed on 2026-12-10. The editor raised the ceiling in
+`docs/decisions.md` to 11 for a black-swan day, and kept the landing page at
+"four to 10" because that is the ordinary edition. Until then the check
+required the page's range to equal the decided range exactly, so it went STALE
+on every PR. It now requires the page's claim to sit inside the decided range.
+A page promising 12 stories, or three, still fails.
+
 This supersedes T-0018, which deliberately ruled out restructuring ("a design
 conversation, not a copy pass"). This is that conversation. T-0018's three
 measurable rules (no em dash in visible copy, the story count matching the
@@ -173,10 +180,12 @@ N = r'(\d+|' + '|'.join(W) + r')'
 num = lambda x: int(x) if x.isdigit() else W[x.lower()]
 claims = re.findall(r'(?i)\b' + N + r'\s*(?:(?:[–-]|to)\s*' + N + r')?\s+stories', t)
 if not claims: sys.exit('the landing page no longer says how many stories a digest carries')
+# The page promises the ordinary edition, which may sit inside the decided range but never outside it:
+# the ceiling is 11 for a black-swan day while the page keeps saying four to 10 (docs/decisions.md, 2026-12-10).
 for c in claims:
     lo = num(c[0]); hi = num(c[1]) if c[1] else lo
-    if (lo, hi) != (lo_d, hi_d):
-        sys.exit('landing claims %s stories; docs/decisions.md locks %d-%d' % (
+    if lo < lo_d or hi > hi_d:
+        sys.exit('landing claims %s stories, outside the %d-%d docs/decisions.md allows' % (
             '%d-%d' % (lo, hi) if hi != lo else str(lo), lo_d, hi_d))
 if re.search(r'>\s*Truth\s*<', s):
     sys.exit('the first section is labeled "Truth" on the landing page and "Truths" in the product')

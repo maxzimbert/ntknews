@@ -73,7 +73,8 @@ const end = src.indexOf('\n}\n', start) + 3;
 const aiSrc = src.slice(start, end);
 // T-0129: ai() adds the standing notes through withNotes(); bring both in as shipped, with no notes set.
 const grab = name => { const i = src.indexOf(name); return src.slice(i, src.indexOf('\n}\n', i) + 3); };
-const notesSrc = 'let NOTES = { items: [] };\n' + grab('function notesBlock(') + grab('function withNotes(');
+// T-0139: ai() also reads CODE_STALE (the tab is running older code than the live page); a current tab has it false.
+const notesSrc = 'let NOTES = { items: [] };\nlet CODE_STALE = false;\n' + grab('function notesBlock(') + grab('function withNotes(');
 
 async function run(mockResponse, expect) {
   global.fetch = async () => ({ json: async () => mockResponse });
