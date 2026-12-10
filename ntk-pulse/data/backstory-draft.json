@@ -1,6 +1,6 @@
 {
  "_comment": "Started in Pulse (T-0113): stories filed under a row and built in the browser.",
- "generated": "2026-12-10T21:12:50.747Z",
+ "generated": "2026-12-10T21:15:51.145Z",
  "branch": "main",
  "stories": [
   {
@@ -10,7 +10,7 @@
     "story_id": "610d70e0ba5a3c37",
     "headline": "Nvidia's CEO Has Testified Three Times in 10 Days. Congress Still Says He Told It Almost Nothing.",
     "row": "p-chip-export-controls",
-    "line": "",
+    "line": "Nvidia CEO Jensen Huang testified Thursday in a classified House Intelligence hearing, offering a plan to keep ownership of chip systems sold to regional AI clouds.",
     "subgenre": null,
     "confidence": 1,
     "source": "editor",
@@ -43,6 +43,12 @@
      "output_tokens": 14496,
      "searches": 13,
      "calls": 2
+    },
+    "claude-sonnet-5-5": {
+     "input_tokens": 7984,
+     "output_tokens": 1733,
+     "searches": 0,
+     "calls": 3
     }
    },
    "versions": [
@@ -456,7 +462,8 @@
       "title": "Executive Order 14110: Safe, Secure, and Trustworthy Development and Use of Artificial Intelligence",
       "reason": "it ties to \"who is using it\", which the story does not say"
      }
-    ]
+    ],
+    "built_at": "2026-12-10T21:15:51.145Z"
    },
    "chat": [
     {
@@ -485,9 +492,179 @@
      "searched": 13,
      "at": "2026-12-10T21:12:50.250Z",
      "model": "claude-opus-5-5"
+    },
+    {
+     "role": "build",
+     "text": "Page built from the proposal.",
+     "at": "2026-12-10T21:15:51.145Z"
     }
    ],
-   "proposal_story_hash": "83edcf612457923558424d0e2a0e891389377b7ce0cb4add05ce3c6912907556"
+   "proposal_story_hash": "83edcf612457923558424d0e2a0e891389377b7ce0cb4add05ce3c6912907556",
+   "bs_hash": "d0591e0942abc8120125a91962ccbe985f57fb907df6fb5a796c310a8e49058f",
+   "bs_text_hash": "9acc1216ce195de3bffd289393e34508c4226b227a8e956713dc16d2f2b97c48",
+   "bs_story_hash": "83edcf612457923558424d0e2a0e891389377b7ce0cb4add05ce3c6912907556",
+   "composed": {
+    "row": "Chip Export Controls",
+    "title": "Licenses Versus Tracking Chips",
+    "contest": "Whether the United States should keep its most advanced chips from China through government licenses on each foreign sale, or by letting the companies that build them sell widely and track where every system goes.",
+    "stakes": "At stake is whether Washington or the chipmakers decide where the most advanced AI hardware goes. Nvidia and its foreign customers face license limits or monitored sales, while Congress weighs whether either approach keeps these systems out of China.",
+    "here": "Nvidia CEO Jensen Huang testified Thursday in a classified House Intelligence hearing, offering a plan to keep ownership of chip systems sold to regional AI clouds.",
+    "beginnings": [
+     {
+      "object_id": "web-implementation-of-additional-export-cont-2022-1fkzit0",
+      "year": "2022",
+      "line": "In 2022, the Bureau of Industry and Security imposed new export controls on certain advanced computing semiconductor chips and on computer commodities containing them.",
+      "by": "model",
+      "ties_to": "advanced chips reached China"
+     },
+     {
+      "object_id": "web-framework-for-artificial-intelligence-di-2025-b1ho2f",
+      "year": "2025",
+      "line": "In 2025, the Bureau of Industry and Security issued an interim final rule titled Framework for Artificial Intelligence Diffusion and requested public comments.",
+      "by": "model",
+      "ties_to": "regional AI cloud providers"
+     },
+     {
+      "object_id": "2025-01-23-executive-order-14179-removing-barriers-to-american-leadership-in-artificial-in",
+      "year": "2025",
+      "line": "In 2025, President Donald Trump signed Executive Order 14179, which reversed the prior administration's 2023 AI policy order and shifted the federal approach.",
+      "by": "model",
+      "ties_to": "allies in the White House"
+     },
+     {
+      "object_id": "custom-nvidia-corp-form-8-k-item-8-01-other-events-date-2025-f21cf8",
+      "year": "2025",
+      "line": "Nvidia reported in an April 15, 2025, filing that the government said a license requirement addressed the risk that covered products might be used in a supercomputer.",
+      "by": "model",
+      "ties_to": "federal export controls",
+      "flag": "milestone 2025 is 27 words, wants 12 to 25"
+     },
+     {
+      "object_id": "web-nvidia-corp-form-10-q-fy2025-2025-1xd1rk8",
+      "year": "2025",
+      "line": "In August 2025, the U.S. government granted licenses allowing Nvidia to ship certain H20 products to certain China-based customers, though no revenue had resulted.",
+      "by": "model",
+      "ties_to": "selling more chips"
+     }
+    ],
+    "case": [
+     {
+      "object_id": "web-implementation-of-additional-export-cont-2022-1fkzit0",
+      "year": "2022",
+      "title": "Implementation of Additional Export Controls: Certain Advanced Computing and Semiconductor Manufacturing Items; Supercomputer and Semiconductor End Use; Entity List Modification",
+      "author": "Bureau of Industry and Security, U.S. Department of Commerce",
+      "source_url": "https://www.federalregister.gov/documents/2022/10/13/2022-21658/implementation-of-additional-export-controls-certain-advanced-computing-and-semiconductor",
+      "about": "This is a rule from the Bureau of Industry and Security at the U.S. Department of Commerce, issued in 2022. It imposed new export controls on certain advanced computing semiconductor chips and on computer commodities that contain such chips.",
+      "about_by": "model",
+      "kind": "web"
+     },
+     {
+      "object_id": "web-framework-for-artificial-intelligence-di-2025-b1ho2f",
+      "year": "2025",
+      "title": "Framework for Artificial Intelligence Diffusion; Interim Final Rule",
+      "author": "Bureau of Industry and Security, U.S. Department of Commerce",
+      "source_url": "https://www.govinfo.gov/content/pkg/FR-2025-01-15/html/2025-00636.htm",
+      "about": "This is an interim final rule from the Bureau of Industry and Security at the U.S. Department of Commerce, published in 2025 under the title Framework for Artificial Intelligence Diffusion. It was issued with a request for public comments.",
+      "about_by": "model",
+      "kind": "web"
+     },
+     {
+      "object_id": "2025-01-23-executive-order-14179-removing-barriers-to-american-leadership-in-artificial-in",
+      "year": "2025",
+      "title": "Executive Order 14179: Removing Barriers to American Leadership in Artificial Intelligence",
+      "author": "Donald J. Trump",
+      "source_url": "https://www.federalregister.gov/documents/2025/01/31/2025-02172/removing-barriers-to-american-leadership-in-artificial-intelligence",
+      "about": "This is an executive order signed by Donald J. Trump in 2025 and published in the Federal Register. It reverses the prior administration's 2023 order on AI policy. It marks a shift in the federal government's approach to regulating artificial intelligence in the United States.",
+      "about_by": "library",
+      "kind": "category"
+     },
+     {
+      "object_id": "custom-nvidia-corp-form-8-k-item-8-01-other-events-date-2025-f21cf8",
+      "year": "2025",
+      "title": "NVIDIA CORP - Form 8-K (Item 8.01 Other Events, dated April 15, 2025)",
+      "author": "NVIDIA Corporation",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581025000082/nvda-20250409.htm",
+      "about": "The filing falls under Item 8.01, Other Events. According to NVIDIA, the government indicated the license requirement addresses a risk. That risk is that the covered products may be used in, or sent to, a supercomputer in China.",
+      "about_by": "library",
+      "kind": "found"
+     },
+     {
+      "object_id": "web-nvidia-corp-form-10-q-fy2025-2025-1xd1rk8",
+      "year": "2025",
+      "title": "NVIDIA CORP - Form 10-Q - FY2025",
+      "author": "NVIDIA Corporation",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581025000209/nvda-20250727.htm",
+      "about": "This is a Form 10-Q quarterly report filed by Nvidia Corporation for fiscal 2025. It states that in August 2025 the U.S. government granted licenses for certain H20 shipments to certain China-based customers, with no revenue or shipments yet under them.",
+      "about_by": "model",
+      "kind": "web"
+     },
+     {
+      "object_id": "web-department-of-commerce-announces-resciss-2025-dxqah4",
+      "year": "2025",
+      "title": "Department of Commerce Announces Rescission of Biden-Era Artificial Intelligence Diffusion Rule, Strengthens Chip-Related Export Controls",
+      "author": "Bureau of Industry and Security, U.S. Department of Commerce",
+      "source_url": "https://www.bis.gov/press-release/department-commerce-announces-rescission-biden-era-artificial-intelligence-diffusion-rule-strengthens",
+      "about": "",
+      "about_by": "",
+      "kind": "web"
+     },
+     {
+      "object_id": "web-letter-to-president-donald-j-trump-on-ex-2025-1gy77nr",
+      "year": "2025",
+      "title": "Letter to President Donald J. Trump on export controls, Aug. 15, 2025",
+      "author": "Rep. Raja Krishnamoorthi, Ranking Member, House Select Committee on the CCP",
+      "source_url": "https://democrats-selectcommitteeontheccp.house.gov/sites/evo-subsites/democrats-selectcommitteeontheccp.house.gov/files/evo-media-document/2025.08.15-krishnamoorthi-letter-to-president-trump-export-controls_0.pdf",
+      "about": "",
+      "about_by": "",
+      "kind": "web"
+     }
+    ],
+    "starts": {
+     "year": "2022",
+     "line": "In 2022, the Bureau of Industry and Security imposed new export controls on certain advanced computing semiconductor chips and on computer commodities containing them.",
+     "object_id": "web-implementation-of-additional-export-cont-2022-1fkzit0",
+     "by": "agreed"
+    },
+    "thin": null,
+    "left_out": [],
+    "why": "",
+    "problems": {},
+    "v": 2,
+    "built_from": "proposal",
+    "agreed": {
+     "category": "Chip Export Controls",
+     "contest": "Whether the United States should keep its most advanced chips from China through government licenses on each foreign sale, or by letting the companies that build them sell widely and track where every system goes.",
+     "starts": "2022",
+     "beginnings": [
+      "web-implementation-of-additional-export-cont-2022-1fkzit0",
+      "web-framework-for-artificial-intelligence-di-2025-b1ho2f",
+      "2025-01-23-executive-order-14179-removing-barriers-to-american-leadership-in-artificial-in",
+      "custom-nvidia-corp-form-8-k-item-8-01-other-events-date-2025-f21cf8",
+      "web-nvidia-corp-form-10-q-fy2025-2025-1xd1rk8"
+     ],
+     "objects": [
+      "web-implementation-of-additional-export-cont-2022-1fkzit0",
+      "web-framework-for-artificial-intelligence-di-2025-b1ho2f",
+      "2025-01-23-executive-order-14179-removing-barriers-to-american-leadership-in-artificial-in",
+      "custom-nvidia-corp-form-8-k-item-8-01-other-events-date-2025-f21cf8",
+      "web-nvidia-corp-form-10-q-fy2025-2025-1xd1rk8",
+      "web-department-of-commerce-announces-resciss-2025-dxqah4",
+      "web-letter-to-president-donald-j-trump-on-ex-2025-1gy77nr"
+     ]
+    },
+    "shortlist": 7,
+    "notes": [],
+    "usage": {
+     "input_tokens": 7984,
+     "output_tokens": 1733,
+     "searches": 0,
+     "model": "claude-sonnet-5-5"
+    },
+    "model": "claude-sonnet-5-5",
+    "modified": {},
+    "research_items": []
+   },
+   "bs_edits_applied": {}
   },
   {
    "story_id": "4f4de3e2a89c6382",
@@ -1605,7 +1782,7 @@
     "story_id": "610d70e0ba5a3c37",
     "headline": "Nvidia's CEO Has Testified Three Times in 10 Days. Congress Still Says He Told It Almost Nothing.",
     "row": "p-chip-export-controls",
-    "line": "",
+    "line": "Nvidia CEO Jensen Huang testified Thursday in a classified House Intelligence hearing, offering a plan to keep ownership of chip systems sold to regional AI clouds.",
     "subgenre": null,
     "confidence": 1,
     "source": "editor",
@@ -1667,7 +1844,7 @@
     "provisional": true
    }
   ],
-  "pairings_generated": "2026-12-10T21:12:50.746Z",
+  "pairings_generated": "2026-12-10T21:15:51.145Z",
   "provisional_rows": [
    {
     "id": "p-ai",
