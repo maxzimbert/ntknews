@@ -38,7 +38,9 @@ The threshold it enforced was wrong. The check was right to fire.
 *Ceiling raised 2026-12-10, by the editor,* from 10 to 11. Pulse had been
 stopping the Lineup at eight (`LINEUP_MAX` in `ntk-pulse/pulse.html`), two short
 of the range recorded here, so the working ceiling was a constant nobody had
-decided. Both now say 11. The pipeline's weekday target (`SIZE_WEEKDAY` in
+decided. Both now say 11. Eleven is for a black swan, a day when one more
+story is need to know and cannot wait; the landing page keeps promising four to
+10, because that is the ordinary edition. The pipeline's weekday target (`SIZE_WEEKDAY` in
 `ntk-pulse/assembly.py`) stays 8 to 10: that is what the machine aims for, not
 what the editor may publish.
 
