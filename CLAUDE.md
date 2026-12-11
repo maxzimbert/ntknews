@@ -52,8 +52,8 @@ Run that before you start and before you push. Always.
 
 ## The file map
 
-The single most confusing thing about this repo is that eight files look like
-the app and only two are.
+Two files are the app: `digest/index.html` and `index.html`. Everything else
+that looks like one is either inert (below) or was removed.
 
 ### Live — changes here reach readers
 
@@ -82,14 +82,16 @@ the app and only two are.
 | `digest/v2/index.html` | The pre-routing app. Dated editions under `digest/v2/2026-08-*/` still resolve as static files. Do not edit. Do not delete. |
 | `digest/v2/data/`, `digest/v2/js/` | Same. See the warning in `docs/backstory.md` — a live script still writes here. |
 
-### Orphans — nothing routes to these
+### Removed 2026-12-10
 
-`ntknews-index.html` · `ntknews-momtest.html` ·
-`editor.html` · `article-generator.html` · `ntk-desk/` · `rss-scanner/`
+`ntknews-index.html` · `ntknews-momtest.html` · `editor.html` ·
+`article-generator.html` · `ntk-desk/` (and `desk.yml`) · `rss-scanner/`
 
-`ntk-desk/` is a **retired** system, kept as a lessons-learned artifact. Its
-workflow is manual-dispatch only. Do not revive it, and do not tune its
-clustering — that decision is recorded in `docs/decisions.md`.
+Nothing routed to them, but Netlify still served every one publicly. They
+live in git history: the tag `orphans-before-removal` is the last commit that
+has them (`git show orphans-before-removal:editor.html`). `ntk-desk/` was a
+**retired** system kept as a lessons-learned artifact. Do not revive it, and
+do not tune its clustering; that decision is recorded in `docs/decisions.md`.
 
 ---
 
