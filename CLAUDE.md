@@ -107,6 +107,7 @@ do not tune its clustering; that decision is recorded in `docs/decisions.md`.
 | `docs/backstory.md` | The Backstory feature and its build plan. |
 | `docs/expertise.md` | Expertise: the pitch, what prod does and does not do, how to inspect it, the open status-legibility decision. |
 | `docs/backlog.md` | What's next, roughly prioritized. A working list, not a commitment. |
+| `docs/todo.md` | What is waiting on the editor, and cleanups waiting for a go. Add to it when a session leaves the editor something to do. |
 | `docs/voice.md` | Editorial rules — the register ladder, the em-dash ban, what each prompt is held to. Read before touching a prompt. |
 | `docs/design-system.md` | Visual rules — type scale, colour, the certainty ladder, dark grounds. Read before touching CSS on a consumer surface. |
 
