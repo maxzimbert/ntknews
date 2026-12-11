@@ -1,7 +1,7 @@
 ---
 id: T-0130
 title: Readers who add NTK to their home screen get one notification a day, when the digest is published
-status: BUILT
+status: VERIFIED
 tags: [infra, feature]
 anchor: netlify/functions/push.js
 ---
@@ -40,7 +40,9 @@ The promise shapes the design. There is **exactly one alert per edition, sent at
 - **Hand-rolled push encryption** to avoid npm: the root `package.json` adds the stack's first two dependencies, `web-push` and `@netlify/blobs`. Netlify installs them and bundles them into the functions, and the site still has no build step. Hand-written crypto is exactly the kind of silent failure this repo has a history of.
 - **Sending from the publish workflow:** it races the deploy.
 
-The iPhone onramp (Share, then Add to Home Screen, open from the icon, allow) is the real cost. Its design is T-0131.
+The iPhone onramp (Share, then Add to Home Screen, open from the icon, allow) is the real cost. Its design is T-0140.
+
+Verified 2026-12-10: the editor received the edition alert on their iPhone after a real production publish. Android delivery is still unverified.
 
 ## Check
 

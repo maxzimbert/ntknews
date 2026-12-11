@@ -1,7 +1,7 @@
 ---
 id: T-0122
 title: A story that changes after its Backstory was built keeps that Backstory at publish
-status: BUILT
+status: VERIFIED
 tags: [backstory, defect]
 anchor: editorial/backstory_draft.py:60
 ---
@@ -54,6 +54,8 @@ pairing, which T-0114 had quietly stopped promising. With this change it is true
 
 T-0114's check expected a changed story to ship nothing. That one clause was rewritten to the new rule, with
 the date and this ticket named beside it.
+
+Verified 2026-12-10: the check passes; promoted at the editor's direction.
 
 ## Check
 

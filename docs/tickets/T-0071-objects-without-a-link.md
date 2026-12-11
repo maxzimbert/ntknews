@@ -1,7 +1,7 @@
 ---
 id: T-0071
 title: 50 matrix objects still have no primary-source link
-status: DECIDED
+status: DISCARDED
 tags: [backstory, chore]
 anchor: editorial/NTK_Backstory_Object_Matrix.xlsx
 ---
@@ -28,6 +28,8 @@ scripts (T-0067). The remaining objects are the hard ones, so the cheapest route
 editor recognising a document and pasting its link, as happened with 11 of the last 12 supplied.
 Any link added is then run through `editorial/check_links.py`, which also reports a matrix year
 that does not appear on the page.
+
+Discarded 2026-12-10. The editor will not chase these links by hand. An object with no link is not eligible (`build_backstory.py`), so readers never see the unlinked ones; leaving them unlinked costs nothing on screen.
 
 ## Check
 

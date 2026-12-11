@@ -8,7 +8,7 @@ anchor: digest/index.html
 
 ## What
 
-The friends-phase version of the alert onboarding, built on 2026-12-07 after the editor judged the full design (T-0131, now parked for a public launch) over-built for the next 20 to 60 readers. The editor's priority: "I need people to get the alerts."
+The friends-phase version of the alert onboarding, built on 2026-12-07 after the editor judged the full design (T-0140, now parked for a public launch) over-built for the next 20 to 60 readers. The editor's priority: "I need people to get the alerts."
 
 What changed on top of T-0130:
 

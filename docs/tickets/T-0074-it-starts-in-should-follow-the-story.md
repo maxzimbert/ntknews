@@ -1,7 +1,7 @@
 ---
 id: T-0074
 title: "It starts in" should be the story's proximate cause, not where its history begins
-status: BUILT
+status: VERIFIED
 tags: [backstory, feature]
 anchor: ntk-pulse/pulse.html
 ---
@@ -65,6 +65,8 @@ dates, so left for the editor to decide.
 4. The editor's three cases, run in Pulse with the stories back in a Lineup, give origins the editor
    accepts. This costs three composer runs (a Sonnet call plus the research step's calls each) and waits
    for the editor's go-ahead. Not in the check; VERIFIED needs it.
+
+Verified 2026-12-10: the check passes; promoted at the editor's direction.
 
 ## Check
 

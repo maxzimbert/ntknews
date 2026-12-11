@@ -5380,7 +5380,7 @@ var ntkAlert = (function () {
   // work. Readers arrive from the editor's text, which already told them NTK
   // can ping them, so asking straight away is expected, not premature. On
   // iPhone that is the first open from the home screen; Android can ask in
-  // the browser. The public-launch timing (after a finished digest) is T-0131.
+  // the browser. The public-launch timing (after a finished digest) is T-0140.
   if (!fromAlert && askable() && !ls(LS_ASKED)) {
     setTimeout(openAsk, 1200);
   }

@@ -1,7 +1,7 @@
 ---
 id: T-0106
 title: Manual clusters in Pulse expire after 5 days unused
-status: BUILT
+status: VERIFIED
 tags: [pulse, feature]
 anchor: ntk-pulse/pulse.html:3274
 ---
@@ -13,6 +13,8 @@ Manual clusters (merged, extracted, searched, or imported from a URL) are stored
 ## Why
 
 The editor asked for clutter to clear itself. Certify snapshots title and links into the lineup, so expiry cannot damage a lineup story; this is why deletion needs no lineup guard. Ruled out: server-side expiry (the clusters never leave the browser, so there is nothing to expire there); expiring on `createdAt` (would delete a cluster the editor is actively building on day 6); counting a view as use only via an explicit touch at every call site (easy to miss one; signature diffing in `saveManual` cannot). Expiry runs on load only, so a Pulse tab left open for days keeps its clusters until reload. Expired clusters are deleted with no undo.
+
+Verified 2026-12-10: the check passes; promoted at the editor's direction.
 
 ## Check
 

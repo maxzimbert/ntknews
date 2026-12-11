@@ -1,7 +1,7 @@
 ---
 id: T-0085
 title: A Backstory revision that names several milestones searches every one and returns candidates (found, named-not-found, news) for the editor to pick, instead of up to three single answers
-status: BUILT
+status: VERIFIED
 tags: [backstory, feature]
 anchor: ntk-pulse/pulse.html
 ---
@@ -75,6 +75,8 @@ Cost: one Sonnet call with up to five web searches per topic. Eight topics is at
 Ruled out: building this into the T-0083 branch's new Backstory tab. The editor is not yet confident
 T-0083's approach will hold, so this lands on the shipped panel and can be carried over if T-0083 merges.
 The data model change (milestones that each carry several objects) is T-0086.
+
+Verified 2026-12-10: the check passes; promoted at the editor's direction.
 
 ## Check
 

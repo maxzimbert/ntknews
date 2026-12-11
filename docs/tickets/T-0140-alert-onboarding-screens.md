@@ -1,5 +1,5 @@
 ---
-id: T-0131
+id: T-0140
 title: At public launch, new readers are walked onto the home screen and asked for the alert once they have finished a digest, with a fixed fallback for every way that fails
 status: PROPOSED
 tags: [digest, feature]
@@ -89,6 +89,9 @@ The editor's draft for the ask, not yet adopted: "Permit NTK to alert you once a
 Current strings, for reference:
 - Ask sheet: "Want to know when it's out?" / "One notification a day, when the digest is published. Nothing else, ever."
 - Profile card: "One notification a day, when the digest is out. Nothing else, ever."
+
+
+Renumbered from T-0131 on 2026-12-10: the paywall ticket had taken the same number, and the code cites that one.
 
 ## Why
 

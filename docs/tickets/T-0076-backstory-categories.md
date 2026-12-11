@@ -1,7 +1,7 @@
 ---
 id: T-0076
 title: Backstory's categories (rows) need another editorial pass, starting with where technology and AI stories land
-status: BUILT
+status: VERIFIED
 tags: [backstory, decision]
 anchor: editorial/backstory-rows.json
 ---
@@ -38,6 +38,8 @@ The categories decide what the product can say about a story. A story with no go
 a forced pairing (T-0074's examples), and the cheapest fix is often a better category, not a
 better origin line. Open questions for the editor, not defaults: add rows, split a row, or only
 add sub-genres; and who owns the matrix content a new row needs.
+
+Verified 2026-12-10: the check passes; promoted at the editor's direction.
 
 ## Check
 

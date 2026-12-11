@@ -1,7 +1,7 @@
 ---
 id: T-0016
 title: Expertise is keyed to a section of the paper, not to anything a reader could be expert in
-status: BUILT
+status: VERIFIED
 tags: [pulse, feature]
 anchor: digest/index.html:2597
 ---
@@ -92,6 +92,8 @@ authorship.
 
 Sequenced after T-0024, T-0025 and T-0026, which are reader-facing, sit
 entirely in `digest/index.html` and need none of this.
+
+Verified 2026-12-10: the check passes; promoted at the editor's direction.
 
 ## Check
 

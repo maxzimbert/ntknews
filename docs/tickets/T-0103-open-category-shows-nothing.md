@@ -1,7 +1,7 @@
 ---
 id: T-0103
 title: Making a category from a Lineup story selects it off-screen, so the button looks dead
-status: BUILT
+status: VERIFIED
 tags: [pulse, defect]
 anchor: ntk-pulse/pulse.html
 ---
@@ -27,6 +27,8 @@ A control that works where the editor cannot see it gets read as broken, and it 
 After making a category from kept objects, the next step is to compose it and approve it, and until
 the category is approved the publish does not carry it. Moving the editor above the Lineup list was
 ruled out, because the Lineup is what the tab is for and most visits never open a category.
+
+Verified 2026-12-10: the check passes; promoted at the editor's direction.
 
 ## Check
 

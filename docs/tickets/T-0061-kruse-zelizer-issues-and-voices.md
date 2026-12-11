@@ -1,7 +1,7 @@
 ---
 id: T-0061
 title: Identify the issues and voices that Kruse, Zelizer and their critics add after 1974
-status: DECIDED
+status: DISCARDED
 tags: [backstory, feature]
 anchor: editorial/research/american_politics_fault_lines.md
 ---
@@ -58,6 +58,8 @@ into the argument they dispute, in keeping with NTK's Truths / Probabilities /
 Possibilities / Lies discipline. The guide's own left, right and Keynesian
 critiques are the ones to find real, named exemplars for. Output feeds T-0062.
 Depends on T-0060 only for shared columns.
+
+Discarded 2026-12-10. The editor will not do this research by hand, and per-story Backstory (T-0114) now finds documents for each story at build time, so a fixed list for this book no longer decides what readers see.
 
 ## Check
 

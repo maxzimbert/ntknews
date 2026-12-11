@@ -1,7 +1,7 @@
 ---
 id: T-0134
 title: A Backstory proposal offers analogous moments beside the beginnings, each saying where the comparison breaks
-status: BUILT
+status: VERIFIED
 tags: [backstory, feature]
 anchor: ntk-pulse/pulse.html:5357
 ---
@@ -40,6 +40,8 @@ keeps the standing rule that comparable cases come in on the editor's direction.
 
 Cost: none beyond the proposal's own Opus call. Unverified: whether Opus proposes good analogous moments, or too many.
 The editor judges that in staging Pulse.
+
+Verified 2026-12-10 on the live Pulse. That day's drafts (`ntk-pulse/data/backstory-draft.json`) hold analogous moments for two stories, each with a stated break (the Steinle case; the 1973 war-powers cutoff and the 2013 shutdown). The editor built through them and reported no problem. Whether Opus proposes too many over time stays the editor's ongoing call.
 
 ## Check
 

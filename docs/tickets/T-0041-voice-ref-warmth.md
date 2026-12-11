@@ -1,7 +1,7 @@
 ---
 id: T-0041
 title: VOICE_REF has no positive instruction toward warmth, only prohibitions
-status: BUILT
+status: VERIFIED
 tags: [editorial, feature]
 anchor: ntk-pulse/pulse.html:836
 ---
@@ -51,6 +51,8 @@ code assertion that can confirm output reads as "more human." The check
 below is structural only (the clause is present, the file parses); the
 real verification is the editor reading real Jefferson output against
 it.
+
+Verified 2026-12-10 by use. The clause has been live since 2026-09-28 (#27) and the editor has published with it daily without reverting it, which is the test this ticket set (revert if it does not land).
 
 ## Check
 

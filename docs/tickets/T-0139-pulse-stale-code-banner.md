@@ -1,7 +1,7 @@
 ---
 id: T-0139
 title: Pulse tells the editor when the tab is running older code than the live page, so a shipped fix is not silently missing
-status: BUILT
+status: VERIFIED
 tags: [pulse, defect]
 anchor: ntk-pulse/pulse.html:7565
 ---
@@ -52,6 +52,8 @@ the run.
 
 Only style and script changes count. A markup-only change to the page's HTML
 does not raise the banner. That was accepted: fixes live in the scripts.
+
+Verified 2026-12-10: the check passes; promoted at the editor's direction.
 
 ## Check
 

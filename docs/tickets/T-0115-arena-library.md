@@ -1,7 +1,7 @@
 ---
 id: T-0115
 title: The editor's Are.na library is a source Backstory draws on, after primary documents and before web search, and a reader sees its items like any other object
-status: BUILT
+status: VERIFIED
 tags: [backstory, feature]
 anchor: ntk-pulse/pulse.html:4524
 ---
@@ -81,6 +81,8 @@ are probably other people's channels the editor has added blocks to. Unverified.
 Of the 3,096 items, about 1,100 are from outlets not on the 91-outlet list (New Republic, Talking Points Memo,
 NY Mag, Vice, The Verge, Brookings, Politico, the Guardian), and almost none is a primary source; the export's
 `source_kind: 'document'` on non-news hosts means "not on the news list", not "primary".
+
+Verified 2026-12-10 on a real build, superseding the note above. `backstory/s-51c0c4bc806b16e7/objects/1/` (Israel's coalition, NYT 2019) is an item from the Are.na library, and nine shipped object pages in all cite a library URL.
 
 ## Check
 

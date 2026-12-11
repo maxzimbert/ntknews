@@ -1,7 +1,7 @@
 ---
 id: T-0114
 title: Each story's Backstory is built in Pulse to the contract, reviewed by the editor, and shipped as built
-status: BUILT
+status: VERIFIED
 tags: [backstory, feature]
 anchor: ntk-pulse/pulse.html
 ---
@@ -81,6 +81,8 @@ below.
 Cost: a build is two or three Sonnet/Haiku calls; a thin one adds one web search and one rebuild, at most once per
 subject in 30 days. A directed research is one web search plus one call, skipped when
 the same direction was searched in 30 days unless the editor forces it. A new row's trend line is one web search.
+
+Verified 2026-12-10 on a real edition, superseding the "unverified against a live" note above. The editor built six stories' Backstory in the live Pulse and published; all six shipped as built at `/backstory/s-<id>/` (for example `s-610d70e0ba5a3c37`, seven objects), and the editor saw no problem.
 
 ## Check
 
