@@ -593,6 +593,11 @@
   .bt-theme { font-weight: 600; color: var(--dark); }
   .bt-cta { font-weight: 600; color: var(--blue); text-decoration: none; }
   /* BSR-CARD-CSS:END */
+  /* T-0135: the card's middle, carried to the foot of Truths in the story view. Same type as the card; a hairline,
+     not a box, so it reads as the section's last beat rather than a second story. */
+  .story-bsr { margin-top: 22px; padding-top: 18px; border-top: 1px solid rgba(38,31,35,.12); }
+  .story-bsr .bt-starts { margin-top: 0; }
+  .story-bsr .bt-cta { display: inline-block; margin-top: 10px; font-family: 'Overpass', sans-serif; font-size: 13px; }
 
   /* ── Backstory pages inside the app (designs 4C and 4D) ──
      Same markup classes as the static pages, prefixed bp- here. */
@@ -3409,7 +3414,7 @@ function switchTab(tab, opts) {
   activeTab = tab;
   if (tab !== 'profile') bsrBackTo = null;
   if (tab === 'profile') renderProfileTab();
-  if (tab === 'backstory' && !BSR_DATA) fetchBackstory();
+  if (tab === 'backstory') fetchBackstory();   // cached after the first load; a story's handoff may have loaded it (T-0135)
   if (!opts.keepScroll) window.scrollTo(0, 0);
   if (!opts.fromHistory) navTab(tab);
   if (!opts.silent) track('tab_switch', { tab: tab });
@@ -3442,16 +3447,34 @@ window.addEventListener('popstate', function (e) {
 // publish pipeline entirely. Array order in the file IS display order
 // (editor-set in Pulse, defaults recent-to-distant, not computed here).
 let BSR_DATA = null;
+var BSR_LOADING = null;
 
 function fetchBackstory(){
   const list = document.getElementById('bsrList');
-  if (list) list.innerHTML = '<div class="bsr-empty">Loading…</div>';
+  if (list && !BSR_DATA) list.innerHTML = '<div class="bsr-empty">Loading…</div>';
+  bsrEnsureData().then(function(){
+    BSR_DATA.sort(function(a, b){
+      // T-0088: the cards follow the digest's own order, the order the editor
+      // set in Lineup. They were sorted newest thread first, which put the
+      // last story on top. A story not found in today's digest goes last.
+      var ia = findStoryIndexByKey(a.story_id), ib = findStoryIndexByKey(b.story_id);
+      return (ia < 0 ? 1e9 : ia) - (ib < 0 ? 1e9 : ib);
+    });
+    renderBackstoryTab();
+  });
+}
+
+// Loads backstory.json once and builds BSR_DATA. The Backstory tab and the
+// story view's handoff under Truths (T-0135) both wait on this same promise.
+function bsrEnsureData(){
+  if (BSR_DATA) return Promise.resolve(BSR_DATA);
+  if (BSR_LOADING) return BSR_LOADING;
   // Backstory is generated from each day's digest, not browsed as a standing
   // list. backstory.json carries two layers: rows[] is the fixed 21-row
   // library (inventory, edited a few times a year) and todays_pairings[] is
   // what actually renders — one entry per digest story, pairing it to a row.
   // A conflict untouched by today's news does not appear, by design.
-  bsrLoadData()
+  return BSR_LOADING = bsrLoadData()
     .then(function(d){
       var rows = (d && d.rows) || [];
       var byId = {};
@@ -3465,17 +3488,48 @@ function fetchBackstory(){
         var merged = Object.assign({}, row, p);
         merged.pairline = p.line || '';
         return merged;
-      }).filter(Boolean).sort(function(a, b){
-        // T-0088: the cards follow the digest's own order, the order the editor
-        // set in Lineup. They were sorted newest thread first, which put the
-        // last story on top. A story not found in today's digest goes last.
-        var ia = findStoryIndexByKey(a.story_id), ib = findStoryIndexByKey(b.story_id);
-        return (ia < 0 ? 1e9 : ia) - (ib < 0 ? 1e9 : ib);
-      });
-      renderBackstoryTab();
+      }).filter(Boolean);
+      return BSR_DATA;
     })
-    .catch(function(){ BSR_DATA = []; renderBackstoryTab(); });
+    .catch(function(){ BSR_DATA = []; return BSR_DATA; });
 }
+
+// T-0135: the handoff from a story into its Backstory, at the foot of Truths.
+// The card's middle only: "It starts in" and the origin line, then the CTA.
+// The card's TODAY line is left out, because it points at the story the reader
+// is already in. A story with no Backstory, or one with no start, shows nothing.
+function bsrHandoffHtml(r){
+  var og = (r.origin && r.origin.status === 'retrieved' && r.origin.year && r.origin.line) ? r.origin : null;
+  var year = og ? String(og.year) : (r.stratum !== 'fire' && r.start_line ? bsrYear(r.start_date) : '');
+  var line = og ? String(og.line).replace(/\.$/, '') : (year ? bsrCapitalize(r.start_line) : '');
+  if (!year || !line) return '';
+  var href = escAttr(bsrHref(r));
+  return '<div class="bt-label bt-starts">It starts in ' + escBsr(year) + '</div>'
+    + '<a class="bt-line bt-origin" data-rid="' + escAttr(r.id) + '" href="' + href + '">' + escBsr(line) + '.</a>'
+    + '<a class="bt-cta" data-rid="' + escAttr(r.id) + '" href="' + href + '">Get the Backstory</a>';
+}
+function renderStoryHandoff(index){
+  var el = document.getElementById('storyBsr');
+  if (!el) return;
+  el.innerHTML = ''; el.hidden = true;
+  var key = stories[index] && stories[index].key;
+  if (!key) return;
+  bsrEnsureData().then(function(){
+    if (currentStoryIndex !== index) return;   // the reader moved on while it loaded
+    var r = null;
+    (BSR_DATA || []).forEach(function(x){ if (!r && x.story_id === key) r = x; });
+    var h = r ? bsrHandoffHtml(r) : '';
+    if (!h) return;
+    el.innerHTML = h; el.hidden = false;
+  });
+}
+document.addEventListener('click', function(e){
+  var a = e.target.closest && e.target.closest('#storyBsr a[data-rid]');
+  if (!a) return;
+  e.preventDefault();
+  track('story_backstory_click', { story_index: currentStoryIndex + 1, row: a.dataset.rid });
+  showBsrPage(a.dataset.rid, null);
+});
 
 // T-0110: each story's own Backstory page, composed in Pulse's draft and carried on its pairing at publish
 // (todays_pairings[].composed). It is shaped like a row so the card, the page, the object pages and the
@@ -4367,7 +4421,7 @@ function openStory(index, opts) {
     document.getElementById('storyHeroImage').src = '';
     document.getElementById('storyHeroImageWrap').style.display = 'none';
   }
-  document.getElementById('truth-body').innerHTML = stripOuterQuotes(s.truth);
+  document.getElementById('truth-body').innerHTML = stripOuterQuotes(s.truth) + '<div id="storyBsr" class="story-bsr" hidden></div>';
   document.getElementById('prob-body').innerHTML = stripOuterQuotes(s.prob);
   document.getElementById('poss-body').innerHTML = stripOuterQuotes(s.poss);
   document.getElementById('liesRevealed').innerHTML = stripOuterQuotes(s.lies);
@@ -4409,6 +4463,8 @@ function openStory(index, opts) {
   scrollTracked25 = false;
   scrollTracked50 = false;
   scrollTracked90 = false;
+
+  renderStoryHandoff(index);
 
   if (!(opts && opts.fromHistory)) navOverlay('story', index);
 }
@@ -4646,22 +4702,6 @@ function closeSubscribeModal(e) {
   }
 }
 
-
-
-// ── Backstory modal ───────────────────────────────────────────────
-function openBackstoryModal() {
-  document.getElementById('backstoryModal').classList.add('show');
-  track('backstory_click', {
-    story_index: currentStoryIndex + 1,
-    story_headline: stories[currentStoryIndex] ? stories[currentStoryIndex].headline : ''
-  });
-}
-
-function closeBackstoryModal(e) {
-  if (e.target === document.getElementById('backstoryModal')) {
-    document.getElementById('backstoryModal').classList.remove('show');
-  }
-}
 
 
 // ── Moment of Then ────────────────────────────────────────────────
@@ -5006,15 +5046,6 @@ document.addEventListener('DOMContentLoaded', function() {
 <a id="feedbackBtn" href="#" class="feedback-btn" title="Send feedback">📣</a>
 
 
-<!-- BACKSTORY MODAL -->
-<div class="modal-overlay" id="backstoryModal" onclick="closeBackstoryModal(event)">
-  <div class="modal-box">
-    <div class="modal-label">Backstory</div>
-    <div class="modal-title">Coming <em>soon.</em></div>
-    <div class="modal-body">Every NTK story has a deeper history behind it — the context, the through-line, the moment this became inevitable. Backstory subscriptions are on the way. Check back shortly.</div>
-    <button class="modal-close" onclick="document.getElementById('backstoryModal').classList.remove('show')">Got it</button>
-  </div>
-</div>
 
 
 
