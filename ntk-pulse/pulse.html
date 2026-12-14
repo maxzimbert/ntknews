@@ -746,8 +746,12 @@ async function generateStoryImageRun(story, promptOverride){
 // Russell Brand search on 2026-11-09 showed 18 frames of one conference).
 // Portraits are kept; lockCommonsImage crops them to 16:9. This still can't
 // judge "best" editorially: it gives you a varied shortlist to pick from.
+// Recency (T-0141): relevance order favours old, heavily described files, so
+// "G20" opened on 2014 ministerial meetings. Each query also runs newest-first,
+// and age is a ranking cost, not a filter: an old photo tagged as the subject
+// can still outrank a new one that only matched a keyword.
 const COMMONS_API = 'https://commons.wikimedia.org/w/api.php';
-const COMMONS_II = '&prop=imageinfo&iiprop=url|size|mime|extmetadata&iiurlwidth=1280'+
+const COMMONS_II = '&prop=imageinfo&iiprop=url|size|mime|timestamp|extmetadata&iiurlwidth=1280'+
   '&iiextmetadatafilter=DateTimeOriginal|ObjectName|ImageDescription|LicenseShortName|Artist|Credit'+
   '&format=json&origin=*';
 
@@ -814,6 +818,7 @@ function commonsItem(p, tier){
     height: info.height,
     ratio,
     date: (v('DateTimeOriginal').match(/\b(?:1[89]|20)\d\d(?:-\d\d(?:-\d\d)?)?/) || [''])[0],
+    uploaded: String(info.timestamp||'').slice(0,10), // fallback when no date taken
     caption: v('ObjectName') || v('ImageDescription') || p.title.replace(/^File:/,'').replace(/\.\w+$/,''),
     credit: v('Artist') || v('Credit'),
     license,
@@ -834,8 +839,26 @@ function commonsBatchKey(item){
   return stem + '|' + (item.date.length === 10 ? item.date : '');
 }
 
+// Ranking cost, lower first. Age costs log2(1 + years), from the date taken
+// or else the upload date: this year 0, one year 1, four years 2.3, ten 3.5.
+// Tier 1 (keyword only) costs up to 3, phased in over the photo's first year:
+// Commons volunteers tag files as depicting a subject days or weeks after
+// upload, so a photo from today's summit is always keyword-only (G20,
+// 2026-12-14: the summit's own photos, uploaded that day, sat below 2023 files).
+// Once a photo is a year old an untagged match is a loose one, and a tagged
+// photo up to about seven years old beats it. Shape off 16:9 adds up to ~1.3.
 function commonsGroup(items){
-  const fit = it => Math.abs(Math.log(it.ratio/(16/9))); // 0 = exactly 16:9
+  function commonsAge(it){
+    const d = it.date || it.uploaded;
+    const y = d ? Number(d.slice(0,4)) + (d.length >= 7 ? (Number(d.slice(5,7))-1)/12 : 0.5) : NaN;
+    if (!y) return 10; // undated and no upload time: treat as old
+    const now = new Date(), ny = now.getFullYear() + now.getMonth()/12;
+    return Math.max(0, ny - y);
+  }
+  function commonsScore(it){
+    const age = commonsAge(it);
+    return it.tier*3*Math.min(1, age) + Math.log2(1 + age) + Math.abs(Math.log(it.ratio/(16/9)));
+  }
   const groups = new Map();
   for (const it of items){
     const k = commonsBatchKey(it);
@@ -843,9 +866,9 @@ function commonsGroup(items){
     groups.get(k).push(it);
   }
   return [...groups.values()].map(list=>{
-    list.sort((a,b)=>a.tier-b.tier || fit(a)-fit(b));
+    list.sort((a,b)=>commonsScore(a)-commonsScore(b));
     return { items: list };
-  }).sort((a,b)=>a.items[0].tier-b.items[0].tier || fit(a.items[0])-fit(b.items[0]));
+  }).sort((a,b)=>commonsScore(a.items[0])-commonsScore(b.items[0]));
 }
 
 async function commonsSearch(query){
@@ -853,11 +876,16 @@ async function commonsSearch(query){
   // Each run settles to {pages, tier} or {err}: the keyword run starts before
   // the Wikidata lookup, and must not reject unhandled while that is in flight.
   const run = (params, maxPages, tier) => commonsPages(params, maxPages).then(pages=>({pages, tier}), err=>({err}));
-  const runs = [run('&generator=search&gsrnamespace=6&gsrlimit=50&gsrsearch='+encodeURIComponent(q), 1, 1)];
+  // Each search runs twice: by relevance, and newest upload first.
+  const NEWEST = '&gsrsort=create_timestamp_desc';
+  const kw = '&generator=search&gsrnamespace=6&gsrlimit=50&gsrsearch='+encodeURIComponent(q);
+  const runs = [run(kw, 1, 1), run(kw+NEWEST, 1, 1)];
   const ent = await commonsEntity(q);
-  if (ent) runs.push(run('&generator=search&gsrnamespace=6&gsrlimit=150&gsrsearch='+
-    encodeURIComponent('haswbstatement:P180='+ent.qid), 3, 0));
-  if (ent && ent.category) runs.push(run('&generator=categorymembers&gcmtype=file&gcmlimit=200&gcmtitle='+
+  if (ent){
+    const dep = '&generator=search&gsrnamespace=6&gsrsearch='+encodeURIComponent('haswbstatement:P180='+ent.qid);
+    runs.push(run(dep+'&gsrlimit=150', 3, 0), run(dep+'&gsrlimit=50'+NEWEST, 1, 0));
+  }
+  if (ent && ent.category) runs.push(run('&generator=categorymembers&gcmtype=file&gcmlimit=200&gcmsort=timestamp&gcmdir=desc&gcmtitle='+
     encodeURIComponent('Category:'+ent.category), 4, 0));
   const done = await Promise.all(runs);
   const ok = done.filter(d=>!d.err);
