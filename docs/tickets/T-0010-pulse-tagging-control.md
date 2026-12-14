@@ -66,6 +66,11 @@ root = pathlib.Path('.')
 # between the backup and the restore would have been silently clobbered.
 bak_lp = (root/'ntk-pulse/data/lineup-publish.json').read_text()
 bak_bs = (root/'digest/data/backstory.json').read_text()
+# build_pairings --mock also rewrites provisional-rows.json (archiving rows
+# the mock run doesn't use). Left unrestored, every rot.sh run dirtied the
+# tree, and a careless commit would have shipped the archiving (2026-12-14).
+pr_path = root/'ntk-pulse/data/provisional-rows.json'
+bak_pr = pr_path.read_text() if pr_path.exists() else None
 lp = json.loads(bak_lp)
 if not lp.get('stories'): sys.exit('no stories to test with')
 target = lp['stories'][0]['key']
@@ -84,5 +89,7 @@ try:
 finally:
     (root/'ntk-pulse/data/lineup-publish.json').write_text(bak_lp)
     (root/'digest/data/backstory.json').write_text(bak_bs)
+    if bak_pr is None: pr_path.unlink(missing_ok=True)
+    else: pr_path.write_text(bak_pr)
 PY
 ```
