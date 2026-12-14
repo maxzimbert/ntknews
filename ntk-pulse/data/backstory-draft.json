@@ -1,6 +1,6 @@
 {
  "_comment": "Started in Pulse (T-0113): stories filed under a row and built in the browser.",
- "generated": "2026-12-14T21:25:04.143Z",
+ "generated": "2026-12-14T21:28:48.358Z",
  "branch": "main",
  "stories": [
   {
@@ -10,7 +10,7 @@
     "story_id": "0fe4d9b9b8e3a538",
     "headline": "Putin Told the G20 His War Is \"Not an Invasion.\" Seven Leaders Answered Him on the Record, in a Room Trump Owns.",
     "row": "p-great-power-summitry",
-    "line": "",
+    "line": "At the G20 at Doral, Putin told leaders by video that Russia was not conducting an invasion, and European leaders answered him on the record.",
     "subgenre": null,
     "confidence": 1,
     "source": "editor",
@@ -43,6 +43,12 @@
      "output_tokens": 5508,
      "searches": 0,
      "calls": 1
+    },
+    "claude-sonnet-5-5": {
+     "input_tokens": 7370,
+     "output_tokens": 877,
+     "searches": 0,
+     "calls": 3
     }
    },
    "versions": [
@@ -306,10 +312,122 @@
     ],
     "at": "2026-12-14T21:25:03.745Z",
     "model": "claude-opus-5-5",
-    "left_out": []
+    "left_out": [],
+    "built_at": "2026-12-14T21:28:48.358Z"
    },
-   "chat": [],
-   "proposal_story_hash": "86e08504f288c3ea0c93c55b11986c3f2f821f5d5e1ccf8e20dddfe49919268c"
+   "chat": [
+    {
+     "role": "build",
+     "text": "Page built from the proposal.",
+     "at": "2026-12-14T21:28:48.358Z"
+    }
+   ],
+   "proposal_story_hash": "86e08504f288c3ea0c93c55b11986c3f2f821f5d5e1ccf8e20dddfe49919268c",
+   "bs_hash": "3da760d0887fe5a750b29fc62fa76a3b44398445fb8c1f3dc7733de28480d136",
+   "bs_text_hash": "b0006852e7d391ed19767670bd3597ac50a2d1832e268163be885b0f0cff47ff",
+   "bs_story_hash": "86e08504f288c3ea0c93c55b11986c3f2f821f5d5e1ccf8e20dddfe49919268c",
+   "composed": {
+    "row": "Great Power Summitry",
+    "title": "Self-Determination Versus Territorial Integrity",
+    "contest": "Whether the U.N. Charter's right of self-determination can justify a state changing a neighbor's borders by force, or whether the Charter's guarantee of territorial integrity forbids it.",
+    "stakes": "At issue is whether a state may redraw a neighbor's borders by force in the name of self-determination, or whether the Charter bars it. Ukraine's survival as a state depends on the answer, as does every country that relies on settled borders.",
+    "here": "At the G20 at Doral, Putin told leaders by video that Russia was not conducting an invasion, and European leaders answered him on the record.",
+    "beginnings": [
+     {
+      "object_id": "1997-05-27-founding-act-on-mutual-relations-cooperation-and-security-between-nato-and-the-",
+      "year": "1997",
+      "line": "NATO and Russia signed the Founding Act in Paris in May 1997, creating a joint council to consult on European security.",
+      "by": "model",
+      "ties_to": "NATO, a defensive alliance"
+     },
+     {
+      "object_id": "2014-03-18-address-by-president-of-the-russian-federation-crimea",
+      "year": "2014",
+      "line": "Putin addressed both houses of Russia's Federal Assembly in March 2014, two days after a Crimean referendum that Ukraine and most nations rejected, and argued Crimea had always been Russian.",
+      "by": "model",
+      "ties_to": "defending the right to self-determination",
+      "flag": "milestone 2014 is 30 words, wants 12 to 25"
+     },
+     {
+      "object_id": "2022-02-24-address-by-the-president-of-the-russian-federation",
+      "year": "2022",
+      "line": "Putin announced a special military operation in a televised address in February 2022, naming the demilitarisation and denazification of Ukraine as its aims.",
+      "by": "model",
+      "ties_to": "Moscow was not conducting an invasion"
+     }
+    ],
+    "case": [
+     {
+      "object_id": "1997-05-27-founding-act-on-mutual-relations-cooperation-and-security-between-nato-and-the-",
+      "year": "1997",
+      "title": "Founding Act on Mutual Relations, Cooperation and Security between NATO and the Russian Federation",
+      "author": "NATO and Russia",
+      "source_url": "https://www.nato.int/cps/en/natohq/official_texts_25468.htm",
+      "about": "Signed in Paris in May 1997, the Founding Act set up a joint council for NATO and Russia to consult on security in Europe. It came as NATO prepared to admit former Warsaw Pact members. Russia later cited NATO's growth as a breach of the understanding behind it.",
+      "about_by": "library",
+      "kind": "candidate"
+     },
+     {
+      "object_id": "2014-03-18-address-by-president-of-the-russian-federation-crimea",
+      "year": "2014",
+      "title": "Address by President of the Russian Federation (Crimea)",
+      "author": "Vladimir Putin",
+      "source_url": "http://en.kremlin.ru/events/president/news/20603",
+      "about": "Putin spoke to both houses of the Federal Assembly in March 2014, two days after a referendum in Crimea that Ukraine and most of the world rejected as illegal. He argued that Crimea had always been part of Russia. The annexation began the war in eastern Ukraine that came before the full invasion.",
+      "about_by": "library",
+      "kind": "candidate"
+     },
+     {
+      "object_id": "2022-02-24-address-by-the-president-of-the-russian-federation",
+      "year": "2022",
+      "title": "Address by the President of the Russian Federation",
+      "author": "Vladimir Putin",
+      "source_url": "http://en.kremlin.ru/events/president/transcripts/67843",
+      "about": "Putin announced what he called a special military operation in a televised address early on the morning of the invasion in February 2022. He said its aims were the demilitarisation and denazification of Ukraine. The address is the declaration that began the war this page counts from.",
+      "about_by": "library",
+      "kind": "candidate"
+     }
+    ],
+    "starts": {
+     "year": "1945",
+     "line": "In 1945 the United Nations Charter took effect, pairing a right of self-determination with a duty to respect the territorial integrity of other states.",
+     "object_id": null,
+     "by": "agreed"
+    },
+    "thin": null,
+    "left_out": [],
+    "why": "",
+    "problems": {},
+    "v": 2,
+    "built_from": "proposal",
+    "agreed": {
+     "category": "Great Power Summitry",
+     "contest": "Whether the U.N. Charter's right of self-determination can justify a state changing a neighbor's borders by force, or whether the Charter's guarantee of territorial integrity forbids it.",
+     "starts": "1945",
+     "beginnings": [
+      "1997-05-27-founding-act-on-mutual-relations-cooperation-and-security-between-nato-and-the-",
+      "2014-03-18-address-by-president-of-the-russian-federation-crimea",
+      "2022-02-24-address-by-the-president-of-the-russian-federation"
+     ],
+     "objects": [
+      "1997-05-27-founding-act-on-mutual-relations-cooperation-and-security-between-nato-and-the-",
+      "2014-03-18-address-by-president-of-the-russian-federation-crimea",
+      "2022-02-24-address-by-the-president-of-the-russian-federation"
+     ]
+    },
+    "shortlist": 3,
+    "notes": [],
+    "usage": {
+     "input_tokens": 7370,
+     "output_tokens": 877,
+     "searches": 0,
+     "model": "claude-sonnet-5-5"
+    },
+    "model": "claude-sonnet-5-5",
+    "modified": {},
+    "research_items": []
+   },
+   "bs_edits_applied": {}
   }
  ],
  "ship": {
@@ -318,7 +436,7 @@
     "story_id": "0fe4d9b9b8e3a538",
     "headline": "Putin Told the G20 His War Is \"Not an Invasion.\" Seven Leaders Answered Him on the Record, in a Room Trump Owns.",
     "row": "p-great-power-summitry",
-    "line": "",
+    "line": "At the G20 at Doral, Putin told leaders by video that Russia was not conducting an invasion, and European leaders answered him on the record.",
     "subgenre": null,
     "confidence": 1,
     "source": "editor",
@@ -326,7 +444,7 @@
     "provisional": true
    }
   ],
-  "pairings_generated": "2026-12-14T21:25:04.143Z",
+  "pairings_generated": "2026-12-14T21:28:48.358Z",
   "provisional_rows": [
    {
     "id": "p-ai",
