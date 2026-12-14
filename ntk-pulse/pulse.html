@@ -1426,7 +1426,7 @@ function certify(cluster){
     title: cluster.title, beat: (cluster.triage&&cluster.triage.beat)||cluster.beat_hint||'other',
     category: BEAT_TO_CAT[(cluster.triage&&cluster.triage.beat)||cluster.beat_hint||'other']||'Nation',
     categoryCustom: '',
-    angle: (cluster.triage&&cluster.triage.line)||'',
+    angle: cluster.angle||(cluster.triage&&cluster.triage.line)||'',
     conceptEntity:'', narrowKeyword:'',
     articles: activeItems.map(it=>({
       url: it.url, title: it.title, source: it.publisher, date: it.published||'',
@@ -1437,6 +1437,43 @@ function certify(cluster){
   saveLineup(); render();
 }
 function removeStory(id){ LINEUP = LINEUP.filter(s=>s.id!==id); saveLineup(); render(); }
+// T-0142: put two Lineup stories together, for a story that is the contrast
+// between them (Apple slows Siri the day Google ships Gemini). The higher one
+// stays: its place, key, Backstory row, image and subject. The lower one's
+// articles and context join it, duplicate links dropped, and it leaves the
+// Lineup. Its key is dismissed so assembly doesn't offer it back as a
+// candidate. Anything already written was written for one story, so the
+// sections and headline picks are cleared. The angle is what tells the
+// writer it's a contrast, so the editor writes it here, before anything else.
+let LINEUP_SEL = new Set();   // story ids ticked for Combine. Ephemeral.
+function toggleLineupSel(id){ if (LINEUP_SEL.has(id)) LINEUP_SEL.delete(id); else LINEUP_SEL.add(id); render(); }
+function combineStories(idA, idB){
+  const ia = LINEUP.findIndex(s=>s.id===idA), ib = LINEUP.findIndex(s=>s.id===idB);
+  if (ia<0 || ib<0 || ia===ib) return false;
+  const keep = LINEUP[Math.min(ia,ib)], gone = LINEUP[Math.max(ia,ib)];
+  if (keep.busy || gone.busy){ alert('Wait for the running step to finish first.'); return false; }
+  const title = prompt('Headline for the combined story:', keep.title + ' / ' + gone.title);
+  if (title===null) return false;
+  const was = [keep.angle, gone.angle].map(a=>(a||'').trim()).filter(Boolean).join(' / ');
+  const angle = prompt('Angle: say what the two have to do with each other. The writer is told to honor this.', was);
+  if (angle===null) return false;
+  const seen = new Set(keep.articles.map(a=>canon(a.url)));
+  for (const a of (gone.articles||[])){ const c=canon(a.url); if (seen.has(c)) continue; seen.add(c); keep.articles.push(a); }
+  const ctxSeen = new Set((keep.context||[]).map(c=>c.url));
+  if ((gone.context||[]).length){ keep.context = (keep.context||[]).concat(gone.context.filter(c=>!ctxSeen.has(c.url))); }
+  keep.title = title.trim() || keep.title;
+  keep.angle = angle.trim();
+  keep.combinedFrom = (keep.combinedFrom||[]).concat([{key:gone.key, title:gone.title}]);
+  keep.packages = null; keep.generatedAt = null;
+  keep.headlineCandidates = null; keep.headlineNtk = null;
+  keep.open = true;
+  if (gone.key){ DISMISSED[gone.key] = true; saveDismissed(); }
+  LINEUP = LINEUP.filter(s=>s.id!==gone.id);
+  LINEUP_SEL.clear();
+  keep.status = 'Combined with "' + gone.title.slice(0,60) + '". Sections cleared: Generate when ready.'; keep.err = false;
+  saveLineup(); render();
+  return true;
+}
 function clearLineup(){
   if (!LINEUP.length) return;
   if (!confirm(`Remove all ${LINEUP.length} stories from the lineup? This clears drafts, angles, and generated packages for every story currently in the digest. This can't be undone.`)) return;
@@ -3886,9 +3923,18 @@ function mergeSelected(){
   if (SELECTED.size < 2){ alert('Select at least 2 clusters to merge.'); return; }
   const all = [...(STREAM?.clusters||[]), ...MANUAL];
   const picked = all.filter(c=>SELECTED.has(c.key));
-  const items = []; picked.forEach(c=>items.push(...c.items));
-  const mc = { key:'manual-'+Date.now(), title: picked[0].title+(picked.length>1?' (+'+(picked.length-1)+' merged)':''),
-    items, manual:true, createdAt:new Date().toISOString(), beat_hint:'other', triage:null,
+  // T-0142: name the merged story and say what ties it together, here,
+  // rather than inheriting the first card's headline and no angle.
+  const title = prompt('Headline for the merged story:', picked.map(c=>c.title).join(' / '));
+  if (title===null) return;
+  const lines = picked.map(c=>(c.triage&&c.triage.line)||c.angle||'').filter(Boolean).join(' / ');
+  const angle = prompt('Angle: say what these have to do with each other. It goes to the writer with the story.', lines);
+  if (angle===null) return;
+  const items = [], seenUrl = new Set();
+  picked.forEach(c=>c.items.forEach(it=>{ const u=canon(it.url||''); if (u && seenUrl.has(u)) return; seenUrl.add(u); items.push(it); }));
+  const beat = (picked[0].triage&&picked[0].triage.beat)||picked[0].beat_hint||'other';
+  const mc = { key:'manual-'+Date.now(), title: title.trim() || picked[0].title, angle: angle.trim(),
+    items, manual:true, createdAt:new Date().toISOString(), beat_hint:beat, triage:null,
     rescanResults:null, rescanAt:null, search:{open:false,kw:'',src:'',results:[],busy:false,note:''} };
   MANUAL.push(mc);
   // A merged source is fully consumed — every one of its items moved into
@@ -6810,6 +6856,7 @@ function renderLineup(root){
     <button class="mini go" id="gen-all" ${LINEUP.some(s=>s.busy)?'disabled':''}>Generate all ungenerated</button>
     <button class="mini" id="q-toggle">${Q.open?'close search':'+ new story from search'}</button>
     <button class="mini" id="clear-lineup" style="border-color:var(--stale);color:var(--stale)">clear all stories</button>
+    ${LINEUP_SEL.size ? `<button class="mini go" id="combine-btn" ${LINEUP_SEL.size===2?'':'disabled'} title="Tick two stories to put them together">combine ${LINEUP_SEL.size===2?'these 2':'(tick 2)'}</button><button class="mini" id="combine-clear">untick</button>` : ''}
     <span class="spacer"></span>
     <button class="mini" id="gen-today-lineup" ${TODAY_OV.busy?'disabled':''}>${TODAY_OV.busy?'Generating…':'Generate Today'}</button>
     <button class="mini go" id="publish-btn" ${nGen?'':'disabled'}>Publish to digest v2</button>
@@ -6845,6 +6892,8 @@ function renderLineup(root){
   document.getElementById('q-toggle').addEventListener('click',()=>{ Q.open=!Q.open; render(); });
   document.getElementById('gen-all').addEventListener('click',generateAll);
   document.getElementById('clear-lineup').addEventListener('click',clearLineup);
+  document.getElementById('combine-btn')?.addEventListener('click',()=>{ const [a,b]=[...LINEUP_SEL]; combineStories(a,b); });
+  document.getElementById('combine-clear')?.addEventListener('click',()=>{ LINEUP_SEL.clear(); render(); });
   document.getElementById('gen-today-lineup').addEventListener('click',generateToday);
   wireCandidateButtons(root);
   document.getElementById('publish-btn').addEventListener('click',publishToDigest);
@@ -6882,6 +6931,8 @@ function renderLineup(root){
     el.innerHTML =
       `<div class="story-top"><span class="drag-handle" title="drag to reorder">⠿</span>`+
       `<input class="ord" type="number" min="1" max="${LINEUP.length}" value="${si+1}" title="type a position, press Enter">`+
+      `<input type="checkbox" class="cmb-chk" title="tick two stories to combine them" ${LINEUP_SEL.has(s.id)?'checked':''}>`+
+      ((s.combinedFrom||[]).length?`<span class="manual-badge" style="background:#5a2d82" title="${esc(s.combinedFrom.map(c=>c.title).join(' · '))}">combined</span>`:'')+
       (s.slotLabel?`<span class="manual-badge" style="background:#333">${esc(s.slotLabel)}</span>`:'')+
       (s.inEdition===false?`<span class="manual-badge" style="background:var(--stale)">not in today's edition</span>`:'')+
       `<input class="story-title" value="${esc(s.title)}">`+
@@ -7096,6 +7147,7 @@ function renderLineup(root){
       if (draggedId && draggedId !== s.id) reorderStory(draggedId, si+1);
     });
     el.querySelector('.rm').addEventListener('click',()=>{ if(confirm('Remove "'+s.title+'" from the lineup?')) removeStory(s.id); });
+    el.querySelector('.cmb-chk').addEventListener('click',e=>{ e.stopPropagation(); toggleLineupSel(s.id); });
     el.querySelector('.draft').addEventListener('click',()=>draftMeta(s));
     el.querySelector('.concept-in').addEventListener('change',e=>{
       const v=e.target.value.trim();
