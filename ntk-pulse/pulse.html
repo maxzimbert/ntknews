@@ -4105,8 +4105,22 @@ async function streamSearch(text){
   const terms = streamTerms(text);
   if (!terms.length || STREAM_Q.busy) return;
   STREAM_Q = { text, busy:true, note:'Searching the window and EventRegistry…' }; render();
+  const { items, nWin, nEr, errs } = await coverageSearch(terms);
+  const err = errs.length ? ' · EventRegistry: '+errs[0].slice(0,120) : '';
+  if (!items.length){ STREAM_Q = { text, busy:false, note:'Nothing found for '+terms.join(', ')+err }; render(); return; }
+  const mc = { key:'manual-'+Date.now(), title:'Search: '+terms.join(', '), query:terms,
+    items, manual:true, createdAt:new Date().toISOString(), beat_hint:'other', triage:null,
+    rescanResults:null, rescanAt:null, search:{open:false,kw:'',src:'',results:[],busy:false,note:''} };
+  MANUAL.push(mc); saveManual();
+  STREAM_Q = { text:'', busy:false, note:nWin+' from the window, '+nEr+' from EventRegistry → new cluster'+err };
+  render(); flashCard(mc.key);
+}
+// The search itself, shared by the Stream search box and a card's "find
+// more coverage". Window first (free), then EventRegistry's NTK pool and top
+// pool. Links already in `seed` are not found twice.
+async function coverageSearch(terms, seed){
   const res = terms.map(t=>new RegExp('\\b'+t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\b','i'));
-  const seen = new Set(); const items = []; let nWin = 0, nEr = 0; const errs = [];
+  const seen = new Set((seed||[]).map(it=>canon(it.url||''))); const items = []; let nWin = 0, nEr = 0; const errs = [];
   for (const c of (STREAM?.clusters||[])) for (const it of c.items){
     if (!res.some(r=>r.test(it.title))) continue;
     const cn = canon(it.url); if (seen.has(cn)) continue; seen.add(cn);
@@ -4129,19 +4143,67 @@ async function streamSearch(text){
       }
     } catch(e){ errs.push(e.message); }
   }
-  const err = errs.length ? ' · EventRegistry: '+errs[0].slice(0,120) : '';
-  if (!items.length){ STREAM_Q = { text, busy:false, note:'Nothing found for '+terms.join(', ')+err }; render(); return; }
-  const mc = { key:'manual-'+Date.now(), title:'Search: '+terms.join(', '), query:terms,
-    items, manual:true, createdAt:new Date().toISOString(), beat_hint:'other', triage:null,
-    rescanResults:null, rescanAt:null, search:{open:false,kw:'',src:'',results:[],busy:false,note:''} };
-  MANUAL.push(mc); saveManual();
-  STREAM_Q = { text:'', busy:false, note:nWin+' from the window, '+nEr+' from EventRegistry → new cluster'+err };
-  render();
+  return { items, nWin, nEr, errs };
+}
+function flashCard(key){
   requestAnimationFrame(()=>{
-    const card = document.querySelector(`.cluster[data-mc-key="${mc.key}"]`);
+    const card = document.querySelector(`.cluster[data-mc-key="${key}"]`);
     if (card){ card.scrollIntoView({behavior:'smooth', block:'center'});
       card.style.outline='2px solid #5a2d82'; setTimeout(()=>{ card.style.outline=''; }, 2000); }
   });
+}
+// T-0143: a quick check on one Stream card, often a one-outlet story (Ars on
+// Venus), before it goes to Lineup: is anyone else covering it? Suggests the
+// title's names as search terms, for the editor to edit. Then it makes a
+// manual card holding the original articles plus what it found, and hides the
+// original, the way a merge does. One search costs 2 EventRegistry calls and
+// no model calls. Nothing found: the card is left as it was, with a note.
+const FIND_STOP = new Set(('A An And As At But By For From How If In Into Is It Its New No Not Of On Or Our So That The Their This To Up Was What When Where Who Why Will With After Before Over Under Says Said '+
+  'Here Just More Most Now Than Then There These They We You Your Can Could May Might Should Would Has Have Had Been Being Are Were Do Does Did Some Two Three Best Week Revealed Source Live Copy Watch Exclusive Opinion Analysis Breaking').split(' '));
+function findTerms(title){
+  // Headlines here are mostly sentence case, so a capital after the first
+  // word is a name. Runs of names become one phrase ("GTA VI"); punctuation
+  // ends a run. A sentence's first word counts only when nothing else does
+  // ("Venus may have once been habitable"). "Muse-like" searches as "Muse".
+  const toks = String(title||'').replace(/[\u2019']s\b/g,'').match(/[\p{L}\p{N}][\p{L}\p{N}.&-]*|[^\p{L}\p{N}\s]+/gu) || [];
+  const names = [], firsts = []; let run = [], start = true, runFirst = false;
+  const flush = ()=>{ if (run.length) (runFirst && run.length===1 ? firsts : names).push(run.join(' ')); run = []; runFirst = false; };
+  for (const t of toks){
+    if (!/^[\p{L}\p{N}]/u.test(t)){ flush(); if (/[:.!?]/.test(t)) start = true; continue; }
+    const w = t.replace(/-\p{Ll}.*$/u,'').replace(/[.-]+$/,'');
+    const proper = /^\p{Lu}/u.test(w) && w.length > 1 && !FIND_STOP.has(w);
+    if (proper){ if (!run.length) runFirst = start; run.push(w); }
+    else flush();
+    start = false;
+  }
+  flush();
+  const out = names.length ? names : firsts;
+  return [...new Set(out)].slice(0,4);
+}
+const FIND_NOTE = {};   // cluster key -> note shown on the card after a search that found nothing
+async function findMoreCoverage(c){
+  if (STREAM_Q.busy) return;
+  const typed = prompt('Find more coverage of this story. Search terms, comma-separated (any one matches):', findTerms(c.title).join(', '));
+  if (typed===null) return;
+  const terms = streamTerms(typed);
+  if (!terms.length) return;
+  STREAM_Q = { text:'', busy:true, note:'Looking for more on '+terms.join(', ')+'…' }; render();
+  const { items, nWin, nEr, errs } = await coverageSearch(terms, c.items);
+  const err = errs.length ? ' · EventRegistry: '+errs[0].slice(0,120) : '';
+  if (!items.length){
+    FIND_NOTE[c.key] = 'No other coverage found for '+terms.join(', ')+err;
+    STREAM_Q = { text:'', busy:false, note:'' }; render(); return;
+  }
+  const mc = { key:'manual-'+Date.now(), title:c.title, angle:(c.triage&&c.triage.line)||'', query:terms,
+    items:[...c.items, ...items], manual:true, createdAt:new Date().toISOString(),
+    beat_hint:(c.triage&&c.triage.beat)||c.beat_hint||'other', triage:null, foundFrom:c.key,
+    rescanResults:null, rescanAt:null, search:{open:false,kw:'',src:'',results:[],busy:false,note:''} };
+  MANUAL.push(mc);
+  if (STREAM?.clusters?.some(oc=>oc.key===c.key)) MERGED_AWAY.add(c.key);
+  delete FIND_NOTE[c.key];
+  saveManual();
+  STREAM_Q = { text:'', busy:false, note:'"'+c.title.slice(0,50)+'": '+nWin+' more from the window, '+nEr+' from EventRegistry'+err };
+  render(); flashCard(mc.key);
 }
 
 /* ─── Create cluster by query (2b) ─── */
@@ -4276,6 +4338,8 @@ function renderStream(root){
       (nSup?` · <span style="color:var(--stale)">${nSup} suppressed</span>`:'')+`</div>`+
       (line&&!solo?`<div class="line">${esc(line)}</div>`:'')+
       `<div class="articles">${articles}${extractBar}`+
+      (FIND_NOTE[c.key]?`<div style="font-size:11px;color:var(--dim);margin:4px 0">${esc(FIND_NOTE[c.key])}</div>`:'')+
+      `<button class="mini find-more" ${STREAM_Q.busy?'disabled':''} title="Search the window and EventRegistry for other outlets on this story">find more coverage</button> `+
       `<button class="certify${inLineup(c.key)?' done':''}">${inLineup(c.key)?'✓ in lineup — click to remove':'→ lineup'}</button></div>`;
     el.querySelector('.selchk').addEventListener('click',e=>{ e.stopPropagation(); toggleSelect(c.key); });
     el.querySelector('.hed').addEventListener('click',e=>{
@@ -4298,6 +4362,7 @@ function renderStream(root){
       cb.addEventListener('click',e=>{ e.stopPropagation(); toggleExtractItem(c.key, e.target.dataset.id); });
     });
     el.querySelector('.extract-btn')?.addEventListener('click',()=>extractSelected(c));
+    el.querySelector('.find-more')?.addEventListener('click',e=>{ e.stopPropagation(); findMoreCoverage(c); });
     el.querySelector('.certify').addEventListener('click',()=>certify(c));
     list.appendChild(el);
     if (OPEN_CLUSTERS.has(c.key)||el.querySelector('.certify.done')||nSup) el.classList.add('open');
