@@ -6,13 +6,32 @@ deleting the line. A session that leaves you something to do adds it here.
 
 ---
 
+## Friends test (planned 2026-12-15)
+
+Invite and survey drafts: `docs/friends-test/`. In order:
+
+1. **Publish, and keep publishing at least once a day** for the length of the test. On
+   2026-12-15 the live edition was still 2026-12-10.
+2. **Look at #142's deploy preview, then merge it** (T-0146, the analytics events).
+3. **Mark your own browsers as internal:** after #142 is live, open
+   `ntknews.org/digest?ntk_internal=1` once on your phone and once on your laptop. Then in
+   GA Admin, open Data filters, find "Internal traffic" and switch it from Testing to Active.
+4. **Link BigQuery before the first invite goes out** (`docs/analytics.md`, "Setup the
+   editor does"). There is no backfill, so any day before the link is lost.
+5. **Walk the friend path on your iPhone:** the text link, then the home screen, the alert,
+   Today, a story, and the 📣 button.
+6. **Send the invites** (`docs/friends-test/invite.md`), on a day you have already published.
+7. **Day 2:** check the push status list and text anyone who isn't on it.
+8. **Day 7:** send the survey (`docs/friends-test/survey.md`, into Google Forms).
+
 ## Waiting on you
 
-1. **Go live with Stripe** when you are ready to send friends the code. Confirm the dormant
-   checking account is open, activate live mode, redo the coupon and code in live mode,
-   then put `sk_live_` on Production. The paywall turns on for everyone at that moment.
-   (Sandbox checkout done and T-0131 verified 2026-12-15; the friend code was not
-   confirmed, so try it once in live mode.)
+1. **Go live with Stripe after a week or two of the friends test** (decided 2026-12-15).
+   Confirm the dormant checking account is open, activate live mode, redo the coupon and
+   code in live mode, then put `sk_live_` on Production. The paywall turns on for everyone
+   at that moment. (Sandbox checkout done and T-0131 verified 2026-12-15; the friend code
+   was not confirmed, so try it once in live mode.) The landing page says "Free. No
+   sign-up." in two places; change that when the paywall goes on.
 2. **`~/Desktop/NTK/ntk-push-keys.txt` is still there** (checked 2026-12-15). Once
    `PUSH_ADMIN_KEY` is in your password manager, delete it, or tell a session to.
 3. **Open `/me` on your phone** (T-0021). Does the reading record read like a streak or a

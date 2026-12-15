@@ -1,7 +1,7 @@
 # Analytics: what NTK measures, and how to ask
 
-**Status: DRAFT event list, waiting for the editor's approval (2026-12-14).**
-Nothing below is built yet. The answers that shaped it are in `docs/decisions.md`
+**Status: approved by the editor 2026-12-15; built in T-0146 (PR #142), not yet
+confirmed in production.** BigQuery is not linked yet. The answers that shaped it are in `docs/decisions.md`
 under "Analytics measures completion, retention and engagement".
 
 GA4 property `G-M7RXKXK3L7`. GA exports raw events to BigQuery every day, and

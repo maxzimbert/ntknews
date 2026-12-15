@@ -62,6 +62,13 @@ it there. The event list is `docs/analytics.md`.
 **Design assumption:** the reader did not read yesterday and will not read
 tomorrow.
 
+**The friends test runs free first, then the paywall goes on (2026-12-15).** The editor:
+the paywall goes on "after a week or two." The first week measures the format and the
+habit. The paywall then tests whether friends will pay, without its friction colouring
+the first feedback. During the test NTK publishes **at least once a day**. A friend who
+gets the alert must find a new edition. Invites go 1:1 by iMessage, once; after that the
+morning alert carries the daily reminder (T-0130, T-0132).
+
 **Truths are free; the rest is paid.** Decided 2026-12-03, by the editor
 (T-0131). Today, the digest and every story's Truths stay free.
 Probabilities, Possibilities, Lies and Backstory are for subscribers ($7 a
