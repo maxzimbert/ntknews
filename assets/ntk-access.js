@@ -46,15 +46,30 @@
     window.dataLayer = window.dataLayer || [];
     window.gtag = function () { window.dataLayer.push(arguments); };
     window.gtag('js', new Date());
-    window.gtag('config', GA_ID);
+    // T-0146: ?ntk_internal=1 once marks this browser as the editor's for good.
+    var internal = false;
+    try {
+      if (/[?&]ntk_internal=1\b/.test(location.search)) localStorage.setItem('ntk_internal', '1');
+      internal = localStorage.getItem('ntk_internal') === '1';
+    } catch (e) {}
+    window.gtag('config', GA_ID, internal ? { traffic_type: 'internal' } : {});
     var sc = document.createElement('script');
     sc.async = true;
     sc.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
     document.head.appendChild(sc);
   }
+  // In the app, the app's trackCommon adds the edition, surface and story
+  // (T-0146). On a static page, staticCommon does the same from the URL.
   function track(name, params) {
-    try { if (typeof window.gtag === 'function') window.gtag('event', name, params || {}); } catch (e) {}
+    try {
+      if (/[?&]inspect\b/.test(location.search)) return;
+      var p = params || {};
+      if (typeof window.trackCommon === 'function') p = window.trackCommon(p);
+      else if (staticCommon) p = staticCommon(p);
+      if (typeof window.gtag === 'function') window.gtag('event', name, p);
+    } catch (e) {}
   }
+  var staticCommon = null;
 
   // ── server ────────────────────────────────────────────────────────
   function api(method, query, body) {
@@ -389,7 +404,32 @@
   // Static pages opt in with a data attribute on the script tag.
   var me = document.currentScript;
   var auto = me && me.getAttribute('data-gate');
+  // T-0146: static story and Backstory pages report outbound links and the
+  // step on into the app.
+  function bootStaticTracking(surface) {
+    var m = location.pathname.match(/\/digest\/(\d{4}-\d{2}-\d{2})\//);
+    var headline = (document.querySelector('h1') || {}).textContent || document.title.split(' — ')[0] || '';
+    staticCommon = function (params) {
+      var out = { edition_date: m ? m[1] : null, surface: surface,
+                  story_headline: headline.replace(/\s+/g, ' ').trim().slice(0, 100) };
+      if (surface === 'story') out.story_key = me.getAttribute('data-key') || null;
+      for (var k in params) out[k] = params[k];
+      return out;
+    };
+    document.addEventListener('click', function (e) {
+      var a = e.target && e.target.closest && e.target.closest('a[href]');
+      if (!a) return;
+      if (!/^https?:/i.test(a.href)) return;
+      var ours = a.hostname === location.hostname || /(^|\.)ntknews\.org$/.test(a.hostname);
+      if (!ours) {
+        track('outbound_click', { from: surface, link_domain: a.hostname });
+      } else if (/^\/(today|digest|me)(\/|$)|^\/backstory\/?$/.test(a.pathname)) {
+        track('backstory_open_app', { to: a.pathname.split('/')[1] || 'digest' });
+      }
+    });
+  }
   function boot() {
+    bootStaticTracking(auto === 'backstory' ? 'backstory_page' : 'story');
     if (auto === 'story') {
       var key = me.getAttribute('data-key') || location.pathname.replace(/\/+$/, '').split('/').pop();
       gateStory(document.querySelector('.story-sections'), key, 'cream');

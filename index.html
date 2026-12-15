@@ -350,6 +350,25 @@
     .bs-tl .tr{grid-template-columns:52px 21px 1fr;}
   }
 </style>
+<!-- GA4 (T-0146): page_view, plus landing_cta naming which button sent the reader on. -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-M7RXKXK3L7"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){ dataLayer.push(arguments); }
+  gtag('js', new Date());
+  (function () {
+    var internal = false;
+    try {
+      if (/[?&]ntk_internal=1\b/.test(location.search)) localStorage.setItem('ntk_internal', '1');
+      internal = localStorage.getItem('ntk_internal') === '1';
+    } catch (e) {}
+    gtag('config', 'G-M7RXKXK3L7', internal ? { traffic_type: 'internal' } : {});
+  })();
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest && e.target.closest('a[data-cta]');
+    if (a) gtag('event', 'landing_cta', { cta: a.getAttribute('data-cta'), surface: 'landing' });
+  });
+</script>
 </head>
 <body>
 
@@ -364,7 +383,7 @@
       <a href="#backstory">Backstory</a>
       <a href="#editor">Who Reads It</a>
     </nav>
-    <a href="/digest" class="nav-cta">Read today's NTK</a>
+    <a href="/digest" class="nav-cta" data-cta="nav_digest">Read today's NTK</a>
     <button class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false">☰</button>
   </div>
   <nav class="mobile-menu" id="mobileMenu">
@@ -387,7 +406,7 @@
       <h1 class="hero-h1">Get clear on <em>what's news.</em></h1>
       <p class="hero-deck">What happened, why, and what's next. Three minutes, with backstory when you want. <strong>The antidote to information overload.</strong></p>
       <div class="cta-row">
-        <a href="/digest" class="btn-primary">Read today's NTK</a>
+        <a href="/digest" class="btn-primary" data-cta="hero">Read today's NTK</a>
         <span class="cta-note">Free. No sign-up. No endless feed.</span>
       </div>
     </div>
@@ -513,7 +532,7 @@
         </div>
         <div class="story-footer">
           <span class="story-footer-frame" id="storyCategory">Today's briefing</span>
-          <a href="/digest" class="story-footer-link" id="storyReadMore">Read the whole story</a>
+          <a href="/digest" class="story-footer-link" id="storyReadMore" data-cta="hero_story">Read the whole story</a>
         </div>
       </div>
     </div>
@@ -569,7 +588,7 @@
       <div class="section-kicker">Backstory</div>
       <h2 class="bs-h2">The news didn't<br>start today.</h2>
       <p class="bs-copy">Backstory shows you the decisions, fights, precedents, and turning points that explain how we got here. Backstory tells you why and how it's happening now.</p>
-      <a href="/backstory" class="btn-primary">Explore Backstory</a>
+      <a href="/backstory" class="btn-primary" data-cta="backstory">Explore Backstory</a>
     </div>
     <div class="bs-tl">
       <div class="lab">Backstory: America Abroad</div>
@@ -618,7 +637,7 @@
     <div>
       <p class="me-copy">NTK should build a relationship with the news, not an addiction to it. Follow the subjects you care about, see how well you know them, and build context over time, so you can gain more clarity reading the news each day.</p>
       <p class="me-copy"><strong>Stay curious. Don't stay glued to the feed.</strong></p>
-      <a href="/me" class="story-footer-link">See your NTK</a>
+      <a href="/me" class="story-footer-link" data-cta="me">See your NTK</a>
     </div>
   </div>
 </section>
@@ -628,7 +647,7 @@
   <div class="closing-inner">
     <h2 class="closing-h2">Get clear and get on with your day.</h2>
     <p class="closing-copy">One clear picture of the day, from across the press, with the history behind it when you want more.<br><strong>Know what matters. Understand it. Go live your life.</strong></p>
-    <a href="/digest" class="btn-dark">Read today's NTK</a>
+    <a href="/digest" class="btn-dark" data-cta="footer">Read today's NTK</a>
     <div class="closing-note">Free. No sign-up required.</div>
   </div>
 </section>
