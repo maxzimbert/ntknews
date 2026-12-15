@@ -114,10 +114,23 @@ function adminOk(given) {
 
 // The alert itself: one a day, no badge, and the same tag every time so a
 // missed alert is replaced by the next one rather than piling up.
+// edition.json is written twice at publish and the email's shape wins
+// (build_digest.py write_edition_json): publishedAt, and the lead as
+// stories[0]. The alert's own shape was published_at and lead. Read either,
+// so the alert does not depend on which writer ran last (T-0147).
+function editionFacts(edition) {
+  const e = edition || {};
+  return {
+    date: e.date || null,
+    publishedAt: e.publishedAt || e.published_at || null,
+    lead: e.lead || (e.stories && e.stories[0] && e.stories[0].headline) || '',
+  };
+}
+
 function editionPayload(edition) {
   return {
     title: 'Today’s digest is out',
-    body: edition.lead || 'Today’s need-to-know stories are ready.',
+    body: editionFacts(edition).lead || 'Today’s need-to-know stories are ready.',
     url: '/digest?src=alert',   // lets the app count a visit that began from the alert
     tag: 'ntk-edition',
   };
@@ -135,14 +148,15 @@ async function alertEdition(site, force) {
   const r = await fetch(site + '/digest/data/edition.json?t=' + Date.now());
   if (!r.ok) return { skipped: 'no edition.json (' + r.status + ')' };
   const edition = await r.json();
-  const ageH = (Date.now() - Date.parse(edition.published_at)) / 3600000;
+  const facts = editionFacts(edition);
+  const ageH = (Date.now() - Date.parse(facts.publishedAt)) / 3600000;
   const s = store();
   const last = await s.get('state/edition', { type: 'json' });
   if (!force) {
     if (!(ageH >= 0 && ageH <= FRESH_HOURS)) return { skipped: 'edition ' + edition.date + ' is ' + Math.round(ageH) + 'h old' };
     if (last && last.date === edition.date) return { skipped: 'already alerted for ' + edition.date };
   }
-  const rec = { date: edition.date, lead: edition.lead, sentAt: new Date().toISOString() };
+  const rec = { date: edition.date, lead: facts.lead, sentAt: new Date().toISOString() };
   await s.setJSON('state/edition', rec);
   rec.result = await sendAll(editionPayload(edition), (x) => x.origin === SITE_ORIGIN);
   await s.setJSON('state/edition', rec);
@@ -151,5 +165,5 @@ async function alertEdition(site, force) {
 
 module.exports = {
   SITE_ORIGIN, MAX_SUBS, store, subId, validSubscription, vapidReady,
-  listSubs, sendAll, adminOk, editionPayload, strip, alertEdition,
+  listSubs, sendAll, adminOk, editionPayload, editionFacts, strip, alertEdition,
 };
