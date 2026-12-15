@@ -1,7 +1,7 @@
 ---
 id: T-0131
 title: Truths are free; the rest of every story and all of Backstory are for Stripe subscribers
-status: BUILT
+status: VERIFIED
 tags: [digest, feature]
 anchor: assets/ntk-access.js
 ---
@@ -35,6 +35,8 @@ This is the willingness-to-pay test the demo-to-prod roadmap set (Stripe, no acc
 Ruled out: Stripe Payment Links. They need no code, but every price change is dashboard work, and without a server check the success page cannot confirm a payment.
 
 Prices live in `PLANS` in the function. The copy on `/subscribe` and in the wall repeats them by hand. The check below catches a change made in one place and not the other.
+
+Verified 2026-12-15 in test mode: the editor ran a sandbox checkout, and the email job found the resulting active subscription through Stripe (`cus_VmPJ7p7nnoeAgn`, 2026-12-09). Production still reports `enabled: false`, as intended until the live key goes on. Unconfirmed: the friend code.
 
 ## Check
 

@@ -1,7 +1,7 @@
 ---
 id: T-0136
 title: Improve email delivery timing from GitHub scheduler to more precision
-status: BUILT
+status: VERIFIED
 tags: [infra, defect]
 anchor: .github/workflows/digest-email.yml
 ---
@@ -42,6 +42,8 @@ The product promise for the email is "at the hour you set". A promise kept 20 to
 The recommendation is option 1, because precision then lives with the email provider and never depends on a scheduler again. It is not done yet, because it touches the unsubscribe and /me paths, which were only just tested. Building it on unverified Resend limits would repeat the pattern `CLAUDE.md` warns about.
 
 Ruled out: running the GitHub cron more often (every 5 or 10 minutes). Each run still waits in the same queue, so precision barely improves, while the job's Stripe reads grow 6 to 12 times.
+
+Verified 2026-12-15: Resend accepted the timed send on the free plan (run after the 2026-12-10 publish) and the email arrived at the subscriber's hour, per the editor.
 
 ## Check
 

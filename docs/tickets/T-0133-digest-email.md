@@ -1,7 +1,7 @@
 ---
 id: T-0133
 title: Each subscriber gets one short digest email a day at the hour they set on /me
-status: BUILT
+status: VERIFIED
 tags: [digest, feature]
 anchor: scripts/digest-email.mjs
 ---
@@ -36,6 +36,8 @@ The editor's subscription decision (`docs/decisions.md`, 2026-12-03) includes on
 **No database, still.** What was sent lives on the Stripe customer, like the hour does. A failed metadata write after a successful send could mean a second email next hour. The Resend `Idempotency-Key` (`<customer>-<edition date>`, held for 24 hours) is the backstop.
 
 Unsubscribe links are signed with `EMAIL_UNSUB_SECRET`. Without the signature, anyone who knew a customer id could turn off someone else's email.
+
+Verified 2026-12-15: the email queued after the 2026-12-10 publish (`queued cus_VmPJ7p7nnoeAgn for 2026-12-11 12:00 America/Los_Angeles`) arrived; the editor confirmed it.
 
 ## Check
 

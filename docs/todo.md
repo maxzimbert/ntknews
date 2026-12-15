@@ -1,6 +1,6 @@
 # To-do
 
-Last updated **2026-12-10**. One list, so loose ends stop living in chat sessions.
+Last updated **2026-12-15**. One list, so loose ends stop living in chat sessions.
 Tickets keep the detail; this says what is waiting and on whom. Cross things off by
 deleting the line. A session that leaves you something to do adds it here.
 
@@ -8,23 +8,19 @@ deleting the line. A session that leaves you something to do adds it here.
 
 ## Waiting on you
 
-1. **Check your inbox at noon Pacific, Fri 2026-12-11.** After today's publish the email
-   job queued your copy for 12:00, and Resend accepted the timed send. If it arrives, tell
-   any session to mark T-0133 and T-0136 verified.
-2. **Try the paywall in Stripe's sandbox** (about an hour, T-0131). Create the Stripe
-   account, put the `sk_test_` key on deploy previews in Netlify, subscribe with card
-   4242 4242 4242 4242, then make the friend code and use it once. A session then confirms
-   it on the preview and marks T-0131 verified.
-3. **Go live with Stripe** when you are ready to send friends the code. Confirm the dormant
+1. **Go live with Stripe** when you are ready to send friends the code. Confirm the dormant
    checking account is open, activate live mode, redo the coupon and code in live mode,
    then put `sk_live_` on Production. The paywall turns on for everyone at that moment.
-4. **Delete `~/Desktop/NTK/ntk-push-keys.txt`** after saving `PUSH_ADMIN_KEY` in your
-   password manager. Still there on 2026-12-10.
-5. **Open `/me` on your phone** (T-0021). Does the reading record read like a streak or a
+   (Sandbox checkout done and T-0131 verified 2026-12-15; the friend code was not
+   confirmed, so try it once in live mode.)
+2. **`~/Desktop/NTK/ntk-push-keys.txt` is still there** (checked 2026-12-15). Once
+   `PUSH_ADMIN_KEY` is in your password manager, delete it, or tell a session to.
+3. **Open `/me` on your phone** (T-0021). Does the reading record read like a streak or a
    scoreboard? Yes or no is enough.
-6. **Merge #135**, which removes six orphan pages Netlify still served publicly.
-7. **Look at #128's deploy preview** ("Get the Backstory" at the end of Truths): the orange
-   "It starts in" label now sits on a white background it was never tested on.
+4. **Look at #128's deploy preview**
+   (https://deploy-preview-128--rainbow-sherbet-b2f0e9.netlify.app, open a story):
+   "Get the Backstory" at the end of Truths, and the orange "It starts in" label on a
+   white background it was never tested on. Then say merge or change.
 
 ## Decisions only you can make
 
