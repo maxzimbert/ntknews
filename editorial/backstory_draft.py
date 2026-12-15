@@ -41,6 +41,27 @@ def dump(p, d, indent=2):
     Path(p).write_text(json.dumps(d, indent=indent, ensure_ascii=False) + "\n")
 
 
+# T-0144: a category with no story filed under it for this many days is archived. A topic that was in the
+# news a lot tapers off; archived, it drops to the bottom of Pulse's list, dimmed, and its page still resolves.
+# Filing a story under it in Pulse brings it back. This ran in build_pairings.py, which publish stopped running
+# at T-0114, so from then until this nothing was archived.
+EXPIRE_DAYS = 30
+
+
+def archive_stale(store, today):
+    """Archive each provisional category whose last story (or, with none, its creation) is EXPIRE_DAYS or more
+    before today. Returns the titles archived. Merged and archived categories are left alone."""
+    from datetime import date, timedelta
+    cutoff = (date.fromisoformat(today) - timedelta(days=EXPIRE_DAYS)).isoformat()
+    done = []
+    for r in store.get("rows") or []:
+        last = str(r.get("last_story") or r.get("created") or "")[:10]
+        if r.get("status") == "provisional" and last and last <= cutoff:
+            r["status"] = "archived"
+            done.append(r.get("title") or r.get("id"))
+    return done
+
+
 def apply(args):
     """T-0114, the contract: each story ships the Backstory built for it in Pulse, or none. A story ships when the
     draft holds a page built to the contract (composed v2). When its bs_hash no longer matches the Lineup's, the
@@ -78,8 +99,13 @@ def apply(args):
     bs["todays_pairings"] = out
     bs["pairings_generated"] = ship.get("pairings_generated") or datetime.now(timezone.utc).isoformat(timespec="seconds")
     dump(args.backstory, bs)
-    if out and ship.get("provisional_store"):
-        dump(args.provisional, ship["provisional_store"])
+    shipped_store = bool(out and ship.get("provisional_store"))
+    store = ship["provisional_store"] if shipped_store else (load(args.provisional) if Path(args.provisional).exists() else None)
+    gone = archive_stale(store, args.today or datetime.now(timezone.utc).date().isoformat()) if store else []
+    if shipped_store or gone:
+        dump(args.provisional, store)
+    if gone:
+        log(f"Categories archived, no story in {EXPIRE_DAYS} days: " + ", ".join(gone))
     log(f"Backstory: {len(out)} of {len(lineup.get('stories', []))} stories ship a page"
         + ("; shipped as last built, the story changed since:\n  " + "\n  ".join(behind) if behind else "")
         + ("; without one:\n  " + "\n  ".join(left) if left else ""))
@@ -97,6 +123,7 @@ def main():
     a.add_argument("--lineup", default=str(LINEUP))
     a.add_argument("--backstory", default=str(BACKSTORY))
     a.add_argument("--provisional", default=str(PROVISIONAL))
+    a.add_argument("--today", default=None, help="test hook: the publish date, YYYY-MM-DD")
     a.add_argument("--origins", default=str(ORIGINS))
     a.add_argument("--github-output")
     args = ap.parse_args()
