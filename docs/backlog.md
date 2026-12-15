@@ -155,6 +155,8 @@ exists. Open: the editor's choice between three ways status reads on `/me`
 (`docs/expertise.md` §5), then T-0027's editorial pass, then the Witness
 graduation moment and the Triforce from the design canvas.
 
+**Analytics: split from onboarding 2026-12-14.** The event list is drafted in `docs/analytics.md`, waiting for the editor's approval, and BigQuery export is waiting on the editor's Google setup. What follows is the history of why the two were held together.
+
 **Analytics and onboarding.** One epic, held. Paired deliberately
 (2026-09-17): the orientation cards are the first thing a new reader sees and
 currently describe an April product, and what they should say depends on what

@@ -48,6 +48,17 @@ what the editor may publish.
 avoiding has been rebuilt. North star is completion rate plus self-reported
 caught-up confidence.
 
+**Analytics measures completion, retention and engagement.** Decided with the editor
+2026-12-14. Analytics is split from onboarding: the 2026-09-17 pairing held both
+until the measurement question was settled, and this settles it. The three questions
+are completion (did they finish the edition), retention (did they come back for
+another edition **within a week**: weekly, never a daily streak, since the design
+assumes the reader did not read yesterday) and engagement (how deep they went within
+an edition). Sessions per day is still an anti-metric: it is reported, labelled as
+one, and never set as a goal. Readers stay anonymous: there are no accounts, and no
+user ID or alert name is sent to GA. GA4 exports to BigQuery daily and Claude reads
+it there. The event list is `docs/analytics.md`.
+
 **Design assumption:** the reader did not read yesterday and will not read
 tomorrow.
 
