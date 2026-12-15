@@ -11,6 +11,12 @@ funder memo, a hiring brief, or an explanation of how NTK works. Write for a
 stranger.
 
 ---
+## 2026-12-15 — The Substack block was per host, and the Atlas list was one file all along
+
+GitHub Actions gets 403 on every `*.substack.com` feed but not on Substacks with their own domain, and all of them load
+from home. Test from CI before calling a platform blocked. The Atlas import stalled for months on "resolving author
+pages"; the whole directory is `journalismatlas.com/assets/data/creators-data.json` (T-0145). Check the network tab first.
+
 ## 2026-11-18 — "amazon." refused Amazon's own press site
 
 The refused-host list (`CAT_DENY` in Pulse, `DENY_HOSTS` in `editorial/categories.py`) was matched as a substring, so

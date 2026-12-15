@@ -15,11 +15,11 @@ Usage:
 import json
 import re
 import sys
-import time
 import hashlib
 import urllib.request
 import urllib.error
 import xml.etree.ElementTree as ET
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
 from pathlib import Path
@@ -37,6 +37,7 @@ WINDOW_HOURS = 6
 # isn't. Flagged plainly rather than changed silently.
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/128.0.0.0 Safari/537.36"
 TIMEOUT = 15
+POLL_WORKERS = 8  # each feed is a different host; Substack custom domains share infra, so stay modest
 
 NS = {
     "atom": "http://www.w3.org/2005/Atom",
@@ -225,8 +226,13 @@ def main():
     else:
         added = 0
         by_id = {f["id"]: f for f in feeds}
-        for f in feeds:
-            items, err = poll_feed(f)
+        # Polled concurrently: the pool passed 290 feeds with the Journalism
+        # Atlas import, and one at a time with a 0.3s pause took ~5 minutes of
+        # a 20-minute scan. Results are walked in feeds.json order, so the
+        # window comes out the same as a sequential run.
+        with ThreadPoolExecutor(max_workers=POLL_WORKERS) as pool:
+            polled = list(pool.map(poll_feed, feeds))
+        for f, (items, err) in zip(feeds, polled):
             if err:
                 log(f"  skip {f['id']}: {err}")
                 continue
@@ -251,7 +257,6 @@ def main():
                     "first_seen": now.isoformat(),
                 }
                 added += 1
-            time.sleep(0.3)  # be polite
 
     # Expire beyond window (fall back to first_seen when published is missing)
     before = len(window["items"])

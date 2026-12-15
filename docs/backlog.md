@@ -173,6 +173,10 @@ rebuild them around what exists now.
 **Journalism Atlas sourcing.** Adding as many independent journalists from
 journalismatlas.com to Pulse's feed list as possible.
 
+**2026-12-15: politics, general news and tech imported (T-0145):** 200 live feeds;
+137 on `*.substack.com` parked in `_disabled` (403 from GitHub Actions). Left:
+those 137, and the Atlas's other groups if wanted.
+
 **Correction 2026-09-17: this is not a reversal.** An earlier note recorded
 Atlas as tabled on editorial grounds (analysis vs. right-now reporting). The
 editor's account is different and more useful: the intent was always to take as
