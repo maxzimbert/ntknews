@@ -650,6 +650,14 @@ design on 2026-12-07 as over-built for 20 to 60 friends. Success is visits per w
 against off; sessions per day stays an anti-metric. Do not add a third ask, count sessions to judge the alert, or leave
 the friends-phase timing in place once strangers arrive, without new evidence.
 
+**The morning alert is calm by default; it names the news only when the editor ticks it (2026-12-16).** The editor's
+call: alert titles and bodies are generic. They do not tease, open a curiosity gap or sensationalize; they invite the
+reader to check in, calmly. The copy is a fixed pool, the bullpen (`docs/push-bullpen.md`): headlines are left-handers,
+descriptions right-handers, one of each per alert, rotated so every arm pitches once a cycle and none twice running, with
+every appearance logged. A box beside *Publish to digest* in Pulse, "alert names the lead", sends the old alert with the
+lead headline for a day that warrants it. It is not saved, so news is a choice made that day. Do not have a model write
+alert copy, tie the calm copy to the edition's content, or make news the default, without asking.
+
 **Analogous moments sit beside the beginnings, never among them.** Decided with the editor 2026-12-08 (T-0134).
 A Backstory is two things: how the story came to be (beginnings) and earlier events of the same kind (analogous). The
 proposal may now carry up to two analogous moments, each with a real document, the same kind of event named, and one

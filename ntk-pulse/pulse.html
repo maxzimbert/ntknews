@@ -3456,6 +3456,10 @@ function bsEditsOut(s){
   return Object.keys(e).length ? e : null;
 }
 
+// Off unless the editor ticks it for this publish. Not saved: a reload, or the
+// next day, starts calm again, so a news alert is always a choice made that day.
+var ALERT_NEWS = false;   // var, not let: render() may run before this line is reached
+
 function storyDataExport(stories, extra){
   return JSON.stringify({
     ...(extra || {}),
@@ -3465,6 +3469,9 @@ function storyDataExport(stories, extra){
     // T-0079: every category the editor approved in the Backstory tab, as left. CI validates them again.
     backstory_categories: catsForPublish(),
     today: TODAY_OV.text ? { text: TODAY_OV.text, generatedAt: TODAY_OV.generatedAt } : null,
+    // The toggle beside the publish button: 'news' names the lead story in the
+    // morning alert, 'calm' sends generic copy from the bullpen (docs/push-bullpen.md).
+    alert_mode: ALERT_NEWS ? 'news' : 'calm',
   }, null, 1);
 }
 
@@ -3748,7 +3755,7 @@ async function publishToDigest(){
       }),
     });
     if (!putResp.ok){ const t=await putResp.text(); throw new Error('GitHub PUT failed: '+putResp.status+' '+t.slice(0,200)); }
-    publishStatus = 'Published — build running now, usually a minute or two.'; pubOk = true;
+    publishStatus = 'Published — build running now, usually a minute or two. Morning alert: '+(ALERT_NEWS?'names the lead.':'calm.'); pubOk = true;
   } catch(e){ publishStatus = 'Publish failed: '+e.message; progDone(pubPid, false, e.message); }
   renderPublishStatus();
   setTimeout(fetchLastPublished, 45000);   // one check after the build's had time to land
@@ -6924,6 +6931,8 @@ function renderLineup(root){
     ${LINEUP_SEL.size ? `<button class="mini go" id="combine-btn" ${LINEUP_SEL.size===2?'':'disabled'} title="Tick two stories to put them together">combine ${LINEUP_SEL.size===2?'these 2':'(tick 2)'}</button><button class="mini" id="combine-clear">untick</button>` : ''}
     <span class="spacer"></span>
     <button class="mini" id="gen-today-lineup" ${TODAY_OV.busy?'disabled':''}>${TODAY_OV.busy?'Generating…':'Generate Today'}</button>
+    <label class="mini" style="display:inline-flex;align-items:center;gap:4px;cursor:pointer" title="Off: the morning alert is a calm, generic invitation from the bullpen. On: it names the lead story.">
+      <input type="checkbox" id="alert-news" ${ALERT_NEWS?'checked':''} style="margin:0">alert names the lead</label>
     <button class="mini go" id="publish-btn" ${nGen?'':'disabled'}>Publish to digest v2</button>
     <span class="copied">${copiedFlag==='all'?'copied':copiedFlag==='site'?'copied':''}</span>
     <span id="publish-status" style="font-size:10.5px;color:var(--warn)"></span>
@@ -6961,6 +6970,7 @@ function renderLineup(root){
   document.getElementById('combine-clear')?.addEventListener('click',()=>{ LINEUP_SEL.clear(); render(); });
   document.getElementById('gen-today-lineup').addEventListener('click',generateToday);
   wireCandidateButtons(root);
+  document.getElementById('alert-news').addEventListener('change',e=>{ ALERT_NEWS=e.target.checked; });
   document.getElementById('publish-btn').addEventListener('click',publishToDigest);
   renderPublishStatus();
 

@@ -957,7 +957,7 @@ def read_js_string(html, name):
         return ""
 
 
-def write_edition_json(path, date_str, stories, today, images, previous_fact):
+def write_edition_json(path, date_str, stories, today, images, previous_fact, alert_mode="calm"):
     """The email's shape, set by the editor 2026-12-08: Today in full, the lead
     story's photo, the stories as a numbered list, the lead story's first
     Truths portion, yesterday's Moment of Then."""
@@ -966,6 +966,9 @@ def write_edition_json(path, date_str, stories, today, images, previous_fact):
         "publishedAt": datetime.now(timezone.utc).isoformat(),
         "today": (today or {}).get("text", ""),
         "previousMomentOfThen": previous_fact or "",
+        # Read by the morning alert (netlify/push-lib.js): "news" names the
+        # lead story, anything else draws calm copy from the bullpen.
+        "alertMode": alert_mode,
         "stories": [{"key": s.get("key", ""), "headline": s.get("headline", ""), "lede": s.get("lede", ""),
                      "category": s.get("category", ""), "permalink": s["permalink"], "image": img}
                     for s, img in zip(stories, images)],
@@ -1028,6 +1031,10 @@ def main():
         stories, today = payload, None
     else:
         stories, today = payload.get("stories", []), payload.get("today")
+    # The toggle beside Pulse's publish button. Only an explicit "news" names
+    # the lead in the alert; a missing or odd value is the calm default.
+    alert_mode = "news" if isinstance(payload, dict) and payload.get("alert_mode") == "news" else "calm"
+    log(f"morning alert: {alert_mode}")
     log(f"{len(stories)} stories loaded from {story_json_path}"
         + (" (no Today overview in this payload)" if not today else ""))
 
@@ -1118,6 +1125,7 @@ def main():
         "published_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "lead": (stories[0].get("headline", "") if stories else ""),
         "count": len(stories),
+        "alertMode": alert_mode,
     }, ensure_ascii=False, indent=2) + "\n")
     log(f"edition record written: {edition_path}")
 
@@ -1170,7 +1178,7 @@ def main():
     # (scripts/digest-email.mjs reads it from ntknews.org). Only what the
     # email shows: it points at the site, it does not replace it.
     write_edition_json(digest_dir / "data" / "edition.json", date_str, stories, today,
-                       [image_by_slug.get(sl) for sl in slugs], previous_fact)
+                       [image_by_slug.get(sl) for sl in slugs], previous_fact, alert_mode)
 
     # 6. Archive, rebuilt from what's actually on disk.
     rebuild_archive(digest_dir, base_url)

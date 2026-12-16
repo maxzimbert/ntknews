@@ -10,6 +10,8 @@
 //                  (404/410). Kept so the editor can see who dropped off
 //                  and text them, since there is no other way to reach them.
 //   state/edition  the last edition date an alert went out for
+//   state/bullpen  the calm alert's rotation and its log of appearances
+//                  (push-bullpen.js, docs/push-bullpen.md)
 //
 // <id> is a hash of the endpoint, so the same phone always lands on the
 // same key and re-subscribing never makes a duplicate.
@@ -17,6 +19,7 @@
 const crypto = require('crypto');
 const webpush = require('web-push');
 const { getStore } = require('@netlify/blobs');
+const bullpen = require('./push-bullpen');
 
 const SITE_ORIGIN = process.env.PUSH_SITE_ORIGIN || 'https://ntknews.org';
 const MAX_SUBS = 1000;
@@ -124,16 +127,27 @@ function editionFacts(edition) {
     date: e.date || null,
     publishedAt: e.publishedAt || e.published_at || null,
     lead: e.lead || (e.stories && e.stories[0] && e.stories[0].headline) || '',
+    // Set by the toggle beside Pulse's publish button. Anything but 'news',
+    // including an edition.json from before the toggle, is a calm alert.
+    alertMode: e.alertMode === 'news' ? 'news' : 'calm',
   };
 }
 
-function editionPayload(edition) {
-  return {
-    title: 'Today’s digest is out',
-    body: editionFacts(edition).lead || 'Today’s need-to-know stories are ready.',
-    url: '/digest?src=alert',   // lets the app count a visit that began from the alert
-    tag: 'ntk-edition',
-  };
+// Two kinds of alert. 'news' names the lead story, as every alert did until
+// 2026-12-16; the editor ticks it on for a day that warrants it. 'calm' is the
+// default: a generic invitation from the bullpen, which says nothing about
+// what is in the edition, so it cannot tease (docs/push-bullpen.md).
+// `pair` is the bullpen's {left, right} for a calm alert.
+function editionPayload(edition, pair) {
+  const facts = editionFacts(edition);
+  const base = { url: '/digest?src=alert', tag: 'ntk-edition' };   // src lets the app count a visit from the alert
+  if (facts.alertMode === 'news' || !pair) {
+    return Object.assign({
+      title: 'Today’s digest is out',
+      body: facts.lead || 'Today’s need-to-know stories are ready.',
+    }, base);
+  }
+  return Object.assign({ title: pair.left.text, body: pair.right.text }, base);
 }
 
 // Alert for the edition live at `site`, if it is new and fresh.
@@ -156,9 +170,24 @@ async function alertEdition(site, force) {
     if (!(ageH >= 0 && ageH <= FRESH_HOURS)) return { skipped: 'edition ' + edition.date + ' is ' + Math.round(ageH) + 'h old' };
     if (last && last.date === edition.date) return { skipped: 'already alerted for ' + edition.date };
   }
-  const rec = { date: edition.date, lead: facts.lead, sentAt: new Date().toISOString() };
+  const rec = { date: edition.date, lead: facts.lead, mode: facts.alertMode, sentAt: new Date().toISOString() };
   await s.setJSON('state/edition', rec);
-  rec.result = await sendAll(editionPayload(edition), (x) => x.origin === SITE_ORIGIN);
+  // Bring in today's arms, and log the appearance before sending, for the same
+  // reason the date is: a retry must not draw a second pair.
+  const pen = await s.get('state/bullpen', { type: 'json' });
+  const entry = { date: edition.date, mode: facts.alertMode, sentAt: rec.sentAt, forced: !!force };
+  let pair = null;
+  if (facts.alertMode === 'news') {
+    await s.setJSON('state/bullpen', bullpen.logNews(pen, entry));
+  } else {
+    const p = bullpen.pick(pen, entry);
+    pair = { left: p.left, right: p.right };
+    rec.left = p.left.id; rec.right = p.right.id;
+    await s.setJSON('state/bullpen', p.state);
+  }
+  const payload = editionPayload(edition, pair);
+  rec.title = payload.title; rec.body = payload.body;
+  rec.result = await sendAll(payload, (x) => x.origin === SITE_ORIGIN);
   await s.setJSON('state/edition', rec);
   return Object.assign({ alerted: edition.date }, rec.result);
 }
