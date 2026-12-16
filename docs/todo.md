@@ -12,17 +12,13 @@ Invite and survey drafts: `docs/friends-test/`. In order:
 
 1. **Publish, and keep publishing at least once a day** for the length of the test. On
    2026-12-15 the live edition was still 2026-12-10.
-2. **Switch GA's internal-traffic filter on:** GA Admin, Data filters, "Internal traffic",
-   from Testing to Active. Desktop Chrome and iPhone Safari were marked internal
-   2026-12-16. The iPhone home-screen app has its own storage and is not marked: your
-   visits through it count as a reader's (editor's choice, 2026-12-16).
-3. **Connect the BigQuery connector in Claude** once the dataset `analytics_<property>`
+2. **Connect the BigQuery connector in Claude** once the dataset `analytics_<property>`
    shows up in `ntk-analytics-517921` (expected 2026-12-17). GA was linked 2026-12-16.
-4. **Walk the friend path on your iPhone:** the text link, then the home screen, the alert,
+3. **Walk the friend path on your iPhone:** the text link, then the home screen, the alert,
    Today, a story, and the 📣 button.
-5. **Send the invites** (`docs/friends-test/invite.md`), on a day you have already published.
-6. **Day 2:** check the push status list and text anyone who isn't on it.
-7. **Day 7:** send the survey (`docs/friends-test/survey.md`, into Google Forms).
+4. **Send the invites** (`docs/friends-test/invite.md`), on a day you have already published.
+5. **Day 2:** check the push status list and text anyone who isn't on it.
+6. **Day 7:** send the survey (`docs/friends-test/survey.md`, into Google Forms).
 
 ## Waiting on you
 

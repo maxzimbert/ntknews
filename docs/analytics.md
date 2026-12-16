@@ -35,6 +35,9 @@ has been rebuilt.
 Readers are anonymous: no accounts, no user ID, and the name stored for alerts is
 never sent. Editor and fixture traffic is excluded: `?inspect=` already is, and
 visiting `?ntk_internal=1` once marks a browser as `traffic_type=internal` for good.
+GA's Internal traffic filter has been Active since 2026-12-16. The editor's desktop Chrome
+and iPhone Safari are marked; the iPhone home-screen app is not, so visits through it count
+as a reader's. Standing queries exclude `traffic_type=internal` themselves as well.
 
 ## Events
 
