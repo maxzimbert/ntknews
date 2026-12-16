@@ -1,6 +1,6 @@
 {
  "_comment": "Started in Pulse (T-0113): stories filed under a row and built in the browser.",
- "generated": "2026-12-16T22:40:27.040Z",
+ "generated": "2026-12-16T22:41:30.112Z",
  "branch": "main",
  "stories": [
   {
@@ -10,7 +10,7 @@
     "story_id": "c6020a50ffc93704",
     "headline": "Nvidia Lost Half Its Market Value in Two Months. Now the Man Who Was Supposed to Police Its Chips Faces His Own Party.",
     "row": "p-chip-export-controls",
-    "line": "",
+    "line": "Lutnick now faces a Senate hearing on Nvidia chips in China, with Republican senators and some in the administration pressing him on enforcement.",
     "subgenre": null,
     "confidence": 1,
     "source": "editor",
@@ -61,6 +61,12 @@
      "output_tokens": 7081,
      "searches": 0,
      "calls": 2
+    },
+    "claude-sonnet-5-5": {
+     "input_tokens": 7491,
+     "output_tokens": 1255,
+     "searches": 0,
+     "calls": 3
     }
    },
    "versions": [
@@ -372,10 +378,123 @@
     ],
     "at": "2026-12-16T22:33:54.985Z",
     "model": "claude-opus-5-5",
-    "left_out": []
+    "left_out": [],
+    "built_at": "2026-12-16T22:41:30.112Z"
    },
-   "chat": [],
-   "proposal_story_hash": "5f7ff37afcb8065932508d90559387785065b5685560da308ec1949d96514336"
+   "chat": [
+    {
+     "role": "build",
+     "text": "Page built from the proposal.",
+     "at": "2026-12-16T22:41:30.112Z"
+    }
+   ],
+   "proposal_story_hash": "5f7ff37afcb8065932508d90559387785065b5685560da308ec1949d96514336",
+   "bs_hash": "37a2e2cad5a1f267efbae73fdbdb52a5b3469b6a1865e8b64a14aa0d240f322b",
+   "bs_text_hash": "cf54294141c1bc865e8b17814ba2b51ec4b527a3a30b64b2f61a14bad82d9fbf",
+   "bs_story_hash": "5f7ff37afcb8065932508d90559387785065b5685560da308ec1949d96514336",
+   "composed": {
+    "row": "Chip Export Controls",
+    "title": "Commerce's Dual Chip Mandate",
+    "contest": "Whether the Commerce Department that promotes American technology sales abroad can also be trusted to police where America's most advanced chips end up.",
+    "stakes": "At stake is whether one department can both promote American technology sales abroad and enforce limits on where the most advanced chips go. Lawmakers, chipmakers and national security officials all depend on the answer.",
+    "here": "Lutnick now faces a Senate hearing on Nvidia chips in China, with Republican senators and some in the administration pressing him on enforcement.",
+    "beginnings": [
+     {
+      "object_id": "2000-10-10-permanent-normal-trade-relations-with-china-signing-remarks",
+      "year": "2000",
+      "line": "President Clinton signed a law on Oct. 10, 2000, granting China permanent normal trade relations and ending the yearly congressional vote on its trade status.",
+      "by": "model",
+      "ties_to": "Nvidia chips in China",
+      "flag": "milestone 2000 is not 1 sentence"
+     },
+     {
+      "object_id": "custom-nvidia-corp-form-8-k-item-8-01-other-events-date-2025-f21cf8",
+      "year": "2025",
+      "line": "In an April 15, 2025, filing, Nvidia reported the government imposed a license requirement over a risk that covered products might reach a supercomputer.",
+      "by": "model",
+      "ties_to": "the export rules Huang's chips"
+     },
+     {
+      "object_id": "custom-letter-to-the-honorable-howard-lutnick-secretary-2025-60f505",
+      "year": "2025",
+      "line": "On Oct. 13, 2025, Sen. Tom Cotton wrote to Commerce Secretary Howard Lutnick, citing a news report on Megaspeed and asking Commerce about the company.",
+      "by": "model",
+      "ties_to": "Commerce began investigating Megaspeed in 2024",
+      "flag": "milestone 2025 is not 1 sentence"
+     }
+    ],
+    "case": [
+     {
+      "object_id": "2000-10-10-permanent-normal-trade-relations-with-china-signing-remarks",
+      "year": "2000",
+      "title": "Permanent Normal Trade Relations with China, signing remarks",
+      "author": "William J. Clinton",
+      "source_url": "https://www.presidency.ucsb.edu/documents/remarks-signing-legislation-permanent-normal-trade-relations-with-china",
+      "about": "President Clinton gave these remarks on 10 October 2000 as he signed a law granting China permanent normal trade relations. The law ended the yearly congressional vote on China's trade status. The remarks are collected in the Public Papers of the Presidents.",
+      "about_by": "library",
+      "kind": "matrix"
+     },
+     {
+      "object_id": "custom-nvidia-corp-form-8-k-item-8-01-other-events-date-2025-f21cf8",
+      "year": "2025",
+      "title": "NVIDIA CORP - Form 8-K (Item 8.01 Other Events, dated April 15, 2025)",
+      "author": "NVIDIA Corporation",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581025000082/nvda-20250409.htm",
+      "about": "The filing falls under Item 8.01, Other Events. According to NVIDIA, the government indicated the license requirement addresses a risk. That risk is that the covered products may be used in, or sent to, a supercomputer in China.",
+      "about_by": "library",
+      "kind": "found"
+     },
+     {
+      "object_id": "custom-letter-to-the-honorable-howard-lutnick-secretary-2025-60f505",
+      "year": "2025",
+      "title": "Letter to the Honorable Howard Lutnick, Secretary, Department of Commerce",
+      "author": "Sen. Tom Cotton",
+      "source_url": "https://www.cotton.senate.gov/imo/media/doc/101325lutnickletter.pdf",
+      "about": "This is a letter dated October 13, 2025, from a Republican senator to the Commerce Secretary. It cites a news report on Megaspeed, describes it as a spin-off of a Chinese government-owned cloud company, and asks Commerce to look into its ownership and ties to U.S. chip companies.",
+      "about_by": "library",
+      "kind": "found"
+     }
+    ],
+    "starts": {
+     "year": "2022",
+     "line": "In 2022, the question of whether Commerce could both promote chip sales abroad and police their destination became a live dispute.",
+     "object_id": null,
+     "by": "agreed"
+    },
+    "thin": null,
+    "left_out": [],
+    "why": "",
+    "problems": {},
+    "v": 2,
+    "built_from": "proposal",
+    "agreed": {
+     "category": "Chip Export Controls",
+     "contest": "Whether the Commerce Department that promotes American technology sales abroad can also be trusted to police where America's most advanced chips end up.",
+     "starts": "2022",
+     "beginnings": [
+      "2000-10-10-permanent-normal-trade-relations-with-china-signing-remarks",
+      "custom-nvidia-corp-form-8-k-item-8-01-other-events-date-2025-f21cf8",
+      "custom-letter-to-the-honorable-howard-lutnick-secretary-2025-60f505"
+     ],
+     "objects": [
+      "2000-10-10-permanent-normal-trade-relations-with-china-signing-remarks",
+      "custom-nvidia-corp-form-8-k-item-8-01-other-events-date-2025-f21cf8",
+      "custom-letter-to-the-honorable-howard-lutnick-secretary-2025-60f505"
+     ]
+    },
+    "shortlist": 3,
+    "notes": [],
+    "usage": {
+     "input_tokens": 7491,
+     "output_tokens": 1255,
+     "searches": 0,
+     "model": "claude-sonnet-5-5"
+    },
+    "model": "claude-sonnet-5-5",
+    "modified": {},
+    "research_items": []
+   },
+   "bs_edits_applied": {}
   },
   {
    "story_id": "967c508a1c3df124",
@@ -384,7 +503,7 @@
     "story_id": "967c508a1c3df124",
     "headline": "The Supreme Court Took Up Trump's Bid to Erase an $83.3 Million Verdict. It Skipped the Appeal He Filed Himself.",
     "row": "p-presidential-immunity",
-    "line": "",
+    "line": "Now the Supreme Court has agreed to hear the Justice Department's petition on the Carroll verdict, with arguments expected early next year and a ruling by June.",
     "subgenre": null,
     "confidence": 1,
     "source": "editor",
@@ -415,6 +534,12 @@
     "claude-opus-5-5": {
      "input_tokens": 6883,
      "output_tokens": 3152,
+     "searches": 0,
+     "calls": 1
+    },
+    "claude-sonnet-5-5": {
+     "input_tokens": 2220,
+     "output_tokens": 398,
      "searches": 0,
      "calls": 1
     }
@@ -596,10 +721,103 @@
     ],
     "at": "2026-12-16T22:29:09.261Z",
     "model": "claude-opus-5-5",
-    "left_out": []
+    "left_out": [],
+    "built_at": "2026-12-16T22:41:30.112Z"
    },
-   "chat": [],
-   "proposal_story_hash": "09d6df7dff8b39bbd7ae58ed87d00fd517b4b65ed9ab5ecb0582d67169d0cf80"
+   "chat": [
+    {
+     "role": "build",
+     "text": "Page built from the proposal.",
+     "at": "2026-12-16T22:41:30.112Z"
+    }
+   ],
+   "proposal_story_hash": "09d6df7dff8b39bbd7ae58ed87d00fd517b4b65ed9ab5ecb0582d67169d0cf80",
+   "bs_hash": "23de5bcea37504712e82cd2a2e4465a84ffbd15b03bbd2afa928760329ded997",
+   "bs_text_hash": "074543d6351112c3257b78c537d1dd8089c5dcc83b157f93d48d8eca50fa9127",
+   "bs_story_hash": "eefef3219a03fee37376a6a2908070f32033309e38bf5537dca6093c412b09a7",
+   "composed": {
+    "row": "Presidential Immunity",
+    "title": "Who Answers for a President's Denials",
+    "contest": "Whether a president's public denials of a private accuser's charge belong to the office, so the United States answers for them, or belong to the man, so he answers for them himself.",
+    "stakes": "At stake is whether E. Jean Carroll's $83.3 million verdict stands against Trump personally or the case is dismissed because the United States replaces him as defendant. The outcome shapes what presidents can be sued for when they answer questions from the press.",
+    "here": "Now the Supreme Court has agreed to hear the Justice Department's petition on the Carroll verdict, with arguments expected early next year and a ruling by June.",
+    "beginnings": [
+     {
+      "object_id": "arena-8618392",
+      "year": "2020",
+      "line": "In 2020, the Justice Department moved to provide Trump a defense in E. Jean Carroll's suit, as reported by Bloomberg.",
+      "by": "model",
+      "ties_to": "Justice Department backed his Westfall claim"
+     },
+     {
+      "object_id": "2024-07-01-trump-v-united-states",
+      "year": "2024",
+      "line": "On July 1, 2024, the Supreme Court decided Trump v. United States, which concerned whether a former president is immune from criminal prosecution.",
+      "by": "model",
+      "ties_to": "court's 2024 immunity ruling"
+     }
+    ],
+    "case": [
+     {
+      "object_id": "arena-8618392",
+      "year": "2020",
+      "title": "U.S. Seeks to Provide Trump Defense in E. Jean Carroll Suit",
+      "author": "bloomberg.com",
+      "source_url": "https://www.bloomberg.com/news/articles/2020-09-08/doj-seeks-to-take-over-trump-defense-in-e-jean-carroll-lawsuit",
+      "about": "This is a Bloomberg news report from 2020. It covers the Justice Department's move to provide Trump a defense in E. Jean Carroll's suit.",
+      "about_by": "model",
+      "kind": "library",
+      "paywall": true
+     },
+     {
+      "object_id": "2024-07-01-trump-v-united-states",
+      "year": "2024",
+      "title": "Trump v. United States",
+      "author": "SCOTUS",
+      "source_url": "https://www.oyez.org/cases/2023/23-939",
+      "about": "Trump v. United States is a case decided by the Supreme Court on 1 July 2024. It concerned whether a former president is immune from criminal prosecution. The case involved Donald Trump.",
+      "about_by": "library",
+      "kind": "matrix"
+     }
+    ],
+    "starts": {
+     "year": "2020",
+     "line": "In 2020, the Justice Department moved to provide Trump a defense in E. Jean Carroll's suit, as reported by Bloomberg.",
+     "object_id": "arena-8618392",
+     "by": "agreed"
+    },
+    "thin": "The library holds none of the primary documents of this history: not the 1988 Westfall Act or the ruling that prompted it, not the earlier presidential immunity cases, and not the Carroll filings or Justice Department letters.",
+    "left_out": [],
+    "why": "",
+    "problems": {},
+    "v": 2,
+    "built_from": "proposal",
+    "agreed": {
+     "category": "Presidential Immunity",
+     "contest": "Whether a president's public denials of a private accuser's charge belong to the office, so the United States answers for them, or belong to the man, so he answers for them himself.",
+     "starts": "2020",
+     "beginnings": [
+      "arena-8618392",
+      "2024-07-01-trump-v-united-states"
+     ],
+     "objects": [
+      "arena-8618392",
+      "2024-07-01-trump-v-united-states"
+     ]
+    },
+    "shortlist": 2,
+    "notes": [],
+    "usage": {
+     "input_tokens": 2220,
+     "output_tokens": 398,
+     "searches": 0,
+     "model": "claude-sonnet-5-5"
+    },
+    "model": "claude-sonnet-5-5",
+    "modified": {},
+    "research_items": []
+   },
+   "bs_edits_applied": {}
   },
   {
    "story_id": "90e7d4ee3a8a0020",
@@ -608,7 +826,7 @@
     "story_id": "90e7d4ee3a8a0020",
     "headline": "Four States Sued OpenAI, Anthropic, Meta, Google and SpaceX Over \"Abnormally Dangerous Activity.\" The Legal Category Is the One Used for Explosives and Wild Animals.",
     "row": "p-frontier-ai-oversight",
-    "line": "",
+    "line": "Four states have now sued OpenAI, Anthropic, Google, Meta, SpaceX and four Chinese firms in federal court in Rhode Island, asking a judge to halt high-risk models.",
     "subgenre": null,
     "confidence": 1,
     "source": "editor",
@@ -659,6 +877,12 @@
      "output_tokens": 6349,
      "searches": 0,
      "calls": 1
+    },
+    "claude-sonnet-5-5": {
+     "input_tokens": 7276,
+     "output_tokens": 1139,
+     "searches": 0,
+     "calls": 3
     }
    },
    "versions": [
@@ -980,10 +1204,134 @@
       "title": "Arizona v. United States",
       "reason": "it ties to \"Washington is not the obstacle\", which the story does not say"
      }
-    ]
+    ],
+    "built_at": "2026-12-16T22:41:30.112Z"
    },
-   "chat": [],
-   "proposal_story_hash": "0f70b831373b2fc77932479fc08ae4fb0c7c4abe5f322ae67c8e1c2cc415fc87"
+   "chat": [
+    {
+     "role": "build",
+     "text": "Page built from the proposal.",
+     "at": "2026-12-16T22:41:30.112Z"
+    }
+   ],
+   "proposal_story_hash": "0f70b831373b2fc77932479fc08ae4fb0c7c4abe5f322ae67c8e1c2cc415fc87",
+   "bs_hash": "6a0698ad9310ff6ec2fa08dff45a6dbc4a9b482d37df8bcf46509f0b3ce31299",
+   "bs_text_hash": "53d18b4456e81b558ffc0da3db27c39acd46fc3657c9c598aa621e38bfdd157c",
+   "bs_story_hash": "0f70b831373b2fc77932479fc08ae4fb0c7c4abe5f322ae67c8e1c2cc415fc87",
+   "composed": {
+    "row": "Frontier AI Oversight",
+    "title": "States Test Old Liability Law",
+    "contest": "Whether states may use old liability law to make judges halt frontier AI before any harm arrives, or whether the question of how much risk the country accepts from a new technology belongs to Congress.",
+    "stakes": "Four states are asking a federal judge to halt frontier AI models using nuisance, negligence and abnormally dangerous activity law. The outcome decides whether companies or the public carry the cost of a catastrophe, and whether judges or Congress set the level of risk the country accepts.",
+    "here": "Four states have now sued OpenAI, Anthropic, Google, Meta, SpaceX and four Chinese firms in federal court in Rhode Island, asking a judge to halt high-risk models.",
+    "beginnings": [
+     {
+      "object_id": "1787-09-17-the-constitution-of-the-united-states",
+      "year": "1787",
+      "line": "The Constitution of the United States was signed in 1787, and it set up a government that divides power among Congress, the courts and the states.",
+      "by": "model",
+      "ties_to": "Rather than wait for Congress",
+      "flag": "milestone 1787 is 26 words, wants 12 to 25"
+     },
+     {
+      "object_id": "arena-4821727",
+      "year": "2019",
+      "line": "In 2019, Reason published a piece arguing that Republicans and Democrats both targeted Section 230, the law shielding internet platforms from liability, for repeal.",
+      "by": "model",
+      "ties_to": "bipartisan group of attorneys general"
+     },
+     {
+      "object_id": "2024-06-13-regulation-eu-2024-1689-the-ai-act",
+      "year": "2024",
+      "line": "In 2024, the European Parliament and Council adopted Regulation (EU) 2024/1689, which sets risk-based rules for developing and using AI systems across the European Union.",
+      "by": "model",
+      "ties_to": "release of high-risk models"
+     }
+    ],
+    "case": [
+     {
+      "object_id": "1787-09-17-the-constitution-of-the-united-states",
+      "year": "1787",
+      "title": "The Constitution of the United States",
+      "author": "",
+      "source_url": "https://www.archives.gov/founding-docs/constitution-transcript",
+      "about": "The Constitution of the United States is the founding charter of the American federal government. It was drafted in 1787 and sets out the powers of Congress, the executive and the courts. It also fixes the relationship between the federal government and the states.",
+      "about_by": "model",
+      "kind": "matrix"
+     },
+     {
+      "object_id": "arena-4821727",
+      "year": "2019",
+      "title": "Section 230 Is the Internet's First Amendment. Now Both Republicans and Democrats Want To Take It Away.",
+      "author": "reason.com",
+      "source_url": "https://reason.com/2019/07/29/section-230-is-the-internets-first-amendment-now-both-republicans-and-democrats-want-to-take-it-away/",
+      "about": "This is an opinion and analysis article published by Reason in 2019. It examines Section 230, the federal provision that protects internet platforms from liability for user content. It reports that Republicans and Democrats both wanted to strip the law away.",
+      "about_by": "model",
+      "kind": "library"
+     },
+     {
+      "object_id": "arena-8698256",
+      "year": "2020",
+      "title": "Section 230 Is a Government License to Build Rage Machines",
+      "author": "wired.com",
+      "source_url": "https://www.wired.com/story/opinion-section-230-is-a-government-license-to-build-rage-machines/",
+      "about": "This is an opinion article on Section 230, published in 2020. It argues that the law works as a government license to build rage machines. The piece joins a broader debate over whether platform liability protections should be rolled back.",
+      "about_by": "model",
+      "kind": "library",
+      "paywall": true
+     },
+     {
+      "object_id": "2024-06-13-regulation-eu-2024-1689-the-ai-act",
+      "year": "2024",
+      "title": "Regulation (EU) 2024/1689 (the AI Act)",
+      "author": "European Parliament and Council",
+      "source_url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj",
+      "about": "This is a regulation adopted by the European Parliament and Council in 2024. It sets rules for the development and use of artificial intelligence systems across the European Union, including requirements based on risk level. It is described as the first comprehensive law on AI now in force in Europe.",
+      "about_by": "library",
+      "kind": "category"
+     }
+    ],
+    "starts": {
+     "year": "2024",
+     "line": "In 2024, the European Parliament and Council adopted Regulation (EU) 2024/1689, which sets risk-based rules for developing and using AI systems across the European Union.",
+     "object_id": "2024-06-13-regulation-eu-2024-1689-the-ai-act",
+     "by": "agreed"
+    },
+    "thin": null,
+    "left_out": [],
+    "why": "",
+    "problems": {},
+    "v": 2,
+    "built_from": "proposal",
+    "agreed": {
+     "category": "Frontier AI Oversight",
+     "contest": "Whether states may use old liability law to make judges halt frontier AI before any harm arrives, or whether the question of how much risk the country accepts from a new technology belongs to Congress.",
+     "starts": "2024",
+     "beginnings": [
+      "1787-09-17-the-constitution-of-the-united-states",
+      "arena-4821727",
+      "2024-06-13-regulation-eu-2024-1689-the-ai-act"
+     ],
+     "objects": [
+      "1787-09-17-the-constitution-of-the-united-states",
+      "arena-4821727",
+      "2024-06-13-regulation-eu-2024-1689-the-ai-act",
+      "arena-8698256"
+     ]
+    },
+    "shortlist": 4,
+    "notes": [],
+    "usage": {
+     "input_tokens": 7276,
+     "output_tokens": 1139,
+     "searches": 0,
+     "model": "claude-sonnet-5-5"
+    },
+    "model": "claude-sonnet-5-5",
+    "modified": {},
+    "research_items": []
+   },
+   "bs_edits_applied": {}
   },
   {
    "story_id": "b74f605762e68025",
@@ -992,7 +1340,7 @@
     "story_id": "b74f605762e68025",
     "headline": "Minnesota Charged a Border Patrol Agent With Murder in Alex Pretti's Killing. It Took 46 Weeks, and Prosecutors Say the Feds Held Back Evidence on the Second Shooter.",
     "row": "p-states-versus-federal-agents",
-    "line": "",
+    "line": "Minnesota has charged Border Patrol officer Jesus Ochoa with second-degree murder in Alex Pretti's killing, but a second officer remains uncharged because federal authorities withheld evidence.",
     "subgenre": null,
     "confidence": 1,
     "source": "editor",
@@ -1025,6 +1373,12 @@
      "output_tokens": 4237,
      "searches": 0,
      "calls": 1
+    },
+    "claude-sonnet-5-5": {
+     "input_tokens": 7055,
+     "output_tokens": 1320,
+     "searches": 0,
+     "calls": 3
     }
    },
    "versions": [
@@ -1260,10 +1614,134 @@
     ],
     "at": "2026-12-16T22:35:32.796Z",
     "model": "claude-opus-5-5",
-    "left_out": []
+    "left_out": [],
+    "built_at": "2026-12-16T22:41:30.112Z"
    },
-   "chat": [],
-   "proposal_story_hash": "cd711e2e7164253d62a785f5f38b2fd1b8a7f65b354596ce76f79ceb2421fa8a"
+   "chat": [
+    {
+     "role": "build",
+     "text": "Page built from the proposal.",
+     "at": "2026-12-16T22:41:30.112Z"
+    }
+   ],
+   "proposal_story_hash": "cd711e2e7164253d62a785f5f38b2fd1b8a7f65b354596ce76f79ceb2421fa8a",
+   "bs_hash": "ce5e5db5146e6fbc39dc66848781dc9b6dcacbd5d402c3db7d619b1d7626481b",
+   "bs_text_hash": "58402ab3da1ad72b119f918fb50d1bdec64683516ddc01a55c69f8baa4a853ef",
+   "bs_story_hash": "cd711e2e7164253d62a785f5f38b2fd1b8a7f65b354596ce76f79ceb2421fa8a",
+   "composed": {
+    "row": "States Versus Federal Agents",
+    "title": "State Prosecutions of Federal Agents",
+    "contest": "Whether a state may try a federal immigration agent for a killing on duty, and whether Washington must give state prosecutors the evidence they need to do it.",
+    "stakes": "Minnesota prosecutors, the federal agents they investigate, and the family of a man killed on duty all depend on who controls the evidence. If Washington withholds it, a state can charge only the suspects it can document, and federal agents may face uneven accountability.",
+    "here": "Minnesota has charged Border Patrol officer Jesus Ochoa with second-degree murder in Alex Pretti's killing, but a second officer remains uncharged because federal authorities withheld evidence.",
+    "beginnings": [
+     {
+      "object_id": "1986-11-06-immigration-reform-and-control-act-signing-statement",
+      "year": "1986",
+      "line": "On Nov. 6, 1986, President Ronald Reagan signed the Immigration Reform and Control Act, calling it the most comprehensive reform of immigration laws since 1952.",
+      "by": "model",
+      "ties_to": "a Border Patrol Agent",
+      "flag": "milestone 1986 is not 1 sentence"
+     },
+     {
+      "object_id": "1996-09-30-illegal-immigration-reform-and-immigrant-responsibility-act",
+      "year": "1996",
+      "line": "Congress passed the Illegal Immigration Reform and Immigrant Responsibility Act in 1996, a federal law that changed how the United States handled illegal immigration.",
+      "by": "model",
+      "ties_to": "immigration enforcement"
+     },
+     {
+      "object_id": "arena-8041828",
+      "year": "2018",
+      "line": "In 2018, newrepublic.com published a piece titled \"Dismantle the Department of Homeland Security,\" arguing against the department's continued existence.",
+      "by": "model",
+      "ties_to": "Democratic fight over immigration enforcement"
+     }
+    ],
+    "case": [
+     {
+      "object_id": "1986-11-06-immigration-reform-and-control-act-signing-statement",
+      "year": "1986",
+      "title": "Immigration Reform and Control Act, signing statement",
+      "author": "Ronald Reagan",
+      "source_url": "https://www.presidency.ucsb.edu/documents/statement-signing-the-immigration-reform-and-control-act-1986",
+      "about": "On November 6, 1986, President Ronald Reagan signed the Immigration Reform and Control Act and issued a statement about it. He called it the most comprehensive reform of immigration laws since 1952. He said the act had three parts: penalties for employers, more enforcement, and legalization for some people already in the country.",
+      "about_by": "library",
+      "kind": "matrix"
+     },
+     {
+      "object_id": "1996-09-30-illegal-immigration-reform-and-immigrant-responsibility-act",
+      "year": "1996",
+      "title": "Illegal Immigration Reform and Immigrant Responsibility Act",
+      "author": "U.S. Congress",
+      "source_url": "https://www.govinfo.gov/link/plaw/104/public/208?link-type=pdf",
+      "about": "This is the Illegal Immigration Reform and Immigrant Responsibility Act, a federal law passed by the U.S. Congress and dated Sept. 30, 1996. It addressed illegal immigration and the responsibilities of immigrants.",
+      "about_by": "model",
+      "kind": "matrix"
+     },
+     {
+      "object_id": "arena-8041828",
+      "year": "2018",
+      "title": "Dismantle the Department of Homeland Security",
+      "author": "newrepublic.com",
+      "source_url": "https://newrepublic.com/article/147099/dismantle-department-homeland-security",
+      "about": "This is an opinion piece titled \"Dismantle the Department of Homeland Security,\" published by newrepublic.com in 2018. It argues that the department should be dismantled.",
+      "about_by": "model",
+      "kind": "library",
+      "paywall": true
+     },
+     {
+      "object_id": "arena-4548547",
+      "year": "2019",
+      "title": "Inside the Secret Border Patrol Facebook Group Where Agents Joke About Migrant Deaths and Post Sexist Memes",
+      "author": "propublica.org",
+      "source_url": "https://www.propublica.org/article/secret-border-patrol-facebook-group-agents-joke-about-migrant-deaths-post-sexist-memes",
+      "about": "This is an investigative article published in 2019, titled \"Inside the Secret Border Patrol Facebook Group Where Agents Joke About Migrant Deaths and Post Sexis...\" It reports on a private Facebook group used by Border Patrol agents.",
+      "about_by": "model",
+      "kind": "library"
+     }
+    ],
+    "starts": {
+     "year": "1996",
+     "line": "Congress passed the Illegal Immigration Reform and Immigrant Responsibility Act in 1996, a federal law that changed how the United States handled illegal immigration.",
+     "object_id": "1996-09-30-illegal-immigration-reform-and-immigrant-responsibility-act",
+     "by": "agreed"
+    },
+    "thin": null,
+    "left_out": [],
+    "why": "",
+    "problems": {},
+    "v": 2,
+    "built_from": "proposal",
+    "agreed": {
+     "category": "States Versus Federal Agents",
+     "contest": "Whether a state may try a federal immigration agent for a killing on duty, and whether Washington must give state prosecutors the evidence they need to do it.",
+     "starts": "1996",
+     "beginnings": [
+      "1986-11-06-immigration-reform-and-control-act-signing-statement",
+      "1996-09-30-illegal-immigration-reform-and-immigrant-responsibility-act",
+      "arena-8041828"
+     ],
+     "objects": [
+      "1986-11-06-immigration-reform-and-control-act-signing-statement",
+      "1996-09-30-illegal-immigration-reform-and-immigrant-responsibility-act",
+      "arena-8041828",
+      "arena-4548547"
+     ]
+    },
+    "shortlist": 4,
+    "notes": [],
+    "usage": {
+     "input_tokens": 7055,
+     "output_tokens": 1320,
+     "searches": 0,
+     "model": "claude-sonnet-5-5"
+    },
+    "model": "claude-sonnet-5-5",
+    "modified": {},
+    "research_items": []
+   },
+   "bs_edits_applied": {}
   },
   {
    "story_id": "8389ffb407fcafe1",
@@ -1272,7 +1750,7 @@
     "story_id": "8389ffb407fcafe1",
     "headline": "LA's New Mayor Promised to Move People Indoors for $29,000 a Household. The Federal Housing Chief Says She's Taking Credit for Someone Else's Cleanup.",
     "row": "p-homelessness-policy",
-    "line": "",
+    "line": "On her second day as mayor, Nithya Raman proposed a city Department of Homelessness Response, and HUD's chief said she was taking credit for a cleanup already underway.",
     "subgenre": null,
     "confidence": 1,
     "source": "editor",
@@ -1303,6 +1781,12 @@
     "claude-opus-5-5": {
      "input_tokens": 6543,
      "output_tokens": 4329,
+     "searches": 0,
+     "calls": 1
+    },
+    "claude-sonnet-5-5": {
+     "input_tokens": 2312,
+     "output_tokens": 239,
      "searches": 0,
      "calls": 1
     }
@@ -1440,10 +1924,60 @@
     ],
     "at": "2026-12-16T22:39:28.286Z",
     "model": "claude-opus-5-5",
-    "left_out": []
+    "left_out": [],
+    "built_at": "2026-12-16T22:41:30.112Z"
    },
-   "chat": [],
-   "proposal_story_hash": "68dba0065b67a3de632f5004e3eba5f1974bc42e5ea7877f043a873ad57701fb"
+   "chat": [
+    {
+     "role": "build",
+     "text": "Page built from the proposal.",
+     "at": "2026-12-16T22:41:30.112Z"
+    }
+   ],
+   "proposal_story_hash": "68dba0065b67a3de632f5004e3eba5f1974bc42e5ea7877f043a873ad57701fb",
+   "bs_hash": "96a0da914819894100ac234ec3f71021797fdc6729c24a7df34a53e29e8afb94",
+   "bs_text_hash": "9c79537815498f9a267b182a67aff9dbb9110f22f95c18141f20c90162088dbf",
+   "bs_story_hash": "68dba0065b67a3de632f5004e3eba5f1974bc42e5ea7877f043a873ad57701fb",
+   "composed": {
+    "row": "Homelessness Policy",
+    "title": "Who Runs LA's Homelessness Money",
+    "contest": "Whether Los Angeles homelessness money is better run by a city department answerable to one elected mayor, or by a shared regional agency built because the problem crosses city, county and federal lines.",
+    "stakes": "Los Angeles spends more than $900 million a year on homelessness, and who controls it decides who answers for results: one elected mayor or a regional body shared across jurisdictions. Roughly $300 million flows through LAHSA, and its 387 employees and the people it serves wait on the outcome.",
+    "here": "On her second day as mayor, Nithya Raman proposed a city Department of Homelessness Response, and HUD's chief said she was taking credit for a cleanup already underway.",
+    "beginnings": [],
+    "case": [],
+    "starts": {
+     "year": "2024",
+     "line": "In 2024, no beginning in the agreed record falls in this year, and the dispute over who controls the money was still ahead.",
+     "object_id": null,
+     "by": "agreed"
+    },
+    "thin": "The library holds nothing on Los Angeles homelessness, LAHSA, federal homelessness law or rental subsidies, so every beginning waits on a search. New York's 1993 creation of a standalone Department of Homeless Services is a possible analogous moment once a document is found.",
+    "left_out": [],
+    "why": "",
+    "problems": {},
+    "v": 2,
+    "built_from": "proposal",
+    "agreed": {
+     "category": "Homelessness Policy",
+     "contest": "Whether Los Angeles homelessness money is better run by a city department answerable to one elected mayor, or by a shared regional agency built because the problem crosses city, county and federal lines.",
+     "starts": "2024",
+     "beginnings": [],
+     "objects": []
+    },
+    "shortlist": 0,
+    "notes": [],
+    "usage": {
+     "input_tokens": 2312,
+     "output_tokens": 239,
+     "searches": 0,
+     "model": "claude-sonnet-5-5"
+    },
+    "model": "claude-sonnet-5-5",
+    "modified": {},
+    "research_items": []
+   },
+   "bs_edits_applied": {}
   },
   {
    "story_id": "7073558b3323d1ae",
@@ -1452,7 +1986,7 @@
     "story_id": "7073558b3323d1ae",
     "headline": "Sony Passed on a Zelenskyy Biopic Over Money Worries. Sebastian Stan Just Signed On Anyway.",
     "row": "ukraine-russia",
-    "line": "",
+    "line": "Today Sebastian Stan has signed on to play Zelenskyy after Sony passed on the film, in the same week Trump left Zelenskyy off the G20 guest list.",
     "subgenre": null,
     "confidence": 1,
     "source": "editor",
@@ -1556,6 +2090,12 @@
      "output_tokens": 5016,
      "searches": 0,
      "calls": 1
+    },
+    "claude-sonnet-5-5": {
+     "input_tokens": 4828,
+     "output_tokens": 1090,
+     "searches": 0,
+     "calls": 2
     }
    },
    "versions": [
@@ -1775,10 +2315,123 @@
     ],
     "at": "2026-12-16T22:40:26.647Z",
     "model": "claude-opus-5-5",
-    "left_out": []
+    "left_out": [],
+    "built_at": "2026-12-16T22:41:30.112Z"
    },
-   "chat": [],
-   "proposal_story_hash": "86043e0542c26e159ccf6fea8b18e95421ad492b29f68f8123ccaa5bb4efb39e"
+   "chat": [
+    {
+     "role": "build",
+     "text": "Page built from the proposal.",
+     "at": "2026-12-16T22:41:30.112Z"
+    }
+   ],
+   "proposal_story_hash": "86043e0542c26e159ccf6fea8b18e95421ad492b29f68f8123ccaa5bb4efb39e",
+   "bs_hash": "1e0cb0bac7a1b04fc3e16208193c01fa827efb2c56aac0625c1edab5646d4cbb",
+   "bs_text_hash": "e91c6e51f2db7e0aea80edec4411741e3f74c9b8cfe8b5d982fdcee46b45211c",
+   "bs_story_hash": "86043e0542c26e159ccf6fea8b18e95421ad492b29f68f8123ccaa5bb4efb39e",
+   "composed": {
+    "row": "Ukraine–Russia",
+    "title": "Western Support for Ukraine",
+    "contest": "Whether Russia's war on Ukraine is still a cause the West will back with money and a seat at the table, or one its studios and its governments now judge it is time to move past.",
+    "stakes": "Ukraine's backers in Washington and Hollywood are weighing whether the war still deserves money, attention and a place at the table. Zelenskyy's government needs that support to continue, while studios and governments count the cost of staying engaged.",
+    "here": "Today Sebastian Stan has signed on to play Zelenskyy after Sony passed on the film, in the same week Trump left Zelenskyy off the G20 guest list.",
+    "beginnings": [
+     {
+      "object_id": "1997-05-27-founding-act-on-mutual-relations-cooperation-and-security-between-nato-and-the-",
+      "year": "1997",
+      "line": "NATO and Russia signed the Founding Act in Paris in May 1997, creating a joint council to consult on European security.",
+      "by": "model",
+      "ties_to": "Vladimir Putin was invited"
+     },
+     {
+      "object_id": "2014-03-18-address-by-president-of-the-russian-federation-crimea",
+      "year": "2014",
+      "line": "Putin addressed both houses of the Federal Assembly in March 2014, two days after a Crimea referendum that most of the world rejected.",
+      "by": "model",
+      "ties_to": "who the aggressor really is"
+     },
+     {
+      "object_id": "2022-02-24-address-by-the-president-of-the-russian-federation",
+      "year": "2022",
+      "line": "Putin announced what he called a special military operation in a televised address in February 2022, naming demilitarisation and denazification as aims.",
+      "by": "model",
+      "ties_to": "early days of the Russian invasion"
+     }
+    ],
+    "case": [
+     {
+      "object_id": "1997-05-27-founding-act-on-mutual-relations-cooperation-and-security-between-nato-and-the-",
+      "year": "1997",
+      "title": "Founding Act on Mutual Relations, Cooperation and Security between NATO and the Russian Federation",
+      "author": "NATO and Russia",
+      "source_url": "https://www.nato.int/cps/en/natohq/official_texts_25468.htm",
+      "about": "Signed in Paris in May 1997, the Founding Act set up a joint council for NATO and Russia to consult on security in Europe. It came as NATO prepared to admit former Warsaw Pact members. Russia later cited NATO's growth as a breach of the understanding behind it.",
+      "about_by": "library",
+      "kind": "candidate"
+     },
+     {
+      "object_id": "2014-03-18-address-by-president-of-the-russian-federation-crimea",
+      "year": "2014",
+      "title": "Address by President of the Russian Federation (Crimea)",
+      "author": "Vladimir Putin",
+      "source_url": "http://en.kremlin.ru/events/president/news/20603",
+      "about": "Putin spoke to both houses of the Federal Assembly in March 2014, two days after a referendum in Crimea that Ukraine and most of the world rejected as illegal. He argued that Crimea had always been part of Russia. The annexation began the war in eastern Ukraine that came before the full invasion.",
+      "about_by": "library",
+      "kind": "candidate"
+     },
+     {
+      "object_id": "2022-02-24-address-by-the-president-of-the-russian-federation",
+      "year": "2022",
+      "title": "Address by the President of the Russian Federation",
+      "author": "Vladimir Putin",
+      "source_url": "http://en.kremlin.ru/events/president/transcripts/67843",
+      "about": "Putin announced what he called a special military operation in a televised address early on the morning of the invasion in February 2022. He said its aims were the demilitarisation and denazification of Ukraine. The address is the declaration that began the war this page counts from.",
+      "about_by": "library",
+      "kind": "candidate"
+     }
+    ],
+    "starts": {
+     "year": "1997",
+     "line": "NATO and Russia signed the Founding Act in Paris in May 1997, creating a joint council to consult on European security.",
+     "object_id": "1997-05-27-founding-act-on-mutual-relations-cooperation-and-security-between-nato-and-the-",
+     "by": "agreed"
+    },
+    "thin": null,
+    "left_out": [],
+    "why": "",
+    "problems": {},
+    "v": 2,
+    "built_from": "proposal",
+    "agreed": {
+     "category": "Ukraine–Russia",
+     "contest": "Whether Russia's war on Ukraine is still a cause the West will back with money and a seat at the table, or one its studios and its governments now judge it is time to move past.",
+     "starts": "1997",
+     "beginnings": [
+      "1997-05-27-founding-act-on-mutual-relations-cooperation-and-security-between-nato-and-the-",
+      "2014-03-18-address-by-president-of-the-russian-federation-crimea",
+      "2022-02-24-address-by-the-president-of-the-russian-federation"
+     ],
+     "objects": [
+      "1997-05-27-founding-act-on-mutual-relations-cooperation-and-security-between-nato-and-the-",
+      "2014-03-18-address-by-president-of-the-russian-federation-crimea",
+      "2022-02-24-address-by-the-president-of-the-russian-federation"
+     ]
+    },
+    "shortlist": 3,
+    "notes": [
+     "contest: contest is 36 words, wants 12 to 35"
+    ],
+    "usage": {
+     "input_tokens": 4828,
+     "output_tokens": 1090,
+     "searches": 0,
+     "model": "claude-sonnet-5-5"
+    },
+    "model": "claude-sonnet-5-5",
+    "modified": {},
+    "research_items": []
+   },
+   "bs_edits_applied": {}
   }
  ],
  "ship": {
@@ -1787,7 +2440,7 @@
     "story_id": "c6020a50ffc93704",
     "headline": "Nvidia Lost Half Its Market Value in Two Months. Now the Man Who Was Supposed to Police Its Chips Faces His Own Party.",
     "row": "p-chip-export-controls",
-    "line": "",
+    "line": "Lutnick now faces a Senate hearing on Nvidia chips in China, with Republican senators and some in the administration pressing him on enforcement.",
     "subgenre": null,
     "confidence": 1,
     "source": "editor",
@@ -1798,7 +2451,7 @@
     "story_id": "967c508a1c3df124",
     "headline": "The Supreme Court Took Up Trump's Bid to Erase an $83.3 Million Verdict. It Skipped the Appeal He Filed Himself.",
     "row": "p-presidential-immunity",
-    "line": "",
+    "line": "Now the Supreme Court has agreed to hear the Justice Department's petition on the Carroll verdict, with arguments expected early next year and a ruling by June.",
     "subgenre": null,
     "confidence": 1,
     "source": "editor",
@@ -1809,7 +2462,7 @@
     "story_id": "90e7d4ee3a8a0020",
     "headline": "Four States Sued OpenAI, Anthropic, Meta, Google and SpaceX Over \"Abnormally Dangerous Activity.\" The Legal Category Is the One Used for Explosives and Wild Animals.",
     "row": "p-frontier-ai-oversight",
-    "line": "",
+    "line": "Four states have now sued OpenAI, Anthropic, Google, Meta, SpaceX and four Chinese firms in federal court in Rhode Island, asking a judge to halt high-risk models.",
     "subgenre": null,
     "confidence": 1,
     "source": "editor",
@@ -1820,7 +2473,7 @@
     "story_id": "b74f605762e68025",
     "headline": "Minnesota Charged a Border Patrol Agent With Murder in Alex Pretti's Killing. It Took 46 Weeks, and Prosecutors Say the Feds Held Back Evidence on the Second Shooter.",
     "row": "p-states-versus-federal-agents",
-    "line": "",
+    "line": "Minnesota has charged Border Patrol officer Jesus Ochoa with second-degree murder in Alex Pretti's killing, but a second officer remains uncharged because federal authorities withheld evidence.",
     "subgenre": null,
     "confidence": 1,
     "source": "editor",
@@ -1831,7 +2484,7 @@
     "story_id": "8389ffb407fcafe1",
     "headline": "LA's New Mayor Promised to Move People Indoors for $29,000 a Household. The Federal Housing Chief Says She's Taking Credit for Someone Else's Cleanup.",
     "row": "p-homelessness-policy",
-    "line": "",
+    "line": "On her second day as mayor, Nithya Raman proposed a city Department of Homelessness Response, and HUD's chief said she was taking credit for a cleanup already underway.",
     "subgenre": null,
     "confidence": 1,
     "source": "editor",
@@ -1842,14 +2495,14 @@
     "story_id": "7073558b3323d1ae",
     "headline": "Sony Passed on a Zelenskyy Biopic Over Money Worries. Sebastian Stan Just Signed On Anyway.",
     "row": "ukraine-russia",
-    "line": "",
+    "line": "Today Sebastian Stan has signed on to play Zelenskyy after Sony passed on the film, in the same week Trump left Zelenskyy off the G20 guest list.",
     "subgenre": null,
     "confidence": 1,
     "source": "editor",
     "needs_review": false
    }
   ],
-  "pairings_generated": "2026-12-16T22:40:27.040Z",
+  "pairings_generated": "2026-12-16T22:41:30.112Z",
   "provisional_rows": [
    {
     "id": "p-ai",
