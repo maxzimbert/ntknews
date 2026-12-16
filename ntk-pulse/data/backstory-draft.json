@@ -1,14 +1,14 @@
 {
  "_comment": "Started in Pulse (T-0113): stories filed under a row and built in the browser.",
- "generated": "2026-12-15T18:04:47.236Z",
+ "generated": "2026-12-16T22:27:01.530Z",
  "branch": "main",
  "stories": [
   {
-   "story_id": "9cd7c65a7d636baa",
-   "headline": "Nvidia Stopped Shipping Four Chip Lines to China. Its Stock Gave Back Every Dollar Gained From Putting Jensen Huang Back.",
+   "story_id": "c6020a50ffc93704",
+   "headline": "Nvidia Lost Half Its Market Value in Two Months. Now Commerce Secretary Howard Lutnick Has to Explain Where the Chips Went.",
    "pairing": {
-    "story_id": "9cd7c65a7d636baa",
-    "headline": "Nvidia Stopped Shipping Four Chip Lines to China. Its Stock Gave Back Every Dollar Gained From Putting Jensen Huang Back.",
+    "story_id": "c6020a50ffc93704",
+    "headline": "Nvidia Lost Half Its Market Value in Two Months. Now Commerce Secretary Howard Lutnick Has to Explain Where the Chips Went.",
     "row": "p-chip-export-controls",
     "line": "",
     "subgenre": null,
@@ -51,46 +51,49 @@
    "status": "paired",
    "bsp_cost": {
     "claude-haiku-5-5": {
-     "input_tokens": 1042,
-     "output_tokens": 130,
+     "input_tokens": 1075,
+     "output_tokens": 147,
      "searches": 0,
      "calls": 1
     },
     "claude-opus-5-5": {
-     "input_tokens": 6089,
-     "output_tokens": 3713,
+     "input_tokens": 6608,
+     "output_tokens": 3329,
      "searches": 0,
      "calls": 1
     }
    },
    "versions": [
     {
-     "at": "2026-12-15T18:04:47.236Z",
+     "at": "2026-12-16T22:27:01.530Z",
      "label": "First proposal",
      "proposal": {
       "v": 1,
       "category": "Chip Export Controls",
-      "contest": "Whether selling American AI chips to China keeps American technology ahead of its rival or gives that rival the computing power its military needs.",
+      "contest": "Whether America's lead in advanced chips is better protected by walling China off from them or by selling to China under negotiated terms.",
       "starts": "2000",
       "beginnings": [
        {
         "year": "2000",
         "object_id": "2000-10-10-permanent-normal-trade-relations-with-china-signing-remarks",
-        "ties_to": "defended selling to China"
+        "ties_to": "Nvidia chips reaching China"
        },
        {
         "year": "2025",
         "object_id": "custom-nvidia-corp-form-8-k-item-8-01-other-events-date-2025-f21cf8",
-        "ties_to": "U.S. export law permits their sale"
+        "ties_to": "most powerful Nvidia chips"
+       },
+       {
+        "year": "2025",
+        "object_id": "custom-letter-to-the-honorable-howard-lutnick-secretary-2025-60f505",
+        "ties_to": "Singapore-based Nvidia customer"
        }
       ],
-      "later": [
-       "custom-nvidia-board-to-probe-spying-case-after-ceo-jens-2026-c5e0a4"
-      ],
+      "later": [],
       "objects": [
        "2000-10-10-permanent-normal-trade-relations-with-china-signing-remarks",
        "custom-nvidia-corp-form-8-k-item-8-01-other-events-date-2025-f21cf8",
-       "custom-nvidia-board-to-probe-spying-case-after-ceo-jens-2026-c5e0a4"
+       "custom-letter-to-the-honorable-howard-lutnick-secretary-2025-60f505"
       ],
       "analogous": [],
       "docs": {
@@ -112,58 +115,56 @@
         "kind": "found",
         "about": "The filing falls under Item 8.01, Other Events. According to NVIDIA, the government indicated the license requirement addresses a risk. That risk is that the covered products may be used in, or sent to, a supercomputer in China."
        },
-       "custom-nvidia-board-to-probe-spying-case-after-ceo-jens-2026-c5e0a4": {
-        "id": "custom-nvidia-board-to-probe-spying-case-after-ceo-jens-2026-c5e0a4",
-        "title": "Nvidia Board to Probe Spying Case After CEO Jensen Huang Admits Infidelity",
-        "author": "Bloomberg News",
-        "year": "2026",
-        "url": "https://www.bloomberg.com/news/articles/2026-11-08/nvidia-board-to-probe-spying-case-after-ceo-jensen-huang-admits-infidelity",
+       "custom-letter-to-the-honorable-howard-lutnick-secretary-2025-60f505": {
+        "id": "custom-letter-to-the-honorable-howard-lutnick-secretary-2025-60f505",
+        "title": "Letter to the Honorable Howard Lutnick, Secretary, Department of Commerce",
+        "author": "Sen. Tom Cotton",
+        "year": "2025",
+        "url": "https://www.cotton.senate.gov/imo/media/doc/101325lutnickletter.pdf",
         "kind": "found",
-        "about": "The slide erased nearly $200 billion in market valuation, according to the report. Huang made the disclosure in a memo to employees. The title says the Nvidia board will look into a spying case after the CEO admitted infidelity.",
-        "source_kind": "news",
-        "why_no_primary": "The memo and the market move are on record only in contemporary reporting; the memo is not posted in an archive and the stock close is not held in a public filing yet."
+        "about": "This is a letter dated October 13, 2025, from a Republican senator to the Commerce Secretary. It cites a news report on Megaspeed, describes it as a spin-off of a Chinese government-owned cloud company, and asks Commerce to look into its ownership and ties to U.S. chip companies."
        }
       },
-      "lacks": "The library holds no export control statute or rule on advanced chips, no record of the Cold War export regime, and nothing on a president directing a company's choice of CEO.",
+      "lacks": "The library holds none of the statutes, rules or penalties that built chip export controls between 2018 and 2025, and no document for a Cold War case of controlled technology leaking to a rival.",
       "missing": [
-       {
-        "year": "1949",
-        "event": "Founding of the Coordinating Committee for Multilateral Export Controls (CoCom)",
-        "why": "CoCom held the Cold War arrangement in which the United States and its allies jointly denied militarily useful technology to communist states.",
-        "look_for": "State Department or Foreign Relations of the United States records on the creation of CoCom"
-       },
-       {
-        "year": "1996",
-        "event": "Wassenaar Arrangement replaces CoCom",
-        "why": "The looser successor regime left each country to decide its own controls, and that ended the shared denial that had covered China.",
-        "look_for": "The Wassenaar Arrangement Initial Elements adopted July 12, 1996"
-       },
        {
         "year": "2018",
         "event": "Export Control Reform Act of 2018",
-        "why": "The act gave the Commerce Department the standing authority it later used to restrict AI chip sales to China.",
-        "look_for": "Public Law 115-232, Title XVII, Subtitle B, from Congress.gov"
+        "why": "The law gave the Commerce Department permanent authority to control exports of dual-use technology and to keep the Entity List that Lutnick now answers for.",
+        "look_for": "The enacted text of the Export Control Reform Act on Congress.gov"
+       },
+       {
+        "year": "2019",
+        "event": "Commerce adds Huawei to the Entity List, May 2019",
+        "why": "It made the trade blacklist the main weapon against Chinese technology firms, which is why a year with no additions now draws questions from senators.",
+        "look_for": "The Bureau of Industry and Security Federal Register notice adding Huawei to the Entity List"
        },
        {
         "year": "2022",
-        "event": "Commerce Department advanced computing and semiconductor export rule of Oct. 7, 2022",
-        "why": "The rule first barred Nvidia's top data center chips from China and started the company's practice of building lower-powered versions for that market.",
-        "look_for": "Bureau of Industry and Security interim final rule in the Federal Register, October 2022"
+        "event": "Bureau of Industry and Security advanced computing and semiconductor rule, Oct. 7, 2022",
+        "why": "It first barred the sale of the most powerful AI chips to China and set the wall that later Nvidia chips were built to fit under.",
+        "look_for": "The Oct. 7, 2022 interim final rule in the Federal Register or the BIS press release"
        },
        {
         "year": "2023",
-        "event": "Commerce Department update to advanced computing controls of Oct. 17, 2023",
-        "why": "The update closed the gaps that had let Nvidia sell modified chips to China and set the performance limits the RTX Pro 5500 would have exceeded.",
-        "look_for": "Bureau of Industry and Security rule in the Federal Register, October 2023"
+        "event": "Seagate $300 million civil penalty for hard drive sales to Huawei, April 2023",
+        "why": "It is the single Biden-era penalty that nearly matches the 2025 total Lutnick cites in his defense.",
+        "look_for": "The BIS press release and settlement order announcing the Seagate penalty"
        },
        {
         "year": "2025",
-        "event": "Trump administration allows Nvidia H200 sales to China in exchange for a share of revenue",
-        "why": "The decision turned export policy into a negotiated payment to the government and set the terms under which Nvidia's China sales were legal.",
-        "look_for": "President Trump's public statement of Dec. 8, 2025, or the Commerce Department announcement"
+        "event": "Framework for Artificial Intelligence Diffusion issued in January 2025 and rescinded in May 2025",
+        "why": "Its rescission is the rule change a former Commerce official says opened the path for chips to reach Chinese front companies in Southeast Asia.",
+        "look_for": "The January 2025 interim final rule and the May 2025 BIS announcement rescinding it"
+       },
+       {
+        "year": "2025",
+        "event": "Administration allows Nvidia H20 sales to China in exchange for 15 percent of revenue, August 2025",
+        "why": "It turned export controls from a fixed ban into a negotiated deal and marks the other side of the contest.",
+        "look_for": "A White House or Commerce statement on the arrangement, or Nvidia's own filing describing it"
        }
       ],
-      "at": "2026-12-15T18:04:46.728Z",
+      "at": "2026-12-16T22:27:01.094Z",
       "model": "claude-opus-5-5"
      }
     }
@@ -171,27 +172,30 @@
    "proposal": {
     "v": 1,
     "category": "Chip Export Controls",
-    "contest": "Whether selling American AI chips to China keeps American technology ahead of its rival or gives that rival the computing power its military needs.",
+    "contest": "Whether America's lead in advanced chips is better protected by walling China off from them or by selling to China under negotiated terms.",
     "starts": "2000",
     "beginnings": [
      {
       "year": "2000",
       "object_id": "2000-10-10-permanent-normal-trade-relations-with-china-signing-remarks",
-      "ties_to": "defended selling to China"
+      "ties_to": "Nvidia chips reaching China"
      },
      {
       "year": "2025",
       "object_id": "custom-nvidia-corp-form-8-k-item-8-01-other-events-date-2025-f21cf8",
-      "ties_to": "U.S. export law permits their sale"
+      "ties_to": "most powerful Nvidia chips"
+     },
+     {
+      "year": "2025",
+      "object_id": "custom-letter-to-the-honorable-howard-lutnick-secretary-2025-60f505",
+      "ties_to": "Singapore-based Nvidia customer"
      }
     ],
-    "later": [
-     "custom-nvidia-board-to-probe-spying-case-after-ceo-jens-2026-c5e0a4"
-    ],
+    "later": [],
     "objects": [
      "2000-10-10-permanent-normal-trade-relations-with-china-signing-remarks",
      "custom-nvidia-corp-form-8-k-item-8-01-other-events-date-2025-f21cf8",
-     "custom-nvidia-board-to-probe-spying-case-after-ceo-jens-2026-c5e0a4"
+     "custom-letter-to-the-honorable-howard-lutnick-secretary-2025-60f505"
     ],
     "analogous": [],
     "docs": {
@@ -213,76 +217,68 @@
       "kind": "found",
       "about": "The filing falls under Item 8.01, Other Events. According to NVIDIA, the government indicated the license requirement addresses a risk. That risk is that the covered products may be used in, or sent to, a supercomputer in China."
      },
-     "custom-nvidia-board-to-probe-spying-case-after-ceo-jens-2026-c5e0a4": {
-      "id": "custom-nvidia-board-to-probe-spying-case-after-ceo-jens-2026-c5e0a4",
-      "title": "Nvidia Board to Probe Spying Case After CEO Jensen Huang Admits Infidelity",
-      "author": "Bloomberg News",
-      "year": "2026",
-      "url": "https://www.bloomberg.com/news/articles/2026-11-08/nvidia-board-to-probe-spying-case-after-ceo-jensen-huang-admits-infidelity",
+     "custom-letter-to-the-honorable-howard-lutnick-secretary-2025-60f505": {
+      "id": "custom-letter-to-the-honorable-howard-lutnick-secretary-2025-60f505",
+      "title": "Letter to the Honorable Howard Lutnick, Secretary, Department of Commerce",
+      "author": "Sen. Tom Cotton",
+      "year": "2025",
+      "url": "https://www.cotton.senate.gov/imo/media/doc/101325lutnickletter.pdf",
       "kind": "found",
-      "about": "The slide erased nearly $200 billion in market valuation, according to the report. Huang made the disclosure in a memo to employees. The title says the Nvidia board will look into a spying case after the CEO admitted infidelity.",
-      "source_kind": "news",
-      "why_no_primary": "The memo and the market move are on record only in contemporary reporting; the memo is not posted in an archive and the stock close is not held in a public filing yet."
+      "about": "This is a letter dated October 13, 2025, from a Republican senator to the Commerce Secretary. It cites a news report on Megaspeed, describes it as a spin-off of a Chinese government-owned cloud company, and asks Commerce to look into its ownership and ties to U.S. chip companies."
      }
     },
-    "lacks": "The library holds no export control statute or rule on advanced chips, no record of the Cold War export regime, and nothing on a president directing a company's choice of CEO.",
+    "lacks": "The library holds none of the statutes, rules or penalties that built chip export controls between 2018 and 2025, and no document for a Cold War case of controlled technology leaking to a rival.",
     "missing": [
-     {
-      "year": "1949",
-      "event": "Founding of the Coordinating Committee for Multilateral Export Controls (CoCom)",
-      "why": "CoCom held the Cold War arrangement in which the United States and its allies jointly denied militarily useful technology to communist states.",
-      "look_for": "State Department or Foreign Relations of the United States records on the creation of CoCom"
-     },
-     {
-      "year": "1996",
-      "event": "Wassenaar Arrangement replaces CoCom",
-      "why": "The looser successor regime left each country to decide its own controls, and that ended the shared denial that had covered China.",
-      "look_for": "The Wassenaar Arrangement Initial Elements adopted July 12, 1996"
-     },
      {
       "year": "2018",
       "event": "Export Control Reform Act of 2018",
-      "why": "The act gave the Commerce Department the standing authority it later used to restrict AI chip sales to China.",
-      "look_for": "Public Law 115-232, Title XVII, Subtitle B, from Congress.gov"
+      "why": "The law gave the Commerce Department permanent authority to control exports of dual-use technology and to keep the Entity List that Lutnick now answers for.",
+      "look_for": "The enacted text of the Export Control Reform Act on Congress.gov"
+     },
+     {
+      "year": "2019",
+      "event": "Commerce adds Huawei to the Entity List, May 2019",
+      "why": "It made the trade blacklist the main weapon against Chinese technology firms, which is why a year with no additions now draws questions from senators.",
+      "look_for": "The Bureau of Industry and Security Federal Register notice adding Huawei to the Entity List"
      },
      {
       "year": "2022",
-      "event": "Commerce Department advanced computing and semiconductor export rule of Oct. 7, 2022",
-      "why": "The rule first barred Nvidia's top data center chips from China and started the company's practice of building lower-powered versions for that market.",
-      "look_for": "Bureau of Industry and Security interim final rule in the Federal Register, October 2022"
+      "event": "Bureau of Industry and Security advanced computing and semiconductor rule, Oct. 7, 2022",
+      "why": "It first barred the sale of the most powerful AI chips to China and set the wall that later Nvidia chips were built to fit under.",
+      "look_for": "The Oct. 7, 2022 interim final rule in the Federal Register or the BIS press release"
      },
      {
       "year": "2023",
-      "event": "Commerce Department update to advanced computing controls of Oct. 17, 2023",
-      "why": "The update closed the gaps that had let Nvidia sell modified chips to China and set the performance limits the RTX Pro 5500 would have exceeded.",
-      "look_for": "Bureau of Industry and Security rule in the Federal Register, October 2023"
+      "event": "Seagate $300 million civil penalty for hard drive sales to Huawei, April 2023",
+      "why": "It is the single Biden-era penalty that nearly matches the 2025 total Lutnick cites in his defense.",
+      "look_for": "The BIS press release and settlement order announcing the Seagate penalty"
      },
      {
       "year": "2025",
-      "event": "Trump administration allows Nvidia H200 sales to China in exchange for a share of revenue",
-      "why": "The decision turned export policy into a negotiated payment to the government and set the terms under which Nvidia's China sales were legal.",
-      "look_for": "President Trump's public statement of Dec. 8, 2025, or the Commerce Department announcement"
+      "event": "Framework for Artificial Intelligence Diffusion issued in January 2025 and rescinded in May 2025",
+      "why": "Its rescission is the rule change a former Commerce official says opened the path for chips to reach Chinese front companies in Southeast Asia.",
+      "look_for": "The January 2025 interim final rule and the May 2025 BIS announcement rescinding it"
+     },
+     {
+      "year": "2025",
+      "event": "Administration allows Nvidia H20 sales to China in exchange for 15 percent of revenue, August 2025",
+      "why": "It turned export controls from a fixed ban into a negotiated deal and marks the other side of the contest.",
+      "look_for": "A White House or Commerce statement on the arrangement, or Nvidia's own filing describing it"
      }
     ],
-    "at": "2026-12-15T18:04:46.728Z",
+    "at": "2026-12-16T22:27:01.094Z",
     "model": "claude-opus-5-5",
-    "left_out": [
-     {
-      "year": "2020",
-      "title": "Intel Outsourcing is End of chip era",
-      "reason": "it ties to \"the U.S. has the chips\", which the story does not say"
-     }
-    ]
+    "left_out": []
    },
    "chat": [],
-   "proposal_story_hash": "0aa224403ae0b7ad79d403cce9e9052ece429396291bb0264960ea7094069c72"
+   "proposal_story_hash": "00822dcbf69a3391106db892e968ce25f449d8312e43328b03f9fc66e812db6f"
   }
  ],
  "ship": {
   "todays_pairings": [
    {
-    "story_id": "9cd7c65a7d636baa",
-    "headline": "Nvidia Stopped Shipping Four Chip Lines to China. Its Stock Gave Back Every Dollar Gained From Putting Jensen Huang Back.",
+    "story_id": "c6020a50ffc93704",
+    "headline": "Nvidia Lost Half Its Market Value in Two Months. Now Commerce Secretary Howard Lutnick Has to Explain Where the Chips Went.",
     "row": "p-chip-export-controls",
     "line": "",
     "subgenre": null,
@@ -292,7 +288,7 @@
     "provisional": true
    }
   ],
-  "pairings_generated": "2026-12-15T18:04:47.236Z",
+  "pairings_generated": "2026-12-16T22:27:01.530Z",
   "provisional_rows": [
    {
     "id": "p-ai",
@@ -2959,6 +2955,11 @@
        "story_id": "9cd7c65a7d636baa",
        "date": "2026-12-15",
        "headline": "Nvidia Stopped Shipping Four Chip Lines to China. Its Stock Gave Back Every Dollar Gained From Putting Jensen Huang Back."
+      },
+      {
+       "story_id": "c6020a50ffc93704",
+       "date": "2026-12-16",
+       "headline": "Nvidia Lost Half Its Market Value in Two Months. Now Commerce Secretary Howard Lutnick Has to Explain Where the Chips Went."
       }
      ],
      "contest": "",
@@ -2994,7 +2995,7 @@
      "revisions": [],
      "start_date": "2026-11-10",
      "start_line": "",
-     "last_story": "2026-12-15"
+     "last_story": "2026-12-16"
     },
     {
      "id": "p-nato-and-russia",
