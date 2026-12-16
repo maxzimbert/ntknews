@@ -12,17 +12,16 @@ Invite and survey drafts: `docs/friends-test/`. In order:
 
 1. **Publish, and keep publishing at least once a day** for the length of the test. On
    2026-12-15 the live edition was still 2026-12-10.
-2. **Look at #142's deploy preview, then merge it** (T-0146, the analytics events).
-3. **Mark your own browsers as internal:** after #142 is live, open
+2. **Mark your own browsers as internal:** #142 is live (merged 2026-12-15), so open
    `ntknews.org/digest?ntk_internal=1` once on your phone and once on your laptop. Then in
    GA Admin, open Data filters, find "Internal traffic" and switch it from Testing to Active.
-4. **Connect the BigQuery connector in Claude** once the dataset `analytics_<property>`
+3. **Connect the BigQuery connector in Claude** once the dataset `analytics_<property>`
    shows up in `ntk-analytics-517921` (expected 2026-12-17). GA was linked 2026-12-16.
-5. **Walk the friend path on your iPhone:** the text link, then the home screen, the alert,
+4. **Walk the friend path on your iPhone:** the text link, then the home screen, the alert,
    Today, a story, and the 📣 button.
-6. **Send the invites** (`docs/friends-test/invite.md`), on a day you have already published.
-7. **Day 2:** check the push status list and text anyone who isn't on it.
-8. **Day 7:** send the survey (`docs/friends-test/survey.md`, into Google Forms).
+5. **Send the invites** (`docs/friends-test/invite.md`), on a day you have already published.
+6. **Day 2:** check the push status list and text anyone who isn't on it.
+7. **Day 7:** send the survey (`docs/friends-test/survey.md`, into Google Forms).
 
 ## Waiting on you
 
