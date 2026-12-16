@@ -1,6 +1,6 @@
 {
  "_comment": "Started in Pulse (T-0113): stories filed under a row and built in the browser.",
- "generated": "2026-12-16T22:27:01.530Z",
+ "generated": "2026-12-16T22:29:09.667Z",
  "branch": "main",
  "stories": [
   {
@@ -272,6 +272,230 @@
    },
    "chat": [],
    "proposal_story_hash": "00822dcbf69a3391106db892e968ce25f449d8312e43328b03f9fc66e812db6f"
+  },
+  {
+   "story_id": "967c508a1c3df124",
+   "headline": "The Supreme Court Took Up Trump's Bid to Erase an $83.3 Million Verdict. It Skipped the Appeal He Filed Himself.",
+   "pairing": {
+    "story_id": "967c508a1c3df124",
+    "headline": "The Supreme Court Took Up Trump's Bid to Erase an $83.3 Million Verdict. It Skipped the Appeal He Filed Himself.",
+    "row": "p-presidential-immunity",
+    "line": "",
+    "subgenre": null,
+    "confidence": 1,
+    "source": "editor",
+    "needs_review": false,
+    "provisional": true
+   },
+   "row": {
+    "id": "p-presidential-immunity",
+    "title": "Presidential Immunity",
+    "stratum": "provisional",
+    "start_date": "2026-12-16",
+    "start_line": "",
+    "stakes": "",
+    "milestone": "",
+    "beginnings": [],
+    "objects": [],
+    "indicator": null,
+    "auto": false
+   },
+   "status": "paired",
+   "bsp_cost": {
+    "claude-haiku-5-5": {
+     "input_tokens": 1004,
+     "output_tokens": 159,
+     "searches": 0,
+     "calls": 1
+    },
+    "claude-opus-5-5": {
+     "input_tokens": 6883,
+     "output_tokens": 3152,
+     "searches": 0,
+     "calls": 1
+    }
+   },
+   "versions": [
+    {
+     "at": "2026-12-16T22:29:09.667Z",
+     "label": "First proposal",
+     "proposal": {
+      "v": 1,
+      "category": "Presidential Immunity",
+      "contest": "Whether a president's public denials of a private accuser's charge belong to the office, so the United States answers for them, or belong to the man, so he answers for them himself.",
+      "starts": "2020",
+      "beginnings": [
+       {
+        "year": "2020",
+        "object_id": "arena-8618392",
+        "ties_to": "Justice Department backed his Westfall claim"
+       },
+       {
+        "year": "2024",
+        "object_id": "2024-07-01-trump-v-united-states",
+        "ties_to": "court's 2024 immunity ruling"
+       }
+      ],
+      "later": [],
+      "objects": [
+       "arena-8618392",
+       "2024-07-01-trump-v-united-states"
+      ],
+      "analogous": [],
+      "docs": {
+       "arena-8618392": {
+        "id": "arena-8618392",
+        "title": "U.S. Seeks to Provide Trump Defense in E. Jean Carroll Suit",
+        "author": "bloomberg.com",
+        "year": "2020",
+        "url": "https://www.bloomberg.com/news/articles/2020-09-08/doj-seeks-to-take-over-trump-defense-in-e-jean-carroll-lawsuit",
+        "kind": "library",
+        "about": "",
+        "source_kind": "library"
+       },
+       "2024-07-01-trump-v-united-states": {
+        "id": "2024-07-01-trump-v-united-states",
+        "title": "Trump v. United States",
+        "author": "SCOTUS",
+        "year": "2024",
+        "url": "https://www.oyez.org/cases/2023/23-939",
+        "kind": "matrix",
+        "about": "Trump v. United States is a case decided by the Supreme Court on 1 July 2024. It concerned whether a former president is immune from criminal prosecution. The case involved Donald Trump."
+       }
+      },
+      "lacks": "The library holds none of the primary documents of this history: not the 1988 Westfall Act or the ruling that prompted it, not the earlier presidential immunity cases, and not the Carroll filings or Justice Department letters.",
+      "missing": [
+       {
+        "year": "1982",
+        "event": "Nixon v. Fitzgerald, Supreme Court decision",
+        "why": "The Court gave presidents absolute immunity from civil damages for official acts, which is the shield Trump's private lawyers stretched to cover the Carroll statements.",
+        "look_for": "The opinion of the Court and the dissent in Nixon v. Fitzgerald, 457 U.S. 731, from the Supreme Court or the Library of Congress."
+       },
+       {
+        "year": "1988",
+        "event": "Westfall v. Erwin, Supreme Court decision",
+        "why": "The Court narrowed the personal immunity of federal employees, and Congress answered within the year with the law the justices will now read.",
+        "look_for": "The opinion in Westfall v. Erwin, 484 U.S. 292."
+       },
+       {
+        "year": "1988",
+        "event": "Federal Employees Liability Reform and Tort Compensation Act (Westfall Act)",
+        "why": "The law lets the attorney general certify that an employee acted within the scope of employment and substitute the United States as defendant, which would end Carroll's suit.",
+        "look_for": "Public Law 100-694 as enacted, from Congress.gov or the Government Publishing Office."
+       },
+       {
+        "year": "1997",
+        "event": "Clinton v. Jones, Supreme Court decision",
+        "why": "The Court held that a sitting president can be sued over conduct outside his office, which drew the line between official and personal acts that the Carroll case turns on.",
+        "look_for": "The opinion in Clinton v. Jones, 520 U.S. 681. Once found, consider whether it belongs among the beginnings or as an analogous moment of a president sued by a woman over personal conduct."
+       },
+       {
+        "year": "2023",
+        "event": "D.C. Court of Appeals answer to the certified question in Carroll v. Trump",
+        "why": "The court set out how District of Columbia law judges whether an employee's words fall within the scope of employment, which led the Justice Department to withdraw its support.",
+        "look_for": "The April 2023 opinion of the District of Columbia Court of Appeals in Trump v. Carroll."
+       },
+       {
+        "year": "2023",
+        "event": "Justice Department letter withdrawing its Westfall certification in Carroll v. Trump",
+        "why": "The Biden Justice Department said it could no longer conclude Trump spoke in an official capacity, which is the first of the two reversals the story describes.",
+        "look_for": "The July 2023 Justice Department letter filed in the Southern District of New York."
+       }
+      ],
+      "at": "2026-12-16T22:29:09.261Z",
+      "model": "claude-opus-5-5"
+     }
+    }
+   ],
+   "proposal": {
+    "v": 1,
+    "category": "Presidential Immunity",
+    "contest": "Whether a president's public denials of a private accuser's charge belong to the office, so the United States answers for them, or belong to the man, so he answers for them himself.",
+    "starts": "2020",
+    "beginnings": [
+     {
+      "year": "2020",
+      "object_id": "arena-8618392",
+      "ties_to": "Justice Department backed his Westfall claim"
+     },
+     {
+      "year": "2024",
+      "object_id": "2024-07-01-trump-v-united-states",
+      "ties_to": "court's 2024 immunity ruling"
+     }
+    ],
+    "later": [],
+    "objects": [
+     "arena-8618392",
+     "2024-07-01-trump-v-united-states"
+    ],
+    "analogous": [],
+    "docs": {
+     "arena-8618392": {
+      "id": "arena-8618392",
+      "title": "U.S. Seeks to Provide Trump Defense in E. Jean Carroll Suit",
+      "author": "bloomberg.com",
+      "year": "2020",
+      "url": "https://www.bloomberg.com/news/articles/2020-09-08/doj-seeks-to-take-over-trump-defense-in-e-jean-carroll-lawsuit",
+      "kind": "library",
+      "about": "",
+      "source_kind": "library"
+     },
+     "2024-07-01-trump-v-united-states": {
+      "id": "2024-07-01-trump-v-united-states",
+      "title": "Trump v. United States",
+      "author": "SCOTUS",
+      "year": "2024",
+      "url": "https://www.oyez.org/cases/2023/23-939",
+      "kind": "matrix",
+      "about": "Trump v. United States is a case decided by the Supreme Court on 1 July 2024. It concerned whether a former president is immune from criminal prosecution. The case involved Donald Trump."
+     }
+    },
+    "lacks": "The library holds none of the primary documents of this history: not the 1988 Westfall Act or the ruling that prompted it, not the earlier presidential immunity cases, and not the Carroll filings or Justice Department letters.",
+    "missing": [
+     {
+      "year": "1982",
+      "event": "Nixon v. Fitzgerald, Supreme Court decision",
+      "why": "The Court gave presidents absolute immunity from civil damages for official acts, which is the shield Trump's private lawyers stretched to cover the Carroll statements.",
+      "look_for": "The opinion of the Court and the dissent in Nixon v. Fitzgerald, 457 U.S. 731, from the Supreme Court or the Library of Congress."
+     },
+     {
+      "year": "1988",
+      "event": "Westfall v. Erwin, Supreme Court decision",
+      "why": "The Court narrowed the personal immunity of federal employees, and Congress answered within the year with the law the justices will now read.",
+      "look_for": "The opinion in Westfall v. Erwin, 484 U.S. 292."
+     },
+     {
+      "year": "1988",
+      "event": "Federal Employees Liability Reform and Tort Compensation Act (Westfall Act)",
+      "why": "The law lets the attorney general certify that an employee acted within the scope of employment and substitute the United States as defendant, which would end Carroll's suit.",
+      "look_for": "Public Law 100-694 as enacted, from Congress.gov or the Government Publishing Office."
+     },
+     {
+      "year": "1997",
+      "event": "Clinton v. Jones, Supreme Court decision",
+      "why": "The Court held that a sitting president can be sued over conduct outside his office, which drew the line between official and personal acts that the Carroll case turns on.",
+      "look_for": "The opinion in Clinton v. Jones, 520 U.S. 681. Once found, consider whether it belongs among the beginnings or as an analogous moment of a president sued by a woman over personal conduct."
+     },
+     {
+      "year": "2023",
+      "event": "D.C. Court of Appeals answer to the certified question in Carroll v. Trump",
+      "why": "The court set out how District of Columbia law judges whether an employee's words fall within the scope of employment, which led the Justice Department to withdraw its support.",
+      "look_for": "The April 2023 opinion of the District of Columbia Court of Appeals in Trump v. Carroll."
+     },
+     {
+      "year": "2023",
+      "event": "Justice Department letter withdrawing its Westfall certification in Carroll v. Trump",
+      "why": "The Biden Justice Department said it could no longer conclude Trump spoke in an official capacity, which is the first of the two reversals the story describes.",
+      "look_for": "The July 2023 Justice Department letter filed in the Southern District of New York."
+     }
+    ],
+    "at": "2026-12-16T22:29:09.261Z",
+    "model": "claude-opus-5-5",
+    "left_out": []
+   },
+   "chat": [],
+   "proposal_story_hash": "09d6df7dff8b39bbd7ae58ed87d00fd517b4b65ed9ab5ecb0582d67169d0cf80"
   }
  ],
  "ship": {
@@ -286,9 +510,20 @@
     "source": "editor",
     "needs_review": false,
     "provisional": true
+   },
+   {
+    "story_id": "967c508a1c3df124",
+    "headline": "The Supreme Court Took Up Trump's Bid to Erase an $83.3 Million Verdict. It Skipped the Appeal He Filed Himself.",
+    "row": "p-presidential-immunity",
+    "line": "",
+    "subgenre": null,
+    "confidence": 1,
+    "source": "editor",
+    "needs_review": false,
+    "provisional": true
    }
   ],
-  "pairings_generated": "2026-12-16T22:27:01.530Z",
+  "pairings_generated": "2026-12-16T22:29:09.667Z",
   "provisional_rows": [
    {
     "id": "p-ai",
@@ -1261,6 +1496,19 @@
     "title": "Great Power Summitry",
     "stratum": "provisional",
     "start_date": "2026-12-14",
+    "start_line": "",
+    "stakes": "",
+    "milestone": "",
+    "beginnings": [],
+    "objects": [],
+    "indicator": null,
+    "auto": false
+   },
+   {
+    "id": "p-presidential-immunity",
+    "title": "Presidential Immunity",
+    "stratum": "provisional",
+    "start_date": "2026-12-16",
     "start_line": "",
     "stakes": "",
     "milestone": "",
@@ -3398,6 +3646,35 @@
      "start_date": "2026-12-14",
      "start_line": "",
      "last_story": "2026-12-14"
+    },
+    {
+     "id": "p-presidential-immunity",
+     "title": "Presidential Immunity",
+     "status": "provisional",
+     "created": "2026-12-16",
+     "stories": [
+      {
+       "story_id": "967c508a1c3df124",
+       "date": "2026-12-16",
+       "headline": "The Supreme Court Took Up Trump's Bid to Erase an $83.3 Million Verdict. It Skipped the Appeal He Filed Himself."
+      }
+     ],
+     "contest": "",
+     "stakes": "",
+     "lenses": [],
+     "subgenres": [],
+     "indicator": null,
+     "objects": [],
+     "beginnings": [],
+     "custom_objects": [],
+     "approved_objects": [],
+     "by": {
+      "editor": true
+     },
+     "revisions": [],
+     "start_date": "2026-12-16",
+     "start_line": "",
+     "last_story": "2026-12-16"
     }
    ]
   },
