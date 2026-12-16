@@ -564,7 +564,25 @@
       "subgenres": [],
       "updated": false,
       "narrative": [],
-      "indicator": null,
+      "indicator": {
+        "label": "Share of Americans who say the U.S. is not providing enough support to Ukraine",
+        "then_value": "22%",
+        "then_year": "2025",
+        "now_value": "29%",
+        "direction": "better",
+        "source": "Pew Research Center",
+        "source_url": "https://www.pewresearch.org/global/2026/04/23/americans-have-become-less-confident-in-trumps-decision-making-on-ukraine/",
+        "as_of": "April 2026",
+        "evidence_quote": "More Americans now say the U.S. is not providing enough support to Ukraine in its war with Russia (29%) than said this in February 2025 (22%).",
+        "note": "Pew asked the same question in February 2025 and again in 2026, and the share saying U.S. support falls short rose from 22% to 29%.",
+        "verified": true,
+        "verified_by": "system",
+        "evidence": [
+          "More Americans now say the U.S. is not providing enough support to Ukraine in its war with Russia (29%) than said this in February 2025 (22%)."
+        ],
+        "evidence_source": "quoted",
+        "how_checked": "The search returned this page and the quoted sentence holds both figures. Publish confirms them against the page itself."
+      },
       "objects": [
         {
           "title": "Memorandum on Security Assurances in connection with Ukraine's accession to the Treaty on the Non-Proliferation of Nuclear Weapons (Budapest Memorandum)",
@@ -642,7 +660,8 @@
           "object_id": "2022-02-24-address-by-the-president-of-the-russian-federation",
           "mark": "start"
         }
-      ]
+      ],
+      "indicator_by": "pulse"
     },
     {
       "id": "climate",
@@ -3115,14 +3134,98 @@
       },
       "auto": false,
       "indicator_by": "pulse"
+    },
+    {
+      "id": "p-government-shutdowns",
+      "title": "Government Shutdowns",
+      "stratum": "provisional",
+      "start_date": "2026-12-10",
+      "start_line": "",
+      "stakes": "",
+      "milestone": "",
+      "beginnings": [],
+      "objects": [],
+      "indicator": null,
+      "auto": false
+    },
+    {
+      "id": "p-great-power-summitry",
+      "title": "Great Power Summitry",
+      "stratum": "provisional",
+      "start_date": "2026-12-14",
+      "start_line": "",
+      "stakes": "",
+      "milestone": "",
+      "beginnings": [],
+      "objects": [],
+      "indicator": null,
+      "auto": false
+    },
+    {
+      "id": "p-presidential-immunity",
+      "title": "Presidential Immunity",
+      "stratum": "provisional",
+      "start_date": "2026-12-16",
+      "start_line": "",
+      "stakes": "",
+      "milestone": "",
+      "beginnings": [],
+      "objects": [],
+      "indicator": {
+        "label": "Share of U.S. adults who do not trust that political leaders will be held accountable to the nation's laws and Constitution",
+        "then_value": "48%",
+        "then_year": "2025",
+        "now_value": "53%",
+        "direction": "worse",
+        "source": "Gallup (Kettering Foundation-Gallup Democracy for All Project)",
+        "source_url": "https://news.gallup.com/poll/714365/slim-majority-doubt-leaders-held-accountable-laws.aspx",
+        "as_of": "September 2026",
+        "evidence_quote": "adults (53%) now say they do not trust that political leaders will be held accountable to the nation's laws and Constitution, up from 48% in 2025.",
+        "note": "Gallup asked the same accountability question in 2025 and 2026, and distrust rose from 48% to 53%.",
+        "verified": true,
+        "verified_by": "system",
+        "evidence": [
+          "adults (53%) now say they do not trust that political leaders will be held accountable to the nation's laws and Constitution, up from 48% in 2025."
+        ],
+        "evidence_source": "quoted",
+        "how_checked": "The search returned this page and the quoted sentence holds both figures. Publish confirms them against the page itself."
+      },
+      "auto": false,
+      "indicator_by": "pulse"
+    },
+    {
+      "id": "p-states-versus-federal-agents",
+      "title": "States Versus Federal Agents",
+      "stratum": "provisional",
+      "start_date": "2026-12-16",
+      "start_line": "",
+      "stakes": "",
+      "milestone": "",
+      "beginnings": [],
+      "objects": [],
+      "indicator": null,
+      "auto": false
+    },
+    {
+      "id": "p-homelessness-policy",
+      "title": "Homelessness Policy",
+      "stratum": "provisional",
+      "start_date": "2026-12-16",
+      "start_line": "",
+      "stakes": "",
+      "milestone": "",
+      "beginnings": [],
+      "objects": [],
+      "indicator": null,
+      "auto": false
     }
   ],
   "todays_pairings": [
     {
-      "story_id": "610d70e0ba5a3c37",
-      "headline": "Nvidia's CEO Has Testified Three Times in 10 Days. Congress Still Says He Told It Almost Nothing.",
+      "story_id": "c6020a50ffc93704",
+      "headline": "Nvidia Lost Half Its Market Value in Two Months. Now the Man Who Was Supposed to Police Its Chips Faces His Own Party.",
       "row": "p-chip-export-controls",
-      "line": "Nvidia CEO Jensen Huang testified Thursday in a classified House Intelligence hearing, offering a plan to keep ownership of chip systems sold to regional AI clouds.",
+      "line": "Lutnick now faces a Senate hearing on Nvidia chips in China, with Republican senators and some in the administration pressing him on enforcement.",
       "subgenre": null,
       "confidence": 1,
       "source": "editor",
@@ -3130,78 +3233,45 @@
       "provisional": true,
       "composed": {
         "row": "Chip Export Controls",
-        "title": "Licenses Versus Tracking Chips",
-        "contest": "Whether the United States should keep its most advanced chips from China through government licenses on each foreign sale, or by letting the companies that build them sell widely and track where every system goes.",
-        "stakes": "At stake is whether Washington or the chipmakers decide where the most advanced AI hardware goes. Nvidia and its foreign customers face license limits or monitored sales, while Congress weighs whether either approach keeps these systems out of China.",
-        "here": "Nvidia CEO Jensen Huang testified Thursday in a classified House Intelligence hearing, offering a plan to keep ownership of chip systems sold to regional AI clouds.",
+        "title": "Commerce's Dual Chip Mandate",
+        "contest": "Whether the Commerce Department that promotes American technology sales abroad can also be trusted to police where America's most advanced chips end up.",
+        "stakes": "At stake is whether one department can both promote American technology sales abroad and enforce limits on where the most advanced chips go. Lawmakers, chipmakers and national security officials all depend on the answer.",
+        "here": "Lutnick now faces a Senate hearing on Nvidia chips in China, with Republican senators and some in the administration pressing him on enforcement.",
         "beginnings": [
           {
-            "object_id": "web-implementation-of-additional-export-cont-2022-1fkzit0",
-            "year": "2022",
-            "line": "In 2022, the Bureau of Industry and Security imposed new export controls on certain advanced computing semiconductor chips and on computer commodities containing them.",
+            "object_id": "2000-10-10-permanent-normal-trade-relations-with-china-signing-remarks",
+            "year": "2000",
+            "line": "President Clinton signed a law on Oct. 10, 2000, granting China permanent normal trade relations and ending the yearly congressional vote on its trade status.",
             "by": "model",
-            "ties_to": "advanced chips reached China"
-          },
-          {
-            "object_id": "web-framework-for-artificial-intelligence-di-2025-b1ho2f",
-            "year": "2025",
-            "line": "In 2025, the Bureau of Industry and Security issued an interim final rule titled Framework for Artificial Intelligence Diffusion and requested public comments.",
-            "by": "model",
-            "ties_to": "regional AI cloud providers"
-          },
-          {
-            "object_id": "2025-01-23-executive-order-14179-removing-barriers-to-american-leadership-in-artificial-in",
-            "year": "2025",
-            "line": "In 2025, President Donald Trump signed Executive Order 14179, which reversed the prior administration's 2023 AI policy order and shifted the federal approach.",
-            "by": "model",
-            "ties_to": "allies in the White House"
+            "ties_to": "Nvidia chips in China",
+            "flag": "milestone 2000 is not 1 sentence"
           },
           {
             "object_id": "custom-nvidia-corp-form-8-k-item-8-01-other-events-date-2025-f21cf8",
             "year": "2025",
-            "line": "Nvidia reported in an April 15, 2025, filing that the government said a license requirement addressed the risk that covered products might be used in a supercomputer.",
+            "line": "In an April 15, 2025, filing, Nvidia reported the government imposed a license requirement over a risk that covered products might reach a supercomputer.",
             "by": "model",
-            "ties_to": "federal export controls",
-            "flag": "milestone 2025 is 27 words, wants 12 to 25"
+            "ties_to": "the export rules Huang's chips"
           },
           {
-            "object_id": "web-nvidia-corp-form-10-q-fy2025-2025-1xd1rk8",
+            "object_id": "custom-letter-to-the-honorable-howard-lutnick-secretary-2025-60f505",
             "year": "2025",
-            "line": "In August 2025, the U.S. government granted licenses allowing Nvidia to ship certain H20 products to certain China-based customers, though no revenue had resulted.",
+            "line": "On Oct. 13, 2025, Sen. Tom Cotton wrote to Commerce Secretary Howard Lutnick, citing a news report on Megaspeed and asking Commerce about the company.",
             "by": "model",
-            "ties_to": "selling more chips"
+            "ties_to": "Commerce began investigating Megaspeed in 2024",
+            "flag": "milestone 2025 is not 1 sentence"
           }
         ],
         "case": [
           {
-            "object_id": "web-implementation-of-additional-export-cont-2022-1fkzit0",
-            "year": "2022",
-            "title": "Implementation of Additional Export Controls: Certain Advanced Computing and Semiconductor Manufacturing Items; Supercomputer and Semiconductor End Use; Entity List Modification",
-            "author": "Bureau of Industry and Security, U.S. Department of Commerce",
-            "source_url": "https://www.federalregister.gov/documents/2022/10/13/2022-21658/implementation-of-additional-export-controls-certain-advanced-computing-and-semiconductor",
-            "about": "This is a rule from the Bureau of Industry and Security at the U.S. Department of Commerce, issued in 2022. It imposed new export controls on certain advanced computing semiconductor chips and on computer commodities that contain such chips.",
-            "about_by": "model",
-            "kind": "web"
-          },
-          {
-            "object_id": "web-framework-for-artificial-intelligence-di-2025-b1ho2f",
-            "year": "2025",
-            "title": "Framework for Artificial Intelligence Diffusion; Interim Final Rule",
-            "author": "Bureau of Industry and Security, U.S. Department of Commerce",
-            "source_url": "https://www.govinfo.gov/content/pkg/FR-2025-01-15/html/2025-00636.htm",
-            "about": "This is an interim final rule from the Bureau of Industry and Security at the U.S. Department of Commerce, published in 2025 under the title Framework for Artificial Intelligence Diffusion. It was issued with a request for public comments.",
-            "about_by": "model",
-            "kind": "web"
-          },
-          {
-            "object_id": "2025-01-23-executive-order-14179-removing-barriers-to-american-leadership-in-artificial-in",
-            "year": "2025",
-            "title": "Executive Order 14179: Removing Barriers to American Leadership in Artificial Intelligence",
-            "author": "Donald J. Trump",
-            "source_url": "https://www.federalregister.gov/documents/2025/01/31/2025-02172/removing-barriers-to-american-leadership-in-artificial-intelligence",
-            "about": "This is an executive order signed by Donald J. Trump in 2025 and published in the Federal Register. It reverses the prior administration's 2023 order on AI policy. It marks a shift in the federal government's approach to regulating artificial intelligence in the United States.",
+            "object_id": "2000-10-10-permanent-normal-trade-relations-with-china-signing-remarks",
+            "year": "2000",
+            "title": "Permanent Normal Trade Relations with China, signing remarks",
+            "author": "William J. Clinton",
+            "source_url": "https://www.presidency.ucsb.edu/documents/remarks-signing-legislation-permanent-normal-trade-relations-with-china",
+            "about": "President Clinton gave these remarks on 10 October 2000 as he signed a law granting China permanent normal trade relations. The law ended the yearly congressional vote on China's trade status. The remarks are collected in the Public Papers of the Presidents.",
             "about_by": "library",
-            "kind": "category"
+            "kind": "matrix"
           },
           {
             "object_id": "custom-nvidia-corp-form-8-k-item-8-01-other-events-date-2025-f21cf8",
@@ -3214,40 +3284,20 @@
             "kind": "found"
           },
           {
-            "object_id": "web-nvidia-corp-form-10-q-fy2025-2025-1xd1rk8",
+            "object_id": "custom-letter-to-the-honorable-howard-lutnick-secretary-2025-60f505",
             "year": "2025",
-            "title": "NVIDIA CORP - Form 10-Q - FY2025",
-            "author": "NVIDIA Corporation",
-            "source_url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581025000209/nvda-20250727.htm",
-            "about": "This is a Form 10-Q quarterly report filed by Nvidia Corporation for fiscal 2025. It states that in August 2025 the U.S. government granted licenses for certain H20 shipments to certain China-based customers, with no revenue or shipments yet under them.",
-            "about_by": "model",
-            "kind": "web"
-          },
-          {
-            "object_id": "web-department-of-commerce-announces-resciss-2025-dxqah4",
-            "year": "2025",
-            "title": "Department of Commerce Announces Rescission of Biden-Era Artificial Intelligence Diffusion Rule, Strengthens Chip-Related Export Controls",
-            "author": "Bureau of Industry and Security, U.S. Department of Commerce",
-            "source_url": "https://www.bis.gov/press-release/department-commerce-announces-rescission-biden-era-artificial-intelligence-diffusion-rule-strengthens",
-            "about": "",
-            "about_by": "",
-            "kind": "web"
-          },
-          {
-            "object_id": "web-letter-to-president-donald-j-trump-on-ex-2025-1gy77nr",
-            "year": "2025",
-            "title": "Letter to President Donald J. Trump on export controls, Aug. 15, 2025",
-            "author": "Rep. Raja Krishnamoorthi, Ranking Member, House Select Committee on the CCP",
-            "source_url": "https://democrats-selectcommitteeontheccp.house.gov/sites/evo-subsites/democrats-selectcommitteeontheccp.house.gov/files/evo-media-document/2025.08.15-krishnamoorthi-letter-to-president-trump-export-controls_0.pdf",
-            "about": "",
-            "about_by": "",
-            "kind": "web"
+            "title": "Letter to the Honorable Howard Lutnick, Secretary, Department of Commerce",
+            "author": "Sen. Tom Cotton",
+            "source_url": "https://www.cotton.senate.gov/imo/media/doc/101325lutnickletter.pdf",
+            "about": "This is a letter dated October 13, 2025, from a Republican senator to the Commerce Secretary. It cites a news report on Megaspeed, describes it as a spin-off of a Chinese government-owned cloud company, and asks Commerce to look into its ownership and ties to U.S. chip companies.",
+            "about_by": "library",
+            "kind": "found"
           }
         ],
         "starts": {
           "year": "2022",
-          "line": "In 2022, the Bureau of Industry and Security imposed new export controls on certain advanced computing semiconductor chips and on computer commodities containing them.",
-          "object_id": "web-implementation-of-additional-export-cont-2022-1fkzit0",
+          "line": "In 2022, the question of whether Commerce could both promote chip sales abroad and police their destination became a live dispute.",
+          "object_id": null,
           "by": "agreed"
         },
         "thin": null,
@@ -3257,63 +3307,422 @@
         "built_from": "proposal",
         "agreed": {
           "category": "Chip Export Controls",
-          "contest": "Whether the United States should keep its most advanced chips from China through government licenses on each foreign sale, or by letting the companies that build them sell widely and track where every system goes.",
+          "contest": "Whether the Commerce Department that promotes American technology sales abroad can also be trusted to police where America's most advanced chips end up.",
           "starts": "2022",
           "beginnings": [
-            "web-implementation-of-additional-export-cont-2022-1fkzit0",
-            "web-framework-for-artificial-intelligence-di-2025-b1ho2f",
-            "2025-01-23-executive-order-14179-removing-barriers-to-american-leadership-in-artificial-in",
+            "2000-10-10-permanent-normal-trade-relations-with-china-signing-remarks",
             "custom-nvidia-corp-form-8-k-item-8-01-other-events-date-2025-f21cf8",
-            "web-nvidia-corp-form-10-q-fy2025-2025-1xd1rk8"
+            "custom-letter-to-the-honorable-howard-lutnick-secretary-2025-60f505"
           ],
           "objects": [
-            "web-implementation-of-additional-export-cont-2022-1fkzit0",
-            "web-framework-for-artificial-intelligence-di-2025-b1ho2f",
-            "2025-01-23-executive-order-14179-removing-barriers-to-american-leadership-in-artificial-in",
+            "2000-10-10-permanent-normal-trade-relations-with-china-signing-remarks",
             "custom-nvidia-corp-form-8-k-item-8-01-other-events-date-2025-f21cf8",
-            "web-nvidia-corp-form-10-q-fy2025-2025-1xd1rk8",
-            "web-department-of-commerce-announces-resciss-2025-dxqah4",
-            "web-letter-to-president-donald-j-trump-on-ex-2025-1gy77nr"
+            "custom-letter-to-the-honorable-howard-lutnick-secretary-2025-60f505"
           ]
         },
         "modified": {}
       },
-      "story_permalink": "https://ntknews.org/digest/2026-12-10/nvidias-ceo-has-testified-three-times-in-10-days-congress-st/"
+      "story_permalink": "https://ntknews.org/digest/2026-12-16/nvidia-lost-half-its-market-value-in-two-months-now-the-man/"
     },
     {
-      "story_id": "4f4de3e2a89c6382",
-      "headline": "Putin Claimed 8,100 Square Kilometers of Gains in Ukraine This Year. Independent Analysts Count Under 600.",
+      "story_id": "967c508a1c3df124",
+      "headline": "The Supreme Court Took Up Trump's Bid to Erase an $83.3 Million Verdict. It Skipped the Appeal He Filed Himself.",
+      "row": "p-presidential-immunity",
+      "line": "Now the Supreme Court has agreed to hear the Justice Department's petition on the Carroll verdict, with arguments expected early next year and a ruling by June.",
+      "subgenre": null,
+      "confidence": 1,
+      "source": "editor",
+      "needs_review": false,
+      "provisional": true,
+      "composed": {
+        "row": "Presidential Immunity",
+        "title": "Who Answers for a President's Denials",
+        "contest": "Whether a president's public denials of a private accuser's charge belong to the office, so the United States answers for them, or belong to the man, so he answers for them himself.",
+        "stakes": "At stake is whether E. Jean Carroll's $83.3 million verdict stands against Trump personally or the case is dismissed because the United States replaces him as defendant. The outcome shapes what presidents can be sued for when they answer questions from the press.",
+        "here": "Now the Supreme Court has agreed to hear the Justice Department's petition on the Carroll verdict, with arguments expected early next year and a ruling by June.",
+        "beginnings": [
+          {
+            "object_id": "arena-8618392",
+            "year": "2020",
+            "line": "In 2020, the Justice Department moved to provide Trump a defense in E. Jean Carroll's suit, as reported by Bloomberg.",
+            "by": "model",
+            "ties_to": "Justice Department backed his Westfall claim"
+          },
+          {
+            "object_id": "2024-07-01-trump-v-united-states",
+            "year": "2024",
+            "line": "On July 1, 2024, the Supreme Court decided Trump v. United States, which concerned whether a former president is immune from criminal prosecution.",
+            "by": "model",
+            "ties_to": "court's 2024 immunity ruling"
+          }
+        ],
+        "case": [
+          {
+            "object_id": "arena-8618392",
+            "year": "2020",
+            "title": "U.S. Seeks to Provide Trump Defense in E. Jean Carroll Suit",
+            "author": "bloomberg.com",
+            "source_url": "https://www.bloomberg.com/news/articles/2020-09-08/doj-seeks-to-take-over-trump-defense-in-e-jean-carroll-lawsuit",
+            "about": "This is a Bloomberg news report from 2020. It covers the Justice Department's move to provide Trump a defense in E. Jean Carroll's suit.",
+            "about_by": "model",
+            "kind": "library",
+            "paywall": true
+          },
+          {
+            "object_id": "2024-07-01-trump-v-united-states",
+            "year": "2024",
+            "title": "Trump v. United States",
+            "author": "SCOTUS",
+            "source_url": "https://www.oyez.org/cases/2023/23-939",
+            "about": "Trump v. United States is a case decided by the Supreme Court on 1 July 2024. It concerned whether a former president is immune from criminal prosecution. The case involved Donald Trump.",
+            "about_by": "library",
+            "kind": "matrix"
+          }
+        ],
+        "starts": {
+          "year": "2020",
+          "line": "In 2020, the Justice Department moved to provide Trump a defense in E. Jean Carroll's suit, as reported by Bloomberg.",
+          "object_id": "arena-8618392",
+          "by": "agreed"
+        },
+        "thin": "The library holds none of the primary documents of this history: not the 1988 Westfall Act or the ruling that prompted it, not the earlier presidential immunity cases, and not the Carroll filings or Justice Department letters.",
+        "left_out": [],
+        "why": "",
+        "v": 2,
+        "built_from": "proposal",
+        "agreed": {
+          "category": "Presidential Immunity",
+          "contest": "Whether a president's public denials of a private accuser's charge belong to the office, so the United States answers for them, or belong to the man, so he answers for them himself.",
+          "starts": "2020",
+          "beginnings": [
+            "arena-8618392",
+            "2024-07-01-trump-v-united-states"
+          ],
+          "objects": [
+            "arena-8618392",
+            "2024-07-01-trump-v-united-states"
+          ]
+        },
+        "modified": {}
+      },
+      "story_permalink": "https://ntknews.org/digest/2026-12-16/the-supreme-court-took-up-trumps-bid-to-erase-an-833-million/"
+    },
+    {
+      "story_id": "90e7d4ee3a8a0020",
+      "headline": "Four States Sued OpenAI, Anthropic, Meta, Google and SpaceX Over \"Abnormally Dangerous Activity.\" The Legal Category Is the One Used for Explosives and Wild Animals.",
+      "row": "p-frontier-ai-oversight",
+      "line": "Four states have now sued OpenAI, Anthropic, Google, Meta, SpaceX and four Chinese firms in federal court in Rhode Island, asking a judge to halt high-risk models.",
+      "subgenre": null,
+      "confidence": 1,
+      "source": "editor",
+      "needs_review": false,
+      "provisional": true,
+      "composed": {
+        "row": "Frontier AI Oversight",
+        "title": "States Test Old Liability Law",
+        "contest": "Whether states may use old liability law to make judges halt frontier AI before any harm arrives, or whether the question of how much risk the country accepts from a new technology belongs to Congress.",
+        "stakes": "Four states are asking a federal judge to halt frontier AI models using nuisance, negligence and abnormally dangerous activity law. The outcome decides whether companies or the public carry the cost of a catastrophe, and whether judges or Congress set the level of risk the country accepts.",
+        "here": "Four states have now sued OpenAI, Anthropic, Google, Meta, SpaceX and four Chinese firms in federal court in Rhode Island, asking a judge to halt high-risk models.",
+        "beginnings": [
+          {
+            "object_id": "1787-09-17-the-constitution-of-the-united-states",
+            "year": "1787",
+            "line": "The Constitution of the United States was signed in 1787, and it set up a government that divides power among Congress, the courts and the states.",
+            "by": "model",
+            "ties_to": "Rather than wait for Congress",
+            "flag": "milestone 1787 is 26 words, wants 12 to 25"
+          },
+          {
+            "object_id": "arena-4821727",
+            "year": "2019",
+            "line": "In 2019, Reason published a piece arguing that Republicans and Democrats both targeted Section 230, the law shielding internet platforms from liability, for repeal.",
+            "by": "model",
+            "ties_to": "bipartisan group of attorneys general"
+          },
+          {
+            "object_id": "2024-06-13-regulation-eu-2024-1689-the-ai-act",
+            "year": "2024",
+            "line": "In 2024, the European Parliament and Council adopted Regulation (EU) 2024/1689, which sets risk-based rules for developing and using AI systems across the European Union.",
+            "by": "model",
+            "ties_to": "release of high-risk models"
+          }
+        ],
+        "case": [
+          {
+            "object_id": "1787-09-17-the-constitution-of-the-united-states",
+            "year": "1787",
+            "title": "The Constitution of the United States",
+            "author": "",
+            "source_url": "https://www.archives.gov/founding-docs/constitution-transcript",
+            "about": "The Constitution of the United States is the founding charter of the American federal government. It was drafted in 1787 and sets out the powers of Congress, the executive and the courts. It also fixes the relationship between the federal government and the states.",
+            "about_by": "model",
+            "kind": "matrix"
+          },
+          {
+            "object_id": "arena-4821727",
+            "year": "2019",
+            "title": "Section 230 Is the Internet's First Amendment. Now Both Republicans and Democrats Want To Take It Away.",
+            "author": "reason.com",
+            "source_url": "https://reason.com/2019/07/29/section-230-is-the-internets-first-amendment-now-both-republicans-and-democrats-want-to-take-it-away/",
+            "about": "This is an opinion and analysis article published by Reason in 2019. It examines Section 230, the federal provision that protects internet platforms from liability for user content. It reports that Republicans and Democrats both wanted to strip the law away.",
+            "about_by": "model",
+            "kind": "library"
+          },
+          {
+            "object_id": "arena-8698256",
+            "year": "2020",
+            "title": "Section 230 Is a Government License to Build Rage Machines",
+            "author": "wired.com",
+            "source_url": "https://www.wired.com/story/opinion-section-230-is-a-government-license-to-build-rage-machines/",
+            "about": "This is an opinion article on Section 230, published in 2020. It argues that the law works as a government license to build rage machines. The piece joins a broader debate over whether platform liability protections should be rolled back.",
+            "about_by": "model",
+            "kind": "library",
+            "paywall": true
+          },
+          {
+            "object_id": "2024-06-13-regulation-eu-2024-1689-the-ai-act",
+            "year": "2024",
+            "title": "Regulation (EU) 2024/1689 (the AI Act)",
+            "author": "European Parliament and Council",
+            "source_url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj",
+            "about": "This is a regulation adopted by the European Parliament and Council in 2024. It sets rules for the development and use of artificial intelligence systems across the European Union, including requirements based on risk level. It is described as the first comprehensive law on AI now in force in Europe.",
+            "about_by": "library",
+            "kind": "category"
+          }
+        ],
+        "starts": {
+          "year": "2024",
+          "line": "In 2024, the European Parliament and Council adopted Regulation (EU) 2024/1689, which sets risk-based rules for developing and using AI systems across the European Union.",
+          "object_id": "2024-06-13-regulation-eu-2024-1689-the-ai-act",
+          "by": "agreed"
+        },
+        "thin": null,
+        "left_out": [],
+        "why": "",
+        "v": 2,
+        "built_from": "proposal",
+        "agreed": {
+          "category": "Frontier AI Oversight",
+          "contest": "Whether states may use old liability law to make judges halt frontier AI before any harm arrives, or whether the question of how much risk the country accepts from a new technology belongs to Congress.",
+          "starts": "2024",
+          "beginnings": [
+            "1787-09-17-the-constitution-of-the-united-states",
+            "arena-4821727",
+            "2024-06-13-regulation-eu-2024-1689-the-ai-act"
+          ],
+          "objects": [
+            "1787-09-17-the-constitution-of-the-united-states",
+            "arena-4821727",
+            "2024-06-13-regulation-eu-2024-1689-the-ai-act",
+            "arena-8698256"
+          ]
+        },
+        "modified": {}
+      },
+      "story_permalink": "https://ntknews.org/digest/2026-12-16/four-states-sued-openai-anthropic-meta-google-and-spacex-ove/"
+    },
+    {
+      "story_id": "b74f605762e68025",
+      "headline": "Minnesota Charged a Border Patrol Agent With Murder in Alex Pretti's Killing. It Took 46 Weeks, and Prosecutors Say the Feds Held Back Evidence on the Second Shooter.",
+      "row": "p-states-versus-federal-agents",
+      "line": "Minnesota has charged Border Patrol officer Jesus Ochoa with second-degree murder in Alex Pretti's killing, but a second officer remains uncharged because federal authorities withheld evidence.",
+      "subgenre": null,
+      "confidence": 1,
+      "source": "editor",
+      "needs_review": false,
+      "provisional": true,
+      "composed": {
+        "row": "States Versus Federal Agents",
+        "title": "State Prosecutions of Federal Agents",
+        "contest": "Whether a state may try a federal immigration agent for a killing on duty, and whether Washington must give state prosecutors the evidence they need to do it.",
+        "stakes": "Minnesota prosecutors, the federal agents they investigate, and the family of a man killed on duty all depend on who controls the evidence. If Washington withholds it, a state can charge only the suspects it can document, and federal agents may face uneven accountability.",
+        "here": "Minnesota has charged Border Patrol officer Jesus Ochoa with second-degree murder in Alex Pretti's killing, but a second officer remains uncharged because federal authorities withheld evidence.",
+        "beginnings": [
+          {
+            "object_id": "1986-11-06-immigration-reform-and-control-act-signing-statement",
+            "year": "1986",
+            "line": "On Nov. 6, 1986, President Ronald Reagan signed the Immigration Reform and Control Act, calling it the most comprehensive reform of immigration laws since 1952.",
+            "by": "model",
+            "ties_to": "a Border Patrol Agent",
+            "flag": "milestone 1986 is not 1 sentence"
+          },
+          {
+            "object_id": "1996-09-30-illegal-immigration-reform-and-immigrant-responsibility-act",
+            "year": "1996",
+            "line": "Congress passed the Illegal Immigration Reform and Immigrant Responsibility Act in 1996, a federal law that changed how the United States handled illegal immigration.",
+            "by": "model",
+            "ties_to": "immigration enforcement"
+          },
+          {
+            "object_id": "arena-8041828",
+            "year": "2018",
+            "line": "In 2018, newrepublic.com published a piece titled \"Dismantle the Department of Homeland Security,\" arguing against the department's continued existence.",
+            "by": "model",
+            "ties_to": "Democratic fight over immigration enforcement"
+          }
+        ],
+        "case": [
+          {
+            "object_id": "1986-11-06-immigration-reform-and-control-act-signing-statement",
+            "year": "1986",
+            "title": "Immigration Reform and Control Act, signing statement",
+            "author": "Ronald Reagan",
+            "source_url": "https://www.presidency.ucsb.edu/documents/statement-signing-the-immigration-reform-and-control-act-1986",
+            "about": "On November 6, 1986, President Ronald Reagan signed the Immigration Reform and Control Act and issued a statement about it. He called it the most comprehensive reform of immigration laws since 1952. He said the act had three parts: penalties for employers, more enforcement, and legalization for some people already in the country.",
+            "about_by": "library",
+            "kind": "matrix"
+          },
+          {
+            "object_id": "1996-09-30-illegal-immigration-reform-and-immigrant-responsibility-act",
+            "year": "1996",
+            "title": "Illegal Immigration Reform and Immigrant Responsibility Act",
+            "author": "U.S. Congress",
+            "source_url": "https://www.govinfo.gov/link/plaw/104/public/208?link-type=pdf",
+            "about": "This is the Illegal Immigration Reform and Immigrant Responsibility Act, a federal law passed by the U.S. Congress and dated Sept. 30, 1996. It addressed illegal immigration and the responsibilities of immigrants.",
+            "about_by": "model",
+            "kind": "matrix"
+          },
+          {
+            "object_id": "arena-8041828",
+            "year": "2018",
+            "title": "Dismantle the Department of Homeland Security",
+            "author": "newrepublic.com",
+            "source_url": "https://newrepublic.com/article/147099/dismantle-department-homeland-security",
+            "about": "This is an opinion piece titled \"Dismantle the Department of Homeland Security,\" published by newrepublic.com in 2018. It argues that the department should be dismantled.",
+            "about_by": "model",
+            "kind": "library",
+            "paywall": true
+          },
+          {
+            "object_id": "arena-4548547",
+            "year": "2019",
+            "title": "Inside the Secret Border Patrol Facebook Group Where Agents Joke About Migrant Deaths and Post Sexist Memes",
+            "author": "propublica.org",
+            "source_url": "https://www.propublica.org/article/secret-border-patrol-facebook-group-agents-joke-about-migrant-deaths-post-sexist-memes",
+            "about": "This is an investigative article published in 2019, titled \"Inside the Secret Border Patrol Facebook Group Where Agents Joke About Migrant Deaths and Post Sexis...\" It reports on a private Facebook group used by Border Patrol agents.",
+            "about_by": "model",
+            "kind": "library"
+          }
+        ],
+        "starts": {
+          "year": "1996",
+          "line": "Congress passed the Illegal Immigration Reform and Immigrant Responsibility Act in 1996, a federal law that changed how the United States handled illegal immigration.",
+          "object_id": "1996-09-30-illegal-immigration-reform-and-immigrant-responsibility-act",
+          "by": "agreed"
+        },
+        "thin": null,
+        "left_out": [],
+        "why": "",
+        "v": 2,
+        "built_from": "proposal",
+        "agreed": {
+          "category": "States Versus Federal Agents",
+          "contest": "Whether a state may try a federal immigration agent for a killing on duty, and whether Washington must give state prosecutors the evidence they need to do it.",
+          "starts": "1996",
+          "beginnings": [
+            "1986-11-06-immigration-reform-and-control-act-signing-statement",
+            "1996-09-30-illegal-immigration-reform-and-immigrant-responsibility-act",
+            "arena-8041828"
+          ],
+          "objects": [
+            "1986-11-06-immigration-reform-and-control-act-signing-statement",
+            "1996-09-30-illegal-immigration-reform-and-immigrant-responsibility-act",
+            "arena-8041828",
+            "arena-4548547"
+          ]
+        },
+        "modified": {}
+      },
+      "story_permalink": "https://ntknews.org/digest/2026-12-16/minnesota-charged-a-border-patrol-agent-with-murder-in-alex/"
+    },
+    {
+      "story_id": "8389ffb407fcafe1",
+      "headline": "LA's New Mayor Promised to Move People Indoors for $29,000 a Household. The Federal Housing Chief Says She's Taking Credit for Someone Else's Cleanup.",
+      "row": "p-homelessness-policy",
+      "line": "On her second day as mayor, Nithya Raman proposed a city Department of Homelessness Response, and HUD's chief said she was taking credit for a cleanup already underway.",
+      "subgenre": null,
+      "confidence": 1,
+      "source": "editor",
+      "needs_review": false,
+      "provisional": true,
+      "composed": {
+        "row": "Homelessness Policy",
+        "title": "Who Runs LA's Homelessness Money",
+        "contest": "Whether Los Angeles homelessness money is better run by a city department answerable to one elected mayor, or by a shared regional agency built because the problem crosses city, county and federal lines.",
+        "stakes": "Los Angeles spends more than $900 million a year on homelessness, and who controls it decides who answers for results: one elected mayor or a regional body shared across jurisdictions. Roughly $300 million flows through LAHSA, and its 387 employees and the people it serves wait on the outcome.",
+        "here": "On her second day as mayor, Nithya Raman proposed a city Department of Homelessness Response, and HUD's chief said she was taking credit for a cleanup already underway.",
+        "beginnings": [],
+        "case": [],
+        "starts": {
+          "year": "2024",
+          "line": "In 2024, no beginning in the agreed record falls in this year, and the dispute over who controls the money was still ahead.",
+          "object_id": null,
+          "by": "agreed"
+        },
+        "thin": "The library holds nothing on Los Angeles homelessness, LAHSA, federal homelessness law or rental subsidies, so every beginning waits on a search. New York's 1993 creation of a standalone Department of Homeless Services is a possible analogous moment once a document is found.",
+        "left_out": [],
+        "why": "",
+        "v": 2,
+        "built_from": "proposal",
+        "agreed": {
+          "category": "Homelessness Policy",
+          "contest": "Whether Los Angeles homelessness money is better run by a city department answerable to one elected mayor, or by a shared regional agency built because the problem crosses city, county and federal lines.",
+          "starts": "2024",
+          "beginnings": [],
+          "objects": []
+        },
+        "modified": {}
+      },
+      "story_permalink": "https://ntknews.org/digest/2026-12-16/las-new-mayor-promised-to-move-people-indoors-for-29000-a-ho/"
+    },
+    {
+      "story_id": "7073558b3323d1ae",
+      "headline": "Sony Passed on a Zelenskyy Biopic Over Money Worries. Sebastian Stan Just Signed On Anyway.",
       "row": "ukraine-russia",
-      "line": "Putin used a nearly four hour call-in broadcast to claim battlefield gains analysts say are far smaller, and to promise more force in Kaliningrad.",
+      "line": "Today Sebastian Stan has signed on to play Zelenskyy after Sony passed on the film, in the same week Trump left Zelenskyy off the G20 guest list.",
       "subgenre": null,
       "confidence": 1,
       "source": "editor",
       "needs_review": false,
       "composed": {
         "row": "Ukraine–Russia",
-        "title": "Russia's War Narrative",
-        "contest": "Whether Russia is winning its war in Ukraine and can press NATO's eastern edge from strength, as Putin tells his country, or is paying more on the front and at home than its claims admit.",
-        "stakes": "Whether Russia is winning in Ukraine, as Putin tells his people, or paying more at the front and at home than its claims admit shapes how Kyiv, NATO and Russian families judge the war. Poland and Lithuania face a buildup near their borders justified by that story.",
-        "here": "Putin used a nearly four hour call-in broadcast to claim battlefield gains analysts say are far smaller, and to promise more force in Kaliningrad.",
+        "title": "Western Support for Ukraine",
+        "contest": "Whether Russia's war on Ukraine is still a cause the West will back with money and a seat at the table, or one its studios and its governments now judge it is time to move past.",
+        "stakes": "Ukraine's backers in Washington and Hollywood are weighing whether the war still deserves money, attention and a place at the table. Zelenskyy's government needs that support to continue, while studios and governments count the cost of staying engaged.",
+        "here": "Today Sebastian Stan has signed on to play Zelenskyy after Sony passed on the film, in the same week Trump left Zelenskyy off the G20 guest list.",
         "beginnings": [
+          {
+            "object_id": "1997-05-27-founding-act-on-mutual-relations-cooperation-and-security-between-nato-and-the-",
+            "year": "1997",
+            "line": "NATO and Russia signed the Founding Act in Paris in May 1997, creating a joint council to consult on European security.",
+            "by": "model",
+            "ties_to": "Vladimir Putin was invited"
+          },
           {
             "object_id": "2014-03-18-address-by-president-of-the-russian-federation-crimea",
             "year": "2014",
-            "line": "In March 2014, Putin told Russia's Federal Assembly that Crimea had always been part of Russia, two days after a disputed referendum.",
+            "line": "Putin addressed both houses of the Federal Assembly in March 2014, two days after a Crimea referendum that most of the world rejected.",
             "by": "model",
-            "ties_to": "Russia will win in Ukraine"
+            "ties_to": "who the aggressor really is"
+          },
+          {
+            "object_id": "2022-02-24-address-by-the-president-of-the-russian-federation",
+            "year": "2022",
+            "line": "Putin announced what he called a special military operation in a televised address in February 2022, naming demilitarisation and denazification as aims.",
+            "by": "model",
+            "ties_to": "early days of the Russian invasion"
           }
         ],
         "case": [
           {
-            "object_id": "1989-the-end-of-history",
-            "year": "1989",
-            "title": "The End of History?",
-            "author": "Francis Fukuyama",
-            "source_url": "https://pages.ucsd.edu/~bslantchev/courses/pdf/Fukuyama%20-%20End%20of%20History.pdf",
-            "about": "\"The End of History?\" is an essay published in 1989. It argued that liberal democracy had emerged as the endpoint of humanity's ideological evolution, an idea that shaped debate over the post-Cold War order.",
-            "about_by": "model",
-            "kind": "matrix"
+            "object_id": "1997-05-27-founding-act-on-mutual-relations-cooperation-and-security-between-nato-and-the-",
+            "year": "1997",
+            "title": "Founding Act on Mutual Relations, Cooperation and Security between NATO and the Russian Federation",
+            "author": "NATO and Russia",
+            "source_url": "https://www.nato.int/cps/en/natohq/official_texts_25468.htm",
+            "about": "Signed in Paris in May 1997, the Founding Act set up a joint council for NATO and Russia to consult on security in Europe. It came as NATO prepared to admit former Warsaw Pact members. Russia later cited NATO's growth as a breach of the understanding behind it.",
+            "about_by": "library",
+            "kind": "candidate"
           },
           {
             "object_id": "2014-03-18-address-by-president-of-the-russian-federation-crimea",
@@ -3324,244 +3733,48 @@
             "about": "Putin spoke to both houses of the Federal Assembly in March 2014, two days after a referendum in Crimea that Ukraine and most of the world rejected as illegal. He argued that Crimea had always been part of Russia. The annexation began the war in eastern Ukraine that came before the full invasion.",
             "about_by": "library",
             "kind": "candidate"
+          },
+          {
+            "object_id": "2022-02-24-address-by-the-president-of-the-russian-federation",
+            "year": "2022",
+            "title": "Address by the President of the Russian Federation",
+            "author": "Vladimir Putin",
+            "source_url": "http://en.kremlin.ru/events/president/transcripts/67843",
+            "about": "Putin announced what he called a special military operation in a televised address early on the morning of the invasion in February 2022. He said its aims were the demilitarisation and denazification of Ukraine. The address is the declaration that began the war this page counts from.",
+            "about_by": "library",
+            "kind": "candidate"
           }
         ],
         "starts": {
-          "year": "2014",
-          "line": "In March 2014, Putin told Russia's Federal Assembly that Crimea had always been part of Russia, two days after a disputed referendum.",
-          "object_id": "2014-03-18-address-by-president-of-the-russian-federation-crimea",
+          "year": "1997",
+          "line": "NATO and Russia signed the Founding Act in Paris in May 1997, creating a joint council to consult on European security.",
+          "object_id": "1997-05-27-founding-act-on-mutual-relations-cooperation-and-security-between-nato-and-the-",
           "by": "agreed"
         },
-        "thin": "The library holds Putin's 2014 Crimea address and Fukuyama's 1989 essay but has no document for Kaliningrad's 1945 transfer, the 1994 Budapest Memorandum, NATO's enlargement to Poland and Lithuania, or Russia's 2022 invasion, annexations and mobilization.",
+        "thin": null,
         "left_out": [],
         "why": "",
         "v": 2,
         "built_from": "proposal",
         "agreed": {
           "category": "Ukraine–Russia",
-          "contest": "Whether Russia is winning its war in Ukraine and can press NATO's eastern edge from strength, as Putin tells his country, or is paying more on the front and at home than its claims admit.",
-          "starts": "2014",
+          "contest": "Whether Russia's war on Ukraine is still a cause the West will back with money and a seat at the table, or one its studios and its governments now judge it is time to move past.",
+          "starts": "1997",
           "beginnings": [
-            "2014-03-18-address-by-president-of-the-russian-federation-crimea"
-          ],
-          "objects": [
+            "1997-05-27-founding-act-on-mutual-relations-cooperation-and-security-between-nato-and-the-",
             "2014-03-18-address-by-president-of-the-russian-federation-crimea",
-            "1989-the-end-of-history"
-          ]
-        },
-        "modified": {}
-      },
-      "story_permalink": "https://ntknews.org/digest/2026-12-10/putin-claimed-8100-square-kilometers-of-gains-in-ukraine-thi/"
-    },
-    {
-      "story_id": "98f0a51c0a0bf187",
-      "headline": "Time Named Dario Amodei Person of the Year. Anthropic Went Public at $1.5 Trillion, and Music Publishers Say It Was Built on Piracy.",
-      "row": "p-ai-and-copyright",
-      "line": "Time named Dario Amodei Person of the Year as Anthropic went public at $1.5 trillion, while music publishers allege its business was built on piracy.",
-      "subgenre": null,
-      "confidence": 1,
-      "source": "editor",
-      "needs_review": false,
-      "provisional": true,
-      "composed": {
-        "row": "AI and Copyright",
-        "title": "Training AI on Copyrighted Works",
-        "contest": "Whether building an AI model from copyrighted books and songs taken without permission is a new use the law should allow, or a taking that owes the people who wrote them.",
-        "stakes": "Authors, composers and music publishers say their work was copied without permission or payment to build commercial AI models. AI companies say learning from existing works is a new use the law should allow, and the answer will shape who profits from AI.",
-        "here": "Time named Dario Amodei Person of the Year as Anthropic went public at $1.5 trillion, while music publishers allege its business was built on piracy.",
-        "beginnings": [],
-        "case": [],
-        "starts": {
-          "year": "2025",
-          "line": "In 2025 the dispute over training AI on copyrighted books and songs was still unsettled, with lawsuits pending and no court ruling against Amodei.",
-          "object_id": null,
-          "by": "agreed"
-        },
-        "thin": "The library holds nothing on copyright, fair use, file sharing or AI training, so every beginning below still needs its court, Copyright Office or statute document found.",
-        "left_out": [],
-        "why": "",
-        "v": 2,
-        "built_from": "proposal",
-        "agreed": {
-          "category": "AI and Copyright",
-          "contest": "Whether building an AI model from copyrighted books and songs taken without permission is a new use the law should allow, or a taking that owes the people who wrote them.",
-          "starts": "2025",
-          "beginnings": [],
-          "objects": []
-        },
-        "modified": {}
-      },
-      "story_permalink": "https://ntknews.org/digest/2026-12-10/time-named-dario-amodei-person-of-the-year-anthropic-went-pu/"
-    },
-    {
-      "story_id": "51c0c4bc806b16e7",
-      "headline": "Israel's Knesset Voted 58 to 50 to Replace Netanyahu, Short of the 61 Seats a Majority Needs. Eisenkot Governs Anyway.",
-      "row": "p-israel-s-coalition-politics",
-      "line": "On Thursday, the Knesset voted 58 to 50, with 11 abstentions, to seat Gadi Eisenkot as prime minister, replacing Benjamin Netanyahu without a 61 seat majority.",
-      "subgenre": null,
-      "confidence": 1,
-      "source": "editor",
-      "needs_review": false,
-      "provisional": true,
-      "composed": {
-        "row": "Israel's Coalition Politics",
-        "title": "Governing Without 61 Seats",
-        "contest": "Whether a government that wins the Knesset by outnumbering its opponents, without holding 61 of 120 seats, has the mandate to govern a country at war, or whether that rule is the bargain that lets a divided parliament produce any government at all.",
-        "stakes": "Israelis, Netanyahu's opposition and the ultra-Orthodox parties whose votes decided the outcome all have something at stake. If a plurality of yes votes confers a mandate, a divided Knesset can still produce a government during a war, but if it does not, the country is left without any government at all.",
-        "here": "On Thursday, the Knesset voted 58 to 50, with 11 abstentions, to seat Gadi Eisenkot as prime minister, replacing Benjamin Netanyahu without a 61 seat majority.",
-        "beginnings": [
-          {
-            "object_id": "arena-4122154",
-            "year": "2019",
-            "line": "The New York Times reported in 2019 that Israel's ultra-Orthodox parties had embraced technology and emerged stronger, a change in power for the bloc.",
-            "by": "model",
-            "ties_to": "ultra-Orthodox United Torah Judaism party"
-          }
-        ],
-        "case": [
-          {
-            "object_id": "arena-4122154",
-            "year": "2019",
-            "title": "Israel's ultra-Orthodox Parties Embrace Technology and Emerge Stronger",
-            "author": "nytimes.com",
-            "source_url": "https://www.nytimes.com/2019/04/20/world/middleeast/israel-ultra-orthodox-technology.html",
-            "about": "This is a 2019 article from The New York Times, available at nytimes.com. It examines how Israel's ultra-Orthodox parties embraced technology and came out stronger as a political force.",
-            "about_by": "model",
-            "kind": "library",
-            "paywall": true
-          }
-        ],
-        "starts": {
-          "year": "2024",
-          "line": "In 2024, Israel was at war on several fronts, and the question of who could govern it while fighting became tied to the arithmetic of a deeply divided Knesset.",
-          "object_id": null,
-          "by": "agreed"
-        },
-        "thin": "The library holds no Israeli primary documents: no Basic Law text, no Knesset vote records, no High Court draft rulings and no coalition agreements, so only one beginning has a document and the rest wait under missing.",
-        "left_out": [],
-        "why": "",
-        "v": 2,
-        "built_from": "proposal",
-        "agreed": {
-          "category": "Israel's Coalition Politics",
-          "contest": "Whether a government that wins the Knesset by outnumbering its opponents, without holding 61 of 120 seats, has the mandate to govern a country at war, or whether that rule is the bargain that lets a divided parliament produce any government at all.",
-          "starts": "2024",
-          "beginnings": [
-            "arena-4122154"
+            "2022-02-24-address-by-the-president-of-the-russian-federation"
           ],
           "objects": [
-            "arena-4122154"
+            "1997-05-27-founding-act-on-mutual-relations-cooperation-and-security-between-nato-and-the-",
+            "2014-03-18-address-by-president-of-the-russian-federation-crimea",
+            "2022-02-24-address-by-the-president-of-the-russian-federation"
           ]
         },
         "modified": {}
       },
-      "story_permalink": "https://ntknews.org/digest/2026-12-10/israels-knesset-voted-58-to-50-to-replace-netanyahu-short-of/"
-    },
-    {
-      "story_id": "dcb4d478e44f4aca",
-      "headline": "A GoFundMe for a Brooklyn Chef Passed $10 Million, the Biggest of 2026. The 13-Year-Old Charged With His Murder Faces 18 Months.",
-      "row": "p-juvenile-justice",
-      "line": "After Jacky Liang's death, a 13-year-old faces a maximum of 18 months in family court, and Trump signed an order urging states to try minors as adults.",
-      "subgenre": null,
-      "confidence": 1,
-      "source": "editor",
-      "needs_review": false,
-      "provisional": true,
-      "composed": {
-        "row": "Juvenile Justice",
-        "title": "Children and Criminal Responsibility",
-        "contest": "Whether the law should treat a child who kills as a child whose age limits blame and whose character can still change, or as an offender whose act and danger to others should set the sentence.",
-        "stakes": "At stake is whether a child who kills is judged by age and capacity for change or by the act and the danger posed. The answer decides how long a teenager is confined, which court hears the case, and how states weigh public safety.",
-        "here": "After Jacky Liang's death, a 13-year-old faces a maximum of 18 months in family court, and Trump signed an order urging states to try minors as adults.",
-        "beginnings": [],
-        "case": [],
-        "starts": {
-          "year": "1899",
-          "line": "In 1899, Illinois created the first juvenile court in the United States, giving children their own system of justice.",
-          "object_id": null,
-          "by": "agreed"
-        },
-        "thin": "The library has nothing on juvenile courts, the age of criminal responsibility, the Supreme Court's juvenile sentencing cases or New York's own juvenile laws, so no beginning can be defended yet.",
-        "left_out": [],
-        "why": "",
-        "v": 2,
-        "built_from": "proposal",
-        "agreed": {
-          "category": "Juvenile Justice",
-          "contest": "Whether the law should treat a child who kills as a child whose age limits blame and whose character can still change, or as an offender whose act and danger to others should set the sentence.",
-          "starts": "1899",
-          "beginnings": [],
-          "objects": []
-        },
-        "modified": {}
-      },
-      "story_permalink": "https://ntknews.org/digest/2026-12-10/a-gofundme-for-a-brooklyn-chef-passed-10-million-the-biggest/"
-    },
-    {
-      "story_id": "2ea9a5cd311700aa",
-      "headline": "Canada Has Been Running a Secret Foreign Spy Service for Months, Code-Named Arcturus. It Is the Last G7 Country to Build One.",
-      "row": "p-allied-intelligence-sharing",
-      "line": "Prime Minister Mark Carney has now revealed Arcturus, a foreign spy service built in secret as U.S. ties strain and tariff talks near.",
-      "subgenre": null,
-      "confidence": 1,
-      "source": "editor",
-      "needs_review": false,
-      "provisional": true,
-      "composed": {
-        "row": "Allied Intelligence Sharing",
-        "title": "Canada Weighs Its Allies",
-        "contest": "Whether Canada is better served by trusting the intelligence its allies choose to share or by building its own service to learn what foreign governments intend, its friends included.",
-        "stakes": "At stake is whether Canada can rely on intelligence that allies choose to share, or must gather its own to learn what other governments want, friends included. Canadian officials, trade negotiators and the workers whose industries depend on U.S. tariff talks bear the consequences.",
-        "here": "Prime Minister Mark Carney has now revealed Arcturus, a foreign spy service built in secret as U.S. ties strain and tariff talks near.",
-        "beginnings": [
-          {
-            "object_id": "custom-biden-says-what-the-hell-s-going-on-here-about-t-2025-7a9907",
-            "year": "2025",
-            "line": "In 2025, CBS News reported on Biden's BBC interview, his first since leaving office, in which he questioned Trump's comments about Greenland and Canada.",
-            "by": "model",
-            "ties_to": "as ties with the U.S. strain"
-          }
-        ],
-        "case": [
-          {
-            "object_id": "custom-biden-says-what-the-hell-s-going-on-here-about-t-2025-7a9907",
-            "year": "2025",
-            "title": "Biden says \"what the hell's going on here?\" about Trump's Greenland, Canada comments",
-            "author": "CBS News",
-            "source_url": "https://www.cbsnews.com/news/joe-biden-interview-bbc-trump-canada-greenland-russia-ukraine/",
-            "about": "CBS News reported on Biden's BBC interview, his first since leaving office. The report says Cheung responded on social media to what Biden said about Trump. It records Cheung's words in the days after the interview.",
-            "about_by": "library",
-            "kind": "found",
-            "source_kind": "news",
-            "why_no_primary": "The statement was a social media post by a spokesman, and no archived copy from an agency or the White House was found, so a report written at the time carries it."
-          }
-        ],
-        "starts": {
-          "year": "1946",
-          "line": "In 1946, Canada entered the postwar era without a foreign human intelligence service, a gap that later governments left unfilled for decades.",
-          "object_id": null,
-          "by": "agreed"
-        },
-        "thin": "The library holds no Canadian documents for this history: no Gouzenko commission report, no Five Eyes agreements, no 1951 memo, no McDonald Commission, no CSIS Act, no India statements and no U.S. tariff orders. The one usable item is a news report standing in for Trump's own words on Canada, and it should give way once those words are found.",
-        "left_out": [],
-        "why": "",
-        "v": 2,
-        "built_from": "proposal",
-        "agreed": {
-          "category": "Allied Intelligence Sharing",
-          "contest": "Whether Canada is better served by trusting the intelligence its allies choose to share or by building its own service to learn what foreign governments intend, its friends included.",
-          "starts": "1946",
-          "beginnings": [
-            "custom-biden-says-what-the-hell-s-going-on-here-about-t-2025-7a9907"
-          ],
-          "objects": [
-            "custom-biden-says-what-the-hell-s-going-on-here-about-t-2025-7a9907"
-          ]
-        },
-        "modified": {}
-      },
-      "story_permalink": "https://ntknews.org/digest/2026-12-10/canada-has-been-running-a-secret-foreign-spy-service-for-mon/"
+      "story_permalink": "https://ntknews.org/digest/2026-12-16/sony-passed-on-a-zelenskyy-biopic-over-money-worries-sebasti/"
     }
   ],
-  "pairings_generated": "2026-12-10T21:16:31.050Z"
+  "pairings_generated": "2026-12-16T22:41:30.112Z"
 }
