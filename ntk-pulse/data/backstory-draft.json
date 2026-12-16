@@ -1,6 +1,6 @@
 {
  "_comment": "Started in Pulse (T-0113): stories filed under a row and built in the browser.",
- "generated": "2026-12-16T22:31:54.790Z",
+ "generated": "2026-12-16T22:33:55.365Z",
  "branch": "main",
  "stories": [
   {
@@ -8,7 +8,7 @@
    "headline": "Nvidia Lost Half Its Market Value in Two Months. Now Commerce Secretary Howard Lutnick Has to Explain Where the Chips Went.",
    "pairing": {
     "story_id": "c6020a50ffc93704",
-    "headline": "Nvidia Lost Half Its Market Value in Two Months. Now Commerce Secretary Howard Lutnick Has to Explain Where the Chips Went.",
+    "headline": "Nvidia Lost Half Its Market Value in Two Months. Now the Man Who Was Supposed to Police Its Chips Faces His Own Party.",
     "row": "p-chip-export-controls",
     "line": "",
     "subgenre": null,
@@ -51,16 +51,16 @@
    "status": "paired",
    "bsp_cost": {
     "claude-haiku-5-5": {
-     "input_tokens": 1075,
-     "output_tokens": 147,
+     "input_tokens": 2090,
+     "output_tokens": 293,
      "searches": 0,
-     "calls": 1
+     "calls": 2
     },
     "claude-opus-5-5": {
-     "input_tokens": 6608,
-     "output_tokens": 3329,
+     "input_tokens": 13545,
+     "output_tokens": 7081,
      "searches": 0,
-     "calls": 1
+     "calls": 2
     }
    },
    "versions": [
@@ -167,28 +167,132 @@
       "at": "2026-12-16T22:27:01.094Z",
       "model": "claude-opus-5-5"
      }
+    },
+    {
+     "at": "2026-12-16T22:33:55.365Z",
+     "label": "First proposal",
+     "proposal": {
+      "v": 1,
+      "category": "Chip Export Controls",
+      "contest": "Whether the Commerce Department that promotes American technology sales abroad can also be trusted to police where America's most advanced chips end up.",
+      "starts": "2022",
+      "beginnings": [
+       {
+        "year": "2000",
+        "object_id": "2000-10-10-permanent-normal-trade-relations-with-china-signing-remarks",
+        "ties_to": "Nvidia chips in China"
+       },
+       {
+        "year": "2025",
+        "object_id": "custom-nvidia-corp-form-8-k-item-8-01-other-events-date-2025-f21cf8",
+        "ties_to": "the export rules Huang's chips"
+       },
+       {
+        "year": "2025",
+        "object_id": "custom-letter-to-the-honorable-howard-lutnick-secretary-2025-60f505",
+        "ties_to": "Commerce began investigating Megaspeed in 2024"
+       }
+      ],
+      "later": [],
+      "objects": [
+       "2000-10-10-permanent-normal-trade-relations-with-china-signing-remarks",
+       "custom-nvidia-corp-form-8-k-item-8-01-other-events-date-2025-f21cf8",
+       "custom-letter-to-the-honorable-howard-lutnick-secretary-2025-60f505"
+      ],
+      "analogous": [],
+      "docs": {
+       "2000-10-10-permanent-normal-trade-relations-with-china-signing-remarks": {
+        "id": "2000-10-10-permanent-normal-trade-relations-with-china-signing-remarks",
+        "title": "Permanent Normal Trade Relations with China, signing remarks",
+        "author": "William J. Clinton",
+        "year": "2000",
+        "url": "https://www.presidency.ucsb.edu/documents/remarks-signing-legislation-permanent-normal-trade-relations-with-china",
+        "kind": "matrix",
+        "about": "President Clinton gave these remarks on 10 October 2000 as he signed a law granting China permanent normal trade relations. The law ended the yearly congressional vote on China's trade status. The remarks are collected in the Public Papers of the Presidents."
+       },
+       "custom-nvidia-corp-form-8-k-item-8-01-other-events-date-2025-f21cf8": {
+        "id": "custom-nvidia-corp-form-8-k-item-8-01-other-events-date-2025-f21cf8",
+        "title": "NVIDIA CORP - Form 8-K (Item 8.01 Other Events, dated April 15, 2025)",
+        "author": "NVIDIA Corporation",
+        "year": "2025",
+        "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581025000082/nvda-20250409.htm",
+        "kind": "found",
+        "about": "The filing falls under Item 8.01, Other Events. According to NVIDIA, the government indicated the license requirement addresses a risk. That risk is that the covered products may be used in, or sent to, a supercomputer in China."
+       },
+       "custom-letter-to-the-honorable-howard-lutnick-secretary-2025-60f505": {
+        "id": "custom-letter-to-the-honorable-howard-lutnick-secretary-2025-60f505",
+        "title": "Letter to the Honorable Howard Lutnick, Secretary, Department of Commerce",
+        "author": "Sen. Tom Cotton",
+        "year": "2025",
+        "url": "https://www.cotton.senate.gov/imo/media/doc/101325lutnickletter.pdf",
+        "kind": "found",
+        "about": "This is a letter dated October 13, 2025, from a Republican senator to the Commerce Secretary. It cites a news report on Megaspeed, describes it as a spin-off of a Chinese government-owned cloud company, and asks Commerce to look into its ownership and ties to U.S. chip companies."
+       }
+      },
+      "lacks": "The library has no export control statute, no Commerce rule on advanced chips, no record of a past enforcement reversal and nothing on New York's securities law. It also lacks a document for the Toshiba sale of submarine milling machines to the Soviet Union, which would be the closest analogous moment.",
+      "missing": [
+       {
+        "year": "1979",
+        "event": "Export Administration Act of 1979",
+        "why": "The law placed peacetime export licensing inside the Commerce Department, and that department is also charged with promoting American trade.",
+        "look_for": "Public Law 96-72 as enacted, from congress.gov or govinfo.gov"
+       },
+       {
+        "year": "2018",
+        "event": "Export Control Reform Act of 2018",
+        "why": "Congress gave Commerce's Bureau of Industry and Security permanent statutory power over dual-use exports, and that power is the authority Lutnick now answers for.",
+        "look_for": "Title XVII of Public Law 115-232, signed Aug. 13, 2018, from congress.gov"
+       },
+       {
+        "year": "2018",
+        "event": "ZTE denial order and its lifting after presidential intervention",
+        "why": "Commerce barred American sales to ZTE, and President Trump then reversed the penalty as part of talks with China, which showed that export enforcement could be traded in diplomacy.",
+        "look_for": "The BIS denial order of April 2018 and the Commerce settlement announcement of June 2018, from bis.gov or commerce.gov"
+       },
+       {
+        "year": "2022",
+        "event": "BIS advanced computing and semiconductor rule of Oct. 7, 2022",
+        "why": "The rule first restricted the export of advanced AI chips such as Nvidia's to China, which created the regime Megaspeed is accused of evading.",
+        "look_for": "The interim final rule in the Federal Register, October 2022"
+       },
+       {
+        "year": "2025",
+        "event": "Administration deal letting Nvidia sell H20 chips in China for a share of revenue",
+        "why": "The government reversed the April 2025 license requirement in exchange for a cut of sales, which blurred the line between policing chip exports and profiting from them.",
+        "look_for": "A Commerce or White House statement, or an Nvidia SEC filing, from August 2025"
+       },
+       {
+        "year": "1921",
+        "event": "New York's Martin Act",
+        "why": "The statute gives New York's attorney general broad subpoena power over securities matters, and that power is the basis for Letitia James's demand that Nvidia show what its board knew.",
+        "look_for": "New York General Business Law Article 23-A, from the New York State Senate's official statutes site"
+       }
+      ],
+      "at": "2026-12-16T22:33:54.985Z",
+      "model": "claude-opus-5-5"
+     }
     }
    ],
    "proposal": {
     "v": 1,
     "category": "Chip Export Controls",
-    "contest": "Whether America's lead in advanced chips is better protected by walling China off from them or by selling to China under negotiated terms.",
-    "starts": "2000",
+    "contest": "Whether the Commerce Department that promotes American technology sales abroad can also be trusted to police where America's most advanced chips end up.",
+    "starts": "2022",
     "beginnings": [
      {
       "year": "2000",
       "object_id": "2000-10-10-permanent-normal-trade-relations-with-china-signing-remarks",
-      "ties_to": "Nvidia chips reaching China"
+      "ties_to": "Nvidia chips in China"
      },
      {
       "year": "2025",
       "object_id": "custom-nvidia-corp-form-8-k-item-8-01-other-events-date-2025-f21cf8",
-      "ties_to": "most powerful Nvidia chips"
+      "ties_to": "the export rules Huang's chips"
      },
      {
       "year": "2025",
       "object_id": "custom-letter-to-the-honorable-howard-lutnick-secretary-2025-60f505",
-      "ties_to": "Singapore-based Nvidia customer"
+      "ties_to": "Commerce began investigating Megaspeed in 2024"
      }
     ],
     "later": [],
@@ -227,51 +331,51 @@
       "about": "This is a letter dated October 13, 2025, from a Republican senator to the Commerce Secretary. It cites a news report on Megaspeed, describes it as a spin-off of a Chinese government-owned cloud company, and asks Commerce to look into its ownership and ties to U.S. chip companies."
      }
     },
-    "lacks": "The library holds none of the statutes, rules or penalties that built chip export controls between 2018 and 2025, and no document for a Cold War case of controlled technology leaking to a rival.",
+    "lacks": "The library has no export control statute, no Commerce rule on advanced chips, no record of a past enforcement reversal and nothing on New York's securities law. It also lacks a document for the Toshiba sale of submarine milling machines to the Soviet Union, which would be the closest analogous moment.",
     "missing": [
+     {
+      "year": "1979",
+      "event": "Export Administration Act of 1979",
+      "why": "The law placed peacetime export licensing inside the Commerce Department, and that department is also charged with promoting American trade.",
+      "look_for": "Public Law 96-72 as enacted, from congress.gov or govinfo.gov"
+     },
      {
       "year": "2018",
       "event": "Export Control Reform Act of 2018",
-      "why": "The law gave the Commerce Department permanent authority to control exports of dual-use technology and to keep the Entity List that Lutnick now answers for.",
-      "look_for": "The enacted text of the Export Control Reform Act on Congress.gov"
+      "why": "Congress gave Commerce's Bureau of Industry and Security permanent statutory power over dual-use exports, and that power is the authority Lutnick now answers for.",
+      "look_for": "Title XVII of Public Law 115-232, signed Aug. 13, 2018, from congress.gov"
      },
      {
-      "year": "2019",
-      "event": "Commerce adds Huawei to the Entity List, May 2019",
-      "why": "It made the trade blacklist the main weapon against Chinese technology firms, which is why a year with no additions now draws questions from senators.",
-      "look_for": "The Bureau of Industry and Security Federal Register notice adding Huawei to the Entity List"
+      "year": "2018",
+      "event": "ZTE denial order and its lifting after presidential intervention",
+      "why": "Commerce barred American sales to ZTE, and President Trump then reversed the penalty as part of talks with China, which showed that export enforcement could be traded in diplomacy.",
+      "look_for": "The BIS denial order of April 2018 and the Commerce settlement announcement of June 2018, from bis.gov or commerce.gov"
      },
      {
       "year": "2022",
-      "event": "Bureau of Industry and Security advanced computing and semiconductor rule, Oct. 7, 2022",
-      "why": "It first barred the sale of the most powerful AI chips to China and set the wall that later Nvidia chips were built to fit under.",
-      "look_for": "The Oct. 7, 2022 interim final rule in the Federal Register or the BIS press release"
-     },
-     {
-      "year": "2023",
-      "event": "Seagate $300 million civil penalty for hard drive sales to Huawei, April 2023",
-      "why": "It is the single Biden-era penalty that nearly matches the 2025 total Lutnick cites in his defense.",
-      "look_for": "The BIS press release and settlement order announcing the Seagate penalty"
+      "event": "BIS advanced computing and semiconductor rule of Oct. 7, 2022",
+      "why": "The rule first restricted the export of advanced AI chips such as Nvidia's to China, which created the regime Megaspeed is accused of evading.",
+      "look_for": "The interim final rule in the Federal Register, October 2022"
      },
      {
       "year": "2025",
-      "event": "Framework for Artificial Intelligence Diffusion issued in January 2025 and rescinded in May 2025",
-      "why": "Its rescission is the rule change a former Commerce official says opened the path for chips to reach Chinese front companies in Southeast Asia.",
-      "look_for": "The January 2025 interim final rule and the May 2025 BIS announcement rescinding it"
+      "event": "Administration deal letting Nvidia sell H20 chips in China for a share of revenue",
+      "why": "The government reversed the April 2025 license requirement in exchange for a cut of sales, which blurred the line between policing chip exports and profiting from them.",
+      "look_for": "A Commerce or White House statement, or an Nvidia SEC filing, from August 2025"
      },
      {
-      "year": "2025",
-      "event": "Administration allows Nvidia H20 sales to China in exchange for 15 percent of revenue, August 2025",
-      "why": "It turned export controls from a fixed ban into a negotiated deal and marks the other side of the contest.",
-      "look_for": "A White House or Commerce statement on the arrangement, or Nvidia's own filing describing it"
+      "year": "1921",
+      "event": "New York's Martin Act",
+      "why": "The statute gives New York's attorney general broad subpoena power over securities matters, and that power is the basis for Letitia James's demand that Nvidia show what its board knew.",
+      "look_for": "New York General Business Law Article 23-A, from the New York State Senate's official statutes site"
      }
     ],
-    "at": "2026-12-16T22:27:01.094Z",
+    "at": "2026-12-16T22:33:54.985Z",
     "model": "claude-opus-5-5",
     "left_out": []
    },
    "chat": [],
-   "proposal_story_hash": "00822dcbf69a3391106db892e968ce25f449d8312e43328b03f9fc66e812db6f"
+   "proposal_story_hash": "5f7ff37afcb8065932508d90559387785065b5685560da308ec1949d96514336"
   },
   {
    "story_id": "967c508a1c3df124",
@@ -886,7 +990,7 @@
   "todays_pairings": [
    {
     "story_id": "c6020a50ffc93704",
-    "headline": "Nvidia Lost Half Its Market Value in Two Months. Now Commerce Secretary Howard Lutnick Has to Explain Where the Chips Went.",
+    "headline": "Nvidia Lost Half Its Market Value in Two Months. Now the Man Who Was Supposed to Police Its Chips Faces His Own Party.",
     "row": "p-chip-export-controls",
     "line": "",
     "subgenre": null,
@@ -918,7 +1022,7 @@
     "provisional": true
    }
   ],
-  "pairings_generated": "2026-12-16T22:31:54.790Z",
+  "pairings_generated": "2026-12-16T22:33:55.365Z",
   "provisional_rows": [
    {
     "id": "p-ai",
