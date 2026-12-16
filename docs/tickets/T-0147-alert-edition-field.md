@@ -23,7 +23,9 @@ publish as stale. Running the unfixed code against the live file reproduces it:
 and the lead from `lead` or `stories[0].headline`. Tested with stand-ins for web-push,
 Blobs and fetch: a fresh edition in the email's shape alerts once with the lead headline,
 a second run the same day is skipped, a stale edition is skipped, and the old shape still
-alerts. **Unverified until the first real publish after merge:** that the phone receives it.
+alerts. Since 2026-12-16 the lead is named only when the editor ticks "alert names the lead" in
+Pulse; otherwise the alert is calm copy from the bullpen (`docs/push-bullpen.md`), and the check
+covers both. **Unverified until the first real publish after merge:** that the phone receives it.
 Then the push status page should show `lastEdition` set.
 
 ## Why
@@ -68,13 +70,21 @@ const lib = require(path.resolve(process.argv[2], 'netlify/push-lib.js'));
 const live = require(path.resolve(process.argv[2], 'digest/data/edition.json'));
 (async () => {
   // The shape publish actually leaves behind, made fresh.
-  const fresh = Object.assign({}, live, { publishedAt: new Date().toISOString() });
+  // With the Pulse toggle on ('news'), the alert names the lead.
+  const fresh = Object.assign({}, live, { publishedAt: new Date().toISOString(), alertMode: 'news' });
   global.fetch = async () => ({ ok: true, json: async () => fresh });
   const out = await lib.alertEdition('https://ntknews.org', false);
   if (!out.alerted) throw new Error('fresh edition (email shape) not alerted: ' + JSON.stringify(out));
-  if (!sent[0] || !sent[0].body || sent[0].body !== live.stories[0].headline) throw new Error('alert body is not the lead headline: ' + JSON.stringify(sent[0]));
+  if (!sent[0] || !sent[0].body || sent[0].body !== live.stories[0].headline) throw new Error('news alert body is not the lead headline: ' + JSON.stringify(sent[0]));
   const again = await lib.alertEdition('https://ntknews.org', false);
   if (!again.skipped) throw new Error('second run for the same date alerted again');
+  // Toggle off (the default, 2026-12-16): calm copy from the bullpen, never the lead.
+  const pen = require(path.resolve(process.argv[2], 'netlify/push-bullpen.js'));
+  blobs.delete('state/edition');
+  global.fetch = async () => ({ ok: true, json: async () => Object.assign({}, live, { publishedAt: new Date().toISOString(), alertMode: 'calm' }) });
+  if (!(await lib.alertEdition('https://ntknews.org', false)).alerted) throw new Error('calm edition not alerted');
+  const calm = sent[sent.length - 1];
+  if (!pen.LEFTIES.some(a => a.text === calm.title) || !pen.RIGHTIES.some(a => a.text === calm.body)) throw new Error('calm alert not from the bullpen: ' + JSON.stringify(calm));
   // An old edition must not alert.
   blobs.delete('state/edition');
   global.fetch = async () => ({ ok: true, json: async () => Object.assign({}, live, { publishedAt: '2026-01-01T00:00:00Z' }) });
@@ -82,7 +92,7 @@ const live = require(path.resolve(process.argv[2], 'digest/data/edition.json'));
   // The alert's original shape still works.
   global.fetch = async () => ({ ok: true, json: async () => ({ date: '2099-01-01', published_at: new Date().toISOString(), lead: 'L' }) });
   if (!(await lib.alertEdition('https://ntknews.org', false)).alerted) throw new Error('old shape not alerted');
-  console.log('alert ok: email-shape edition alerts once, stale skipped, old shape alerts');
+  console.log('alert ok: email-shape edition alerts once, news names the lead, calm uses the bullpen, stale skipped, old shape alerts');
 })().catch((e) => { console.error(e.message); process.exit(1); });
 JS
 node "$TMP/t.js" .

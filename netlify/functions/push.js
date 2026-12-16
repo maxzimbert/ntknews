@@ -88,6 +88,7 @@ exports.handler = async (event) => {
       name: r.name || '', platform: r.platform, origin: r.origin, goneAt: r.goneAt, lastSeen: r.lastSeen, status: r.status,
     }));
     const edition = await s.get('state/edition', { type: 'json' });
+    const pen = (await s.get('state/bullpen', { type: 'json' })) || {};
     const live = subs.filter((r) => r.origin === lib.SITE_ORIGIN);
     return reply(200, {
       site: lib.SITE_ORIGIN,
@@ -97,6 +98,12 @@ exports.handler = async (event) => {
       quiet: live.filter((r) => r.quietDays !== null && r.quietDays >= 14).map((r) => r.name || r.id),
       failing: live.filter((r) => r.failures > 0).map((r) => r.name || r.id),
       gone, lastEdition: edition, phones: subs,
+      // The calm alert's rotation: who is still to pitch this cycle on each
+      // side, and the last 30 appearances (docs/push-bullpen.md).
+      bullpen: {
+        leftToPitch: (pen.left && pen.left.bag) || [], rightToPitch: (pen.right && pen.right.bag) || [],
+        log: (pen.log || []).slice(-30).reverse(),
+      },
     });
   }
 
