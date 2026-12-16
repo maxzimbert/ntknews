@@ -1,6 +1,6 @@
 # To-do
 
-Last updated **2026-12-16**. One list, so loose ends stop living in chat sessions.
+Last updated **2026-12-16** (evening). One list, so loose ends stop living in chat sessions.
 Tickets keep the detail; this says what is waiting and on whom. Cross things off by
 deleting the line. A session that leaves you something to do adds it here.
 
@@ -11,7 +11,9 @@ deleting the line. A session that leaves you something to do adds it here.
 Invite and survey drafts: `docs/friends-test/`. In order:
 
 1. **Publish, and keep publishing at least once a day** for the length of the test. On
-   2026-12-15 the live edition was still 2026-12-10.
+   2026-12-16 the live edition was still 2026-12-10. The first publish also proves two
+   things nobody has seen yet: the alert fix (#143; the status page should show today
+   under `lastEdition` and your phone under `lastSent`) and GA receiving the new events.
 2. **Connect the BigQuery connector in Claude** once the dataset `analytics_<property>`
    shows up in `ntk-analytics-517921` (expected 2026-12-17). GA was linked 2026-12-16.
 3. **Walk the friend path on your iPhone:** the text link, then the home screen, the alert,
@@ -28,16 +30,26 @@ Invite and survey drafts: `docs/friends-test/`. In order:
    at that moment. (Sandbox checkout done and T-0131 verified 2026-12-15; the friend code
    was not confirmed, so try it once in live mode.) The landing page says "Free. No
    sign-up." in two places; change that when the paywall goes on.
-2. **`~/Desktop/NTK/ntk-push-keys.txt` is still there** (checked 2026-12-15). Once
-   `PUSH_ADMIN_KEY` is in your password manager, delete it, or tell a session to.
-3. **Open `/me` on your phone** (T-0021). Does the reading record read like a streak or a
+2. **Open `/me` on your phone** (T-0021). Does the reading record read like a streak or a
    scoreboard? Yes or no is enough.
-4. **Look at #128's deploy preview**
+3. **Look at #128's deploy preview**
    (https://deploy-preview-128--rainbow-sherbet-b2f0e9.netlify.app, open a story):
    "Get the Backstory" at the end of Truths, and the orange "It starts in" label on a
    white background it was never tested on. Then say merge or change.
+4. **Search "G20" in Pulse's photo picker** (T-0141). Recent summit photos in the first
+   tiles means it works; tell a session and it marks T-0141 verified.
+5. **Merge or hold #141** (Journalism Atlas: 200 newsletters into Pulse's feeds). Two
+   calls inside it: 137 `*.substack.com` feeds are parked because GitHub Actions gets a
+   403, and getting them would mean working around Substack's block; and 236 of the live
+   feeds are politics commentary, which could tilt the board on a big political day.
 
 ## Decisions only you can make
+
+- **Scheduled runs that GitHub drops.** A ~30-line Cloudflare Worker would start
+  `pulse-scan` and `pulse` on their timers, leaving the pipeline as it is (raised
+  2026-12-15). You would create the Cloudflare account and paste a workflow-only GitHub
+  token yourself. Pair it with a cap on promotions so a missed run cannot produce a
+  96-story edition again. Free-plan limits unverified.
 
 - **Standing topics (T-0126)** is filed as proposed. It reopens the "no cross-day memory"
   decision.
