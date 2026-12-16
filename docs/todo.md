@@ -1,6 +1,6 @@
 # To-do
 
-Last updated **2026-12-15**. One list, so loose ends stop living in chat sessions.
+Last updated **2026-12-16**. One list, so loose ends stop living in chat sessions.
 Tickets keep the detail; this says what is waiting and on whom. Cross things off by
 deleting the line. A session that leaves you something to do adds it here.
 
@@ -16,8 +16,8 @@ Invite and survey drafts: `docs/friends-test/`. In order:
 3. **Mark your own browsers as internal:** after #142 is live, open
    `ntknews.org/digest?ntk_internal=1` once on your phone and once on your laptop. Then in
    GA Admin, open Data filters, find "Internal traffic" and switch it from Testing to Active.
-4. **Link BigQuery before the first invite goes out** (`docs/analytics.md`, "Setup the
-   editor does"). There is no backfill, so any day before the link is lost.
+4. **Connect the BigQuery connector in Claude** once the dataset `analytics_<property>`
+   shows up in `ntk-analytics-517921` (expected 2026-12-17). GA was linked 2026-12-16.
 5. **Walk the friend path on your iPhone:** the text link, then the home screen, the alert,
    Today, a story, and the 📣 button.
 6. **Send the invites** (`docs/friends-test/invite.md`), on a day you have already published.

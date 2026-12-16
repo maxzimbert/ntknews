@@ -78,7 +78,7 @@ than going missing.
 ## Setup the editor does (Google needs your sign-in)
 
 1. **Google Cloud project.** console.cloud.google.com → new project `ntk-analytics`, **project ID `ntk-analytics-517921`** (Google added the number; created 2026-12-16 with no parent organization, which is normal for a personal account). Turn on billing. Without it BigQuery runs as a sandbox and **deletes GA tables after 60 days**, which wrecks retention. Expected cost at NTK's volume is $0 a month: storage and querying both sit inside BigQuery's free tier. Not verified against your traffic; worth a budget alert at $5.
-2. **Link GA.** GA Admin → Product links → BigQuery links → Link → project `ntk-analytics-517921`, location US, **Daily** export. Data starts the next day. There is no backfill, so every week of waiting is a week of history lost.
+2. **Link GA.** GA Admin → Product links → BigQuery links → Link → project `ntk-analytics-517921`, location US, **Daily** export, plus the daily user-data export (one anonymous row per browser, which makes retention cohorts easy). **Done 2026-12-16**, with billing on and the web stream "NTK News" (14216823296) selected and nothing excluded. Data starts the next day. There is no backfill, so every week of waiting is a week of history lost.
 3. **Connect Claude.** Add the Google Cloud BigQuery connector in Claude and give it read access to `ntk-analytics-517921`.
 
 Once data exists, the standing queries go in `analytics/queries/` (completion,
