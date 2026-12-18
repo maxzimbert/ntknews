@@ -1,30 +1,32 @@
 # To-do
 
-Last updated **2026-12-16** (evening). One list, so loose ends stop living in chat sessions.
+Last updated **2026-12-17**. One list, so loose ends stop living in chat sessions.
 Tickets keep the detail; this says what is waiting and on whom. Cross things off by
 deleting the line. A session that leaves you something to do adds it here.
 
 ---
 
-## Friends test (planned 2026-12-15)
+## Friends test (planned 2026-12-15; invites go out 2027-01-04)
 
 Invite and survey drafts: `docs/friends-test/`. In order:
 
-1. **Publish, and keep publishing at least once a day** for the length of the test. On
-   2026-12-16 the live edition was still 2026-12-10. The first publish also proves two
-   things nobody has seen yet: the alert fix (#143; the status page should show today
-   under `lastEdition` and your phone under `lastSent`) and GA receiving the new events.
-2. **Connect the BigQuery connector in Claude** once the dataset `analytics_<property>`
-   shows up in `ntk-analytics-517921` (expected 2026-12-17). GA was linked 2026-12-16.
-3. **Walk the friend path on your iPhone:** the text link, then the home screen, the alert,
+1. **Connect the BigQuery connector in Claude** (Settings, Connectors, "Google Cloud
+   BigQuery"), then tell a session. It is the only way to see that GA receives events: the
+   editor's own browsers are marked internal and filtered out, and the editor's desktop
+   Chrome also blocks Google Analytics with an extension (found 2026-12-17). Data lives in
+   Google Cloud, project `ntk-analytics-517921`, dataset `analytics_<property>`, not in
+   the GA screens. The page does set GA up on the live site (checked 2026-12-17).
+2. **Walk the friend path on your iPhone:** the text link, then the home screen, the alert,
    Today, a story, and the 📣 button.
-4. **Send the invites** (`docs/friends-test/invite.md`), on a day you have already published.
-5. **Day 2:** check the push status list and text anyone who isn't on it.
-6. **Day 7:** send the survey (`docs/friends-test/survey.md`, into Google Forms).
+3. **Publish daily from 2027-01-03**, the day before the invites, for the length of the test.
+4. **Send the invites on 2027-01-04** (`docs/friends-test/invite.md`), after that day's
+   publish.
+5. **Day 2 (2027-01-05):** check the push status list and text anyone who isn't on it.
+6. **Day 7 (2027-01-10):** send the survey (`docs/friends-test/survey.md`, into Google Forms).
 
 ## Waiting on you
 
-1. **Go live with Stripe after a week or two of the friends test** (decided 2026-12-15).
+1. **Go live with Stripe after a week or two of the friends test**, so mid-January 2027 (decided 2026-12-15).
    Confirm the dormant checking account is open, activate live mode, redo the coupon and
    code in live mode, then put `sk_live_` on Production. The paywall turns on for everyone
    at that moment. (Sandbox checkout done and T-0131 verified 2026-12-15; the friend code
