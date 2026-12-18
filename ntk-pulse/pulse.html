@@ -3783,6 +3783,25 @@ async function fetchLastPublished(){
   } catch {}
   const el = document.getElementById('last-pub');
   if (el) el.textContent = LAST_PUBLISHED ? 'last published '+rel(LAST_PUBLISHED.at)+' ago ('+LAST_PUBLISHED.stories+' stories)' : '';
+  const pp = document.getElementById('postpub');
+  if (pp) pp.innerHTML = postPubHtml();
+}
+// After a publish lands: the two checks to run in Claude Code, until the editor marks them done for that publish.
+// Shown for 18 hours after the publish, then it goes quiet whether or not it was marked.
+const LS_POSTPUB = 'ntk-postpub-done';
+function postPubHtml(){
+  const at = LAST_PUBLISHED && LAST_PUBLISHED.at, t = Date.parse(at);
+  if (!at || isNaN(t) || Date.now()-t > 18*3600000 || localStorage.getItem(LS_POSTPUB) === at) return '';
+  return `<div style="margin:0 0 8px;padding:8px 10px;border:1px solid var(--warn);font-size:12px">
+    <b>Published ${esc(rel(at))} ago. Now check what went out:</b> in Claude Code, run
+    <code>/prepublish</code>, then <code>/voice-review</code>. Republish from here if either finds something that matters.
+    <button class="mini" onclick="navigator.clipboard.writeText('/prepublish then /voice-review on the edition just published')">copy</button>
+    <button class="mini go" onclick="postPubDone()">done</button>
+  </div>`;
+}
+function postPubDone(){
+  if (LAST_PUBLISHED && LAST_PUBLISHED.at) localStorage.setItem(LS_POSTPUB, LAST_PUBLISHED.at);
+  const pp = document.getElementById('postpub'); if (pp) pp.innerHTML = '';
 }
 
 function downloadStoryData(){
@@ -6937,7 +6956,7 @@ function renderLineup(root){
     <span class="copied">${copiedFlag==='all'?'copied':copiedFlag==='site'?'copied':''}</span>
     <span id="publish-status" style="font-size:10.5px;color:var(--warn)"></span>
     <span id="last-pub" style="font-size:10.5px;color:var(--dim)"></span>
-  </div><div style="margin:0 0 6px">${progBarHtml('lineup')}${progBarHtml('today')}${progBarHtml('publish')}</div>`;
+  </div><div style="margin:0 0 6px">${progBarHtml('lineup')}${progBarHtml('today')}${progBarHtml('publish')}</div><div id="postpub">${postPubHtml()}</div>`;
   if (Q.open){
     const qp = document.createElement('div'); qp.className='qpanel';
     qp.innerHTML = `<div class="qrow">
