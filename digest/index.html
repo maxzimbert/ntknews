@@ -595,7 +595,7 @@
      not a box, so it reads as the section's last beat rather than a second story. */
   .story-bsr { margin-top: 22px; padding-top: 18px; border-top: 1px solid rgba(38,31,35,.12); }
   .story-bsr .bt-starts { margin-top: 0; }
-  .story-bsr .bt-cta { display: inline-block; margin-top: 10px; font-family: 'Overpass', sans-serif; font-size: 13px; }
+  .story-bsr .bt-cta { display: block; margin-bottom: 6px; color: var(--dark); text-decoration: none; }
 
   /* ── Backstory pages inside the app (designs 4C and 4D) ──
      Same markup classes as the static pages, prefixed bp- here. */
@@ -3475,9 +3475,9 @@ function bsrHandoffHtml(r){
   var line = og ? String(og.line).replace(/\.$/, '') : (year ? bsrCapitalize(r.start_line) : '');
   if (!year || !line) return '';
   var href = escAttr(bsrHref(r));
-  return '<div class="bt-label bt-starts">It starts in ' + escBsr(year) + '</div>'
-    + '<a class="bt-line bt-origin" data-rid="' + escAttr(r.id) + '" href="' + href + '">' + escBsr(line) + '.</a>'
-    + '<a class="bt-cta" data-rid="' + escAttr(r.id) + '" href="' + href + '">Get the Backstory</a>';
+  // The editor's call (2026-12-17): one heading in the section headers' type, then the origin line under it.
+  return '<a class="bt-cta section-title" data-rid="' + escAttr(r.id) + '" href="' + href + '">Get the Backstory \u2014 It Starts in ' + escBsr(year) + '</a>'
+    + '<a class="bt-line bt-origin" data-rid="' + escAttr(r.id) + '" href="' + href + '">' + escBsr(line) + '.</a>';
 }
 function renderStoryHandoff(index){
   var el = document.getElementById('storyBsr');

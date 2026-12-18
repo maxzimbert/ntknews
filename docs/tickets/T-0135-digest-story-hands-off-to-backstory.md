@@ -19,8 +19,8 @@ Digest in three places.
 
 Built:
 
-- The Truths section now ends with the middle of the Backstory card: **It starts in &lt;year&gt;**, the origin line, and
-  **Get the Backstory**. The origin line and the CTA both open the story's Backstory page over the story, and Back
+- The Truths section now ends with one line in the section headers' type, **Get the Backstory — It Starts in
+  &lt;year&gt;** (the editor's wording, 2026-12-17), then the origin line. The origin line and the CTA both open the story's Backstory page over the story, and Back
   returns to the story. No arrows.
 - It shows only when the story has a pairing in `backstory.json` with a start. A story with no Backstory shows
   nothing, so it never looks broken.
@@ -70,9 +70,9 @@ global.NTK_BASE = "";
 eval(["bsrYear", "bsrCapitalize", "escBsr", "escAttr", "bsrHref", "bsrHandoffHtml"].map(grab).join("\n"));
 const fail = m => { console.log("OPEN: " + m); process.exit(1); };
 const h = bsrHandoffHtml({ id: "s-abc", origin: { status: "retrieved", year: 1953, line: "The armistice is signed." } });
-if (!/It starts in 1953/.test(h)) fail("no year in the handoff");
+if (!/>Get the Backstory \u2014 It Starts in 1953</.test(h)) fail("the CTA does not read Get the Backstory \u2014 It Starts in <year>");
 if (!/The armistice is signed\.</.test(h)) fail("no origin line in the handoff");
-if (!/>Get the Backstory</.test(h)) fail("the CTA does not read Get the Backstory");
+if (!/class="bt-cta section-title"/.test(h)) fail("the CTA is not in the section header type");
 if ((h.match(/href="\/backstory\/s-abc\/"/g) || []).length !== 2) fail("the line and the CTA do not both go to the story page");
 if (/[→←]|&rarr;/.test(h)) fail("an arrow came back");
 if (bsrHandoffHtml({ id: "s-x", stratum: "fire" }) !== "") fail("a Backstory with no start still shows a handoff");
