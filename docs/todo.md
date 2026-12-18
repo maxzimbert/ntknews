@@ -13,8 +13,8 @@ Invite and survey drafts: `docs/friends-test/`. In order:
 1. **Analytics works** (checked 2026-12-17 in BigQuery, dataset `analytics_529875826`).
    Your own browsers are filtered out as internal, and desktop Chrome blocks GA, so ask a
    session to read BigQuery rather than looking in GA. One non-internal desktop Chrome
-   reader on 2026-12-16 read all six stories of the 2026-12-10 edition; if that was you,
-   open `ntknews.org/digest?ntk_internal=1` in that browser too.
+   reader on 2026-12-16 read all six stories of the 2026-12-10 edition: a board member,
+   not the editor, so it counts as a real reader.
 2. **Walk the friend path on your iPhone:** the text link, then the home screen, the alert,
    Today, a story, and the 📣 button.
 3. **Publish daily from 2027-01-03**, the day before the invites, for the length of the test.
