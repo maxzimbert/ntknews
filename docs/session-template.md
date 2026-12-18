@@ -1,5 +1,8 @@
 # Starting a session
 
+Type `/session` (or `/session <goal>`, `/session publish`, `/session end`) and the `session`
+skill fills this in for you. The block below is what it fills.
+
 Copy the block below into a new session and fill in the brackets. One goal per
 session. When the goal ships, end it and start fresh from `docs/todo.md`; a long
 session gets summarized and the summary drops what you said early on.
