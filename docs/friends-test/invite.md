@@ -25,11 +25,13 @@ friend's name, and change any line that doesn't sound like you.
 > 1. Open ntknews.org/digest in Safari
 > 2. Tap Share, then Add to Home Screen
 > 3. Open NTK from your home screen and tap Allow when it asks about the alert
+> 4. Then tap Profile and type your first name in the Morning alert box, so I can see it worked
 
 **Text 2: setup (Android)**
 
 > Setup takes a minute: open ntknews.org/digest in Chrome and tap Allow when it asks about
-> the alert. That's one notification a day, when the new edition is out.
+> the alert. That's one notification a day, when the new edition is out. Then tap Profile
+> and type your first name in the Morning alert box, so I can see it worked.
 
 **Text 3: what you want from them**
 
