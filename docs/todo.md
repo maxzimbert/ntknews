@@ -54,11 +54,6 @@ Invite and survey drafts: `docs/friends-test/`. In order:
 
 - **Standing topics (T-0126)** is filed as proposed. It reopens the "no cross-day memory"
   decision.
-- **Start Backstory research when you certify a story**, not after Generate (raised
-  2026-11-19, not ticketed). About 7 in 10 certified stories ship, so little search is
-  wasted. Needs a rule so an early, rougher search does not use up the subject's 30-day
-  no-repeat slot.
-
 ## Cleanups a session can do when you say go
 
 - **Provisional rows / Backstory cleanup.** Every local `rot.sh` run rewrites

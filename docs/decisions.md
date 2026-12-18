@@ -658,6 +658,12 @@ every appearance logged. A box beside *Publish to digest* in Pulse, "alert names
 lead headline for a day that warrants it. It is not saved, so news is a choice made that day. Do not have a model write
 alert copy, tie the calm copy to the edition's content, or make news the default, without asking.
 
+**Backstory research starts at certify, not after Generate (2026-12-17, T-0149).** The editor's call, first
+raised 2026-11-19. About 7 in 10 certified stories ship, so the search spent on the rest is small next to the wait it
+saves on publish day. The search at certify does not use up the subject's 30-day slot: one more search after Generate,
+with the Truths, is allowed. Do not move research back after Generate, or let the at-certify search block the later
+one, without asking.
+
 **Analogous moments sit beside the beginnings, never among them.** Decided with the editor 2026-12-08 (T-0134).
 A Backstory is two things: how the story came to be (beginnings) and earlier events of the same kind (analogous). The
 proposal may now carry up to two analogous moments, each with a real document, the same kind of event named, and one
