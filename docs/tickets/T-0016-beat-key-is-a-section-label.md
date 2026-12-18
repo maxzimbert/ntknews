@@ -95,6 +95,14 @@ entirely in `digest/index.html` and need none of this.
 
 Verified 2026-12-10: the check passes; promoted at the editor's direction.
 
+**The check changed 2026-12-17, at the editor's direction.** Its last block used to require every story in the
+live edition to carry a subject. Both publish paths already warn on a missing one (`publishPreflight()`,
+`scripts/prepublish.py`), and publishing past a warning is the editor's call, so that block failed whenever the
+editor accepted the warning: the 2026-12-16 edition shipped the Minnesota Border Patrol story with no subject,
+and rot went red on `main` and every PR. A VERIFIED ticket that fails on an editorial choice says nothing about
+the code. The block now runs both warnings against a fixture. What it no longer guards: an edition that ships
+with a gap. That is what the warning and `/prepublish` are for.
+
 ## Check
 
 ```sh
@@ -161,11 +169,23 @@ idx = grab(d, r'function beatIdx\([\s\S]*?\n\}', 'beatIdx')
 if 'entit' in idx.lower():
     sys.exit('beatIdx consults entities; they were decided to carry no status')
 
-# ── And a published edition actually carries them ──────────────────────────
-block = grab(d, r'const stories = \[[\s\S]*?\n\];', 'the published stories array')
-cats = len(re.findall(r'category:\s*"', block))
-subs = len(re.findall(r'subject:\s*"[^"]+"', block))
-if subs != cats:
-    sys.exit('%d of %d published stories carry a subject (publish once from Pulse)' % (subs, cats))
+# ── A story without a subject cannot reach readers unannounced ─────────────
+# Both publish paths warn, and the editor may publish past a warning (decided: warn, not block). So this
+# runs the warnings rather than reading the live edition, which would fail on every edition the editor
+# chose to ship with a gap (the 2026-12-16 one did) and say nothing about whether the code still works.
+pre = grab(p, r'function publishPreflight\([\s\S]*?\n\}', 'publishPreflight')
+run_js('var INSUFFICIENT="INSUFFICIENT", PUBLISH_MIN=1, PUBLISH_MAX=11;\n' + pre + '\n'
+       + 'var r = publishPreflight([{key:"a",headline:"H",category:"Nation",featuredImage:"x",subject:""},'
+       + '{key:"b",headline:"G",category:"World",featuredImage:"x",subject:"Ukraine"}]);\n'
+       + 'var hits = r.warn.filter(function(w){ return /no subject/.test(w); });\n'
+       + 'if (hits.length !== 1){ console.error("Pulse publish does not warn on exactly the story with no subject: " + JSON.stringify(r.warn)); process.exit(1); }',
+       'publishPreflight')
+
+fd, path = tempfile.mkstemp(suffix='.json')
+os.write(fd, b'{"stories":[{"key":"a","headline":"H","lede":"L","category":"Nation","featuredImage":"x","subject":""}]}'); os.close(fd)
+r = subprocess.run([sys.executable, 'scripts/prepublish.py', path], capture_output=True, text=True)
+os.unlink(path)
+if 'no subject' not in r.stdout + r.stderr:
+    sys.exit('scripts/prepublish.py does not warn on a story with no subject')
 PY
 ```
