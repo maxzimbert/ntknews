@@ -1,7 +1,7 @@
 ---
 id: T-0147
 title: The morning alert fires after a real publish, whichever shape edition.json is left in
-status: BUILT
+status: VERIFIED
 tags: [infra, defect]
 anchor: netlify/push-lib.js
 ---
@@ -42,6 +42,8 @@ email's fields, which would touch the email job (`scripts/digest-email.mjs`,
 `subscription.js`) days before the test. The reader accepts both shapes instead, and the
 check runs against the committed `edition.json`, so a future change to that file's shape
 fails here.
+
+Verified 2026-12-17: after the 2026-12-16 publish the push status page shows `lastEdition` 2026-12-16 sent at 22:49Z to 1 of 1 phones, 0 failed, and the editor's iPhone received it.
 
 ## Check
 

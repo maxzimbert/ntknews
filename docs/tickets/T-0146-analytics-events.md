@@ -1,7 +1,7 @@
 ---
 id: T-0146
 title: Every reader event carries the edition, surface and story, so completion, retention and depth can be read per story
-status: BUILT
+status: VERIFIED
 tags: [analytics, digest, feature]
 anchor: digest/index.html
 ---
@@ -73,6 +73,8 @@ the data" is the point) and autocapture (unreadable events, `docs/analytics.md`)
 not daily yet. On 2026-12-15 the live app showed the 2026-12-10 edition, and the
 reader's clock would have filed every open under the wrong date. `recordEdition()` still
 keys by the reader's date, so `first_completion` means first completion that day.
+
+Verified 2026-12-17 in production through the BigQuery export (`ntk-analytics-517921.analytics_529875826.events_20261216`): one non-internal desktop reader on 2026-12-16 produced `edition_start`, six `story_read`, `edition_complete` and `digest_complete`, and each story event carried `edition_date`, `story_key`, `story_headline`, `story_position` and `surface`.
 
 ## Check
 
