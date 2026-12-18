@@ -8,7 +8,7 @@ deleting the line. A session that leaves you something to do adds it here.
 
 ## Friends test (planned 2026-12-15; invites go out 2027-01-04)
 
-Invite and survey drafts: `docs/friends-test/`. In order:
+Invite and survey drafts: `docs/friends-test/`. **Day-by-day checklist: `docs/friends-test/punch-card.md`.** In order:
 
 1. **Analytics works** (checked 2026-12-17 in BigQuery, dataset `analytics_529875826`).
    Your own browsers are filtered out as internal, and desktop Chrome blocks GA, so ask a
