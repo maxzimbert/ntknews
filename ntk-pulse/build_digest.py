@@ -146,6 +146,10 @@ def build_stories_block(stories):
             img_fields = (f',\n    featuredImage: "{jsEsc(s["featuredImage"])}"'
                           f',\n    overlayColor: "{jsEsc(s.get("overlayColor", "#0798F2"))}"'
                           f',\n    overlayOpacity: {s.get("overlayOpacity", 45)}')
+            # T-0130: the photo credit travels as Pulse recorded it, unedited.
+            # Shown only when the reader taps the picture.
+            if s.get("featuredImageCredit"):
+                img_fields += f',\n    featuredImageCredit: "{jsEsc(s["featuredImageCredit"])}"'
         permalink_field = ""
         if s.get("permalink"):
             permalink_field = f',\n    permalink: "{jsEsc(s["permalink"])}"'
