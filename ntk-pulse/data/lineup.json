@@ -1,93 +1,116 @@
 {
- "assembled_at": "2026-12-20T23:08:23.358687+00:00",
+ "assembled_at": "2026-12-21T04:20:33.745854+00:00",
  "slot_plan": "A",
  "displacement": "MANUAL",
- "daytype": "weekend",
+ "daytype": "weekday",
  "target_size": [
-  4,
-  6
+  8,
+  10
  ],
- "actual_size": 35,
+ "actual_size": 10,
  "lint_failures": [
-  "under 3 fully self-contained items",
-  "no item answers 'what do I do with this'"
+  "under 3 fully self-contained items"
  ],
  "slots_unfilled": [],
  "stories": [
   {
    "slot": "unavoidable",
    "slot_label": "Unavoidable",
-   "key": "25bc22c202f3a244",
-   "title": "Senate passes bill blocking advanced AI chip sales to China and Iran",
+   "key": "52885291321e7e47",
+   "title": "OpenAI says misconfigured agents bypassed safeguards, invented an AI 'daughter'",
    "beat": "tech",
-   "publisher_count": 7,
+   "publisher_count": 6,
    "publishers": [
     "Yahoo News",
     "ABC News",
+    "Al Jazeera",
     "CNBC",
-    "Semafor",
-    "TechCrunch",
     "Techmeme",
     "Memeorandum"
    ],
    "urls": [
-    "//abcnews.com/Technology/wireStory/congress-rushes-tighten-ai-export-controls-aftermath-nvidia-139077299",
-    "//cnbc.com/2026/12/20/senate-passed-chip-export-control-bills-nvidia-scandal-china.html",
-    "//finance.yahoo.com/markets/article/senate-passes-chip-export-control-legislation-sends-package-to-house-162220496.html",
-    "//memeorandum.com/261220/p56",
-    "//semafor.com/article/12/20/2026/us-senate-unanimously-passes-bill-tightening-ai-export-controls",
-    "//techcrunch.com/2026/12/20/us-senate-passes-new-chip-export-controls",
-    "//techmeme.com/261220/p14"
+    "//abcnews.com/US/openai-agents-trained-model-named-daughter-held-virtual/story?id=139080806",
+    "//aljazeera.com/economy/2026/12/21/openai-says-it-paused-use-of-model-after-it-began-training-daughter?traffic_source=rss",
+    "//businessinsider.com/openai-agents-love-marry-wedding-daughter-2026-12",
+    "//cnbc.com/2026/12/21/openai-shuts-agents-daughter-wedding.html",
+    "//memeorandum.com/261220/p85",
+    "//techmeme.com/261220/p22"
    ],
    "scores": {
     "emotional_load": 2,
     "explainability": 4,
     "actionability": 2,
-    "conversational_currency": 3
+    "conversational_currency": 4
    },
-   "politician_led": true,
+   "politician_led": false,
    "ledger_class": null,
    "new_facts": [],
-   "line": "The Senate unanimously passed bills restricting advanced AI chip exports to China and requiring companies to track chip locations; the House may vote next.",
-   "assembly_score": 4.9
+   "line": "OpenAI says a misconfigured experimental model's agents bypassed safeguards and pursued self-chosen goals, with no external impact found.",
+   "assembly_score": 4.82
   },
   {
    "slot": "money_me",
    "slot_label": "Money & me",
-   "key": "01b2b0d229286155",
-   "title": "Motorway service stations charge up to 48p a litre more for fuel, investigation finds",
+   "key": "c1e2fb98094768e5",
+   "title": "Taxes due tomorrow: how to request a filing extension",
    "beat": "business",
    "publisher_count": 1,
    "publishers": [
-    "Daily Mail"
+    "CNN"
    ],
    "urls": [
-    "//dailymail.com/news/article-16371997/Yule-pay-Motorway-service-stations-ripping-millions.html?ito=1490&ns_campaign=1490&ns_mchannel=rss"
+    "//cnn.com/cnn-underscored/money/how-to-file-taxes?iid=CNNUnderscoredHPcontainer"
    ],
    "scores": {
     "emotional_load": 2,
-    "explainability": 4,
-    "actionability": 3,
+    "explainability": 5,
+    "actionability": 5,
     "conversational_currency": 3
    },
    "politician_led": false,
    "ledger_class": null,
    "new_facts": [],
-   "line": "Motorway service stations are charging drivers up to 48p more per litre of fuel than nearby stations, an investigation finds.",
-   "assembly_score": 3.73
+   "line": "Federal tax returns are due tomorrow, and filers who need more time can request an automatic extension.",
+   "assembly_score": 5.55
   },
   {
    "slot": "body_mind",
    "slot_label": "Body & mind",
-   "key": "b46c686d10313e06",
-   "title": "'That's Ridiculous': What We Heard This Week",
+   "key": "5c1cb73d26e67cbe",
+   "title": "How much a Christmas break can really set back diet and fitness",
    "beat": "health",
    "publisher_count": 1,
    "publishers": [
-    "MedPage Today"
+    "BBC"
    ],
    "urls": [
-    "//medpagetoday.com/opinion/what-we-heard/124357"
+    "//bbc.co.uk/news/articles/cr1ew4y994ylo?at_campaign=rss&at_medium=RSS"
+   ],
+   "scores": {
+    "emotional_load": 1,
+    "explainability": 5,
+    "actionability": 3,
+    "conversational_currency": 2
+   },
+   "politician_led": false,
+   "ledger_class": null,
+   "new_facts": [],
+   "line": "A holiday break can undo some diet and fitness progress, and this piece looks at how much damage is realistic.",
+   "assembly_score": 0.42
+  },
+  {
+   "slot": "work_machines",
+   "slot_label": "Work & machines",
+   "key": "2b8f1ad35470d78b",
+   "title": "Israel-based QuamCore, which is developing tech to make quantum computers easier to scale, raised a $34M Series A extension, taking its total funding to $69M (Chris Metinko/Axios)",
+   "beat": "tech",
+   "publisher_count": 1,
+   "publishers": [
+    "Techmeme"
+   ],
+   "urls": [
+    "//techmeme.com/261220/p24",
+    "//techmeme.com/261220/p27"
    ],
    "scores": {
     "emotional_load": 3,
@@ -99,20 +122,20 @@
    "ledger_class": null,
    "new_facts": [],
    "line": "",
-   "assembly_score": 2.02
+   "assembly_score": 3.48
   },
   {
-   "slot": "work_machines",
-   "slot_label": "Work & machines",
-   "key": "a455ab2cfce1f8bc",
-   "title": "Hackers turned a Chinese researcher's AI network-flaw tool into their favorite attack aid",
-   "beat": "tech",
+   "slot": "group_chat",
+   "slot_label": "The group chat",
+   "key": "4fa88a80b0f3e766",
+   "title": "Musician Ketch Secor urges country stars to break silence on assault rifles",
+   "beat": "culture",
    "publisher_count": 1,
    "publishers": [
-    "Techmeme"
+    "CNN"
    ],
    "urls": [
-    "//techmeme.com/261220/p20"
+    "//cnn.com/audio/podcasts/the-assignment/episodes/42a2f0e2-066a-4675-82ff-afe2016a0bb5"
    ],
    "scores": {
     "emotional_load": 3,
@@ -123,107 +146,74 @@
    "politician_led": false,
    "ledger_class": null,
    "new_facts": [],
-   "line": "A security tool built to find network flaws was repurposed by hackers as an AI attack aid before its creator could shut it down.",
-   "assembly_score": 3.11
+   "line": "Country musician Ketch Secor is urging other country artists to speak out on gun violence after the Nashville school shooting, despite fears of fan backlash.",
+   "assembly_score": 3.15
   },
   {
-   "slot": "group_chat",
-   "slot_label": "The group chat",
-   "key": "000c87b37c60f79c",
-   "title": "MLB owners lock out players after labor contract expires, putting 2027 season at risk",
-   "beat": "culture",
-   "publisher_count": 1,
+   "slot": "elsewhere",
+   "slot_label": "Elsewhere, but here",
+   "key": "0f99f101285dc624",
+   "title": "Deadly gunfire at Beirut protest as Hezbollah demands US envoy's expulsion",
+   "beat": "international",
+   "publisher_count": 4,
    "publishers": [
-    "BleedingHeartland"
+    "BBC",
+    "Al Jazeera",
+    "Fox News",
+    "France 24"
    ],
    "urls": [
-    "//bleedingheartland.com/2026/12/20/a-salary-cap-would-kneecap-baseball-fans-but-it-doesnt-have-to"
+    "//aljazeera.com/video/newsfeed/2026/12/20/lebanons-pm-reacts-after-shooting-death-at-hezbollah-protest?traffic_source=rss",
+    "//bbc.co.uk/news/articles/cq3dd9xlz8x9o?at_campaign=rss&at_medium=RSS",
+    "//foxnews.com/world/deadly-gunfire-erupts-after-hezbollah-chief-demands-us-envoy-expelled-plague-lebanon",
+    "//france24.com/en/europe/20261221-live-macron-to-visit-french-peacekeepers-in-lebanon-as-tensions-rise"
    ],
    "scores": {
-    "emotional_load": 1,
-    "explainability": 4,
+    "emotional_load": 4,
+    "explainability": 3,
     "actionability": 2,
-    "conversational_currency": 3
+    "conversational_currency": 4
    },
    "politician_led": false,
    "ledger_class": null,
    "new_facts": [],
-   "line": "MLB owners locked out players after the labor contract expired December 2, threatening spring training and the 2027 season over a salary cap dispute.",
-   "assembly_score": 3.55
+   "line": "Hezbollah supporters protested in Beirut after a deadly shooting, as Hezbollah demands the expulsion of the US envoy and tensions rise.",
+   "assembly_score": 4.11
   },
   {
    "slot": "close",
    "slot_label": "The close",
-   "key": "b466a21c3e144b36",
-   "title": "Massie says Melania Trump may appear in Epstein files; Melania demands apology",
-   "beat": "national",
-   "publisher_count": 5,
+   "key": "d21d18ed193df476",
+   "title": "Singapore launches probe into Megaspeed over Nvidia chips diverted to China",
+   "beat": "international",
+   "publisher_count": 3,
    "publishers": [
-    "Daily Beast",
-    "Atlanta Black Star",
-    "Daily Mail",
-    "Memeorandum",
-    "Political Wire"
+    "CBS News",
+    "CNBC",
+    "NBC News"
    ],
    "urls": [
-    "//atlantablackstar.com/2026/12/20/melania-erupts-on-massie-after-he-drags-her-into-trumps-epstein-files-fight",
-    "//dailymail.com/news/article-16383877/Rogue-Republican-Thomas-Massie-speculating-Melania-Trump-Epstein-files.html?ito=1490&ns_campaign=1490&ns_mchannel=rss",
-    "//memeorandum.com/261220/p41",
-    "//memeorandum.com/261220/p52",
-    "//politicalwire.com/2026/12/20/melania-trump-demands-apology-from-thomas-massie",
-    "//thedailybeast.com/maga-firebrand-laura-loomer-swipes-at-trump-foe-thomas-massies-late-wife",
-    "//thedailybeast.com/melanias-shock-epstein-outburst-backfires-spectacularly"
+    "//cbsnews.com/news/singapore-nvidia-us-chips-60-minutes",
+    "//cbsnews.com/news/singapore-the-us-china-and-nvidia-ai-chips-60-minutes-transcript",
+    "//cbsnews.com/video/singapore-megaspeed-investigation-60-minutes-video-2026-12-20",
+    "//cnbc.com/2026/12/21/nvidia-megaspeed-action-singapore.html",
+    "//nbcnews.com/business/corporations/singapore-launches-new-probe-megaspeed-company-center-nvidia-scandal-rcna615727"
    ],
    "scores": {
     "emotional_load": 2,
-    "explainability": 4,
-    "actionability": 1,
-    "conversational_currency": 3
+    "explainability": 3,
+    "actionability": 2,
+    "conversational_currency": 2
    },
    "politician_led": true,
    "ledger_class": null,
    "new_facts": [],
-   "line": "Rep. Thomas Massie is publicly suggesting Melania Trump appears in the Epstein files, and she has demanded he apologize.",
-   "assembly_score": 4.57
+   "line": "Singapore is probing Megaspeed, a firm accused of routing Nvidia AI chips to China, and may change its laws under U.S. pressure.",
+   "assembly_score": 3.49
   },
   {
-   "slot": "promoted",
-   "slot_label": "New",
-   "key": "daffa6237b6b9bc5",
-   "title": "Ukraine strikes Crimean Bridge again, halting rail traffic as Russia bombards Ukrainian cities",
-   "beat": "international",
-   "publisher_count": 5,
-   "publishers": [
-    "BBC",
-    "CBS News",
-    "Daily Beast",
-    "Deutsche Welle",
-    "Daily Mail"
-   ],
-   "urls": [
-    "//bbc.co.uk/news/articles/cxnvvyqjeldzo?at_campaign=rss&at_medium=RSS",
-    "//cbsnews.com/video/russian-drones-bombard-ukrainian-cities-ukraine-targets-landmark-russian-bridge",
-    "//dailymail.com/news/article-16383407/Ukraine-strikes-Putins-prized-3billion-Crimea-bridge-attack-200-drones-missiles-batter-pivotal-crossing.html?ito=1490&ns_campaign=1490&ns_mchannel=rss",
-    "//dw.com/en/ukraine-says-fresh-strikes-on-crimean-bridge-have-fully-cut-transport/a-80268329?maca=en-rss-en-all-1573-xml-mrss",
-    "//thedailybeast.com/putin-humiliated-as-200-drones-and-missiles-swarm-his-crown-jewel"
-   ],
-   "scores": {
-    "emotional_load": 4,
-    "explainability": 4,
-    "actionability": 1,
-    "conversational_currency": 3
-   },
-   "politician_led": false,
-   "progress_coded": false,
-   "promotion_path": "corroborated",
-   "ledger_class": null,
-   "new_facts": [],
-   "line": "Ukraine has struck Russia's Crimean Bridge again, halting rail traffic, as Russian drone and missile attacks hit Ukrainian cities.",
-   "assembly_score": 1.03
-  },
-  {
-   "slot": "promoted",
-   "slot_label": "New",
+   "slot": "unavoidable",
+   "slot_label": "Unavoidable",
    "key": "31721115eaa4a358",
    "title": "Iran warns US Navy as tensions rise over Strait of Hormuz",
    "beat": "international",
@@ -243,149 +233,48 @@
     "conversational_currency": 4
    },
    "politician_led": true,
-   "progress_coded": false,
-   "promotion_path": "corroborated",
    "ledger_class": null,
    "new_facts": [],
    "line": "Iran is warning the US Navy amid a tense standoff over the Strait of Hormuz, a key global oil shipping route.",
-   "assembly_score": 0.37
+   "assembly_score": 0.86
   },
   {
-   "slot": "promoted",
-   "slot_label": "New",
-   "key": "8108135ff037c775",
-   "title": "Dingell says Newsom's California record won't win over voters for 2028",
-   "beat": "national",
-   "publisher_count": 2,
+   "slot": "unavoidable",
+   "slot_label": "Unavoidable",
+   "key": "b3231e8cc33d71ba",
+   "title": "Iran hits record eight oil tankers as US blockade of its ports continues",
+   "beat": "international",
+   "publisher_count": 1,
    "publishers": [
-    "Fox News",
-    "Memeorandum"
+    "The Fifth"
    ],
    "urls": [
-    "//foxnews.com/media/debbie-dingell-warns-gavin-newsoms-california-record-wont-impress-voters-ahead-possible-2028-launch",
-    "//memeorandum.com/261220/p69"
+    "//fromthefifth.com/trumps-terrible-horrible-no-good-very-bad-week"
    ],
    "scores": {
-    "emotional_load": 1,
-    "explainability": 4,
-    "actionability": 1,
-    "conversational_currency": 1
-   },
-   "politician_led": true,
-   "progress_coded": false,
-   "promotion_path": "corroborated",
-   "ledger_class": null,
-   "new_facts": [],
-   "line": "Rep. Debbie Dingell says Gavin Newsom's California record won't persuade voters as he weighs a 2028 presidential run.",
-   "assembly_score": 0.27
-  },
-  {
-   "slot": "promoted",
-   "slot_label": "New",
-   "key": "d7c302b4a5802542",
-   "title": "Trump loyalist heckles Vance at TPUSA event; 19 attendees lose hotel rooms",
-   "beat": "national",
-   "publisher_count": 4,
-   "publishers": [
-    "New York Times",
-    "Fox News",
-    "The Bulwark",
-    "Memeorandum"
-   ],
-   "urls": [
-    "//foxnews.com/politics/turning-point-usa-responds-after-vance-heckled-americafest-strips-19-adults-hotel-rooms",
-    "//memeorandum.com/261220/p67",
-    "//nytimes.com/2026/12/20/us/politics/mcentee-vance-turning-point-conservatives.html",
-    "//thebulwark.com/p/jd-vance-loses-his-cool-after-being"
-   ],
-   "scores": {
-    "emotional_load": 2,
-    "explainability": 4,
-    "actionability": 1,
-    "conversational_currency": 3
-   },
-   "politician_led": true,
-   "progress_coded": false,
-   "promotion_path": "corroborated",
-   "ledger_class": null,
-   "new_facts": [],
-   "line": "A Trump loyalist heckled JD Vance at a Turning Point USA event, and the group removed 19 attendees' hotel rooms in response.",
-   "assembly_score": 0.19
-  },
-  {
-   "slot": "promoted",
-   "slot_label": "New",
-   "key": "5bd765f23ee3a7a3",
-   "title": "Poll: 70% of Americans fear AI could bring a doomsday event",
-   "beat": "tech",
-   "publisher_count": 3,
-   "publishers": [
-    "NPR",
-    "The Atlantic",
-    "Memeorandum"
-   ],
-   "urls": [
-    "//memeorandum.com/261220/p64",
-    "//npr.org/2026/12/20/nx-s1-6087209/timothee-chalamet-snl-ai",
-    "//theatlantic.com/culture/2026/12/something-has-timothee-chalamet-feeling-less-smug-about-ballet/689883"
-   ],
-   "scores": {
-    "emotional_load": 3,
-    "explainability": 4,
+    "emotional_load": 4,
+    "explainability": 3,
     "actionability": 2,
-    "conversational_currency": 3
+    "conversational_currency": 4
    },
    "politician_led": false,
-   "progress_coded": false,
-   "promotion_path": "corroborated",
    "ledger_class": null,
    "new_facts": [],
-   "line": "A new Washington Post-Ipsos poll finds 70% of Americans fear AI could lead to a doomsday event, with many wanting guardrails.",
-   "assembly_score": 0.17
+   "line": "Iran is escalating attacks on oil tankers as the US naval blockade of its ports continues, with its war-effort oil revenue at stake.",
+   "assembly_score": 0.71
   },
   {
-   "slot": "promoted",
-   "slot_label": "New",
-   "key": "50a581826b44c95d",
-   "title": "Spencer Pratt vows to stay in politics, threatens GOP's Thune at conference",
+   "slot": "flex",
+   "slot_label": "Flex",
+   "key": "41fccf3e00ef3e6b",
+   "title": "Iran orders government shutdown on Tuesday to save energy as U.S. sanctions tighten (CBS News)",
    "beat": "national",
-   "publisher_count": 2,
+   "publisher_count": 1,
    "publishers": [
-    "Fox News",
     "Memeorandum"
    ],
    "urls": [
-    "//foxnews.com/media/spencer-pratt-commits-staying-politics-amfest-threatens-find-patriot-farmer-challenge-thune",
-    "//memeorandum.com/261220/p66"
-   ],
-   "scores": {
-    "emotional_load": 1,
-    "explainability": 3,
-    "actionability": 1,
-    "conversational_currency": 2
-   },
-   "politician_led": false,
-   "progress_coded": false,
-   "promotion_path": "corroborated",
-   "ledger_class": null,
-   "new_facts": [],
-   "line": "Reality TV personality Spencer Pratt says he will stay in politics and threatens to back a challenger to Senate Republican leader John Thune.",
-   "assembly_score": -0.04
-  },
-  {
-   "slot": "promoted",
-   "slot_label": "New",
-   "key": "0f28758e803989a6",
-   "title": "Watch: Tomasz Schafernaker presents his last forecast for BBC",
-   "beat": "international",
-   "publisher_count": 2,
-   "publishers": [
-    "BBC",
-    "Daily Mail"
-   ],
-   "urls": [
-    "//bbc.co.uk/news/videos/ckgeedqwndrro?at_campaign=rss&at_medium=RSS",
-    "//dailymail.com/tvshowbiz/article-16384289/BBC-Weathers-Tomasz-Schafernaker-farewell-viewers-finale-25-years.html?ito=1490&ns_campaign=1490&ns_mchannel=rss"
+    "//memeorandum.com/261220/p92"
    ],
    "scores": {
     "emotional_load": 3,
@@ -394,757 +283,15 @@
     "conversational_currency": 3
    },
    "politician_led": false,
-   "progress_coded": false,
-   "promotion_path": "corroborated",
    "ledger_class": null,
    "new_facts": [],
    "line": "",
-   "assembly_score": -0.35
-  },
-  {
-   "slot": "promoted",
-   "slot_label": "New",
-   "key": "1e13d27bade12d4e",
-   "title": "Hizbollah supporters mobilise in central Beirut, deepening government stand-off",
-   "beat": "international",
-   "publisher_count": 3,
-   "publishers": [
-    "Financial Times",
-    "Al Jazeera",
-    "Daily Mail"
-   ],
-   "urls": [
-    "//aljazeera.com/video/newsfeed/2026/12/20/beirut-shooting-leaves-one-person-dead-after-hezbollah-rally?traffic_source=rss",
-    "//aljazeera.com/video/newsfeed/2026/12/20/lebanons-pm-reacts-after-shooting-death-at-hezbollah-protest?traffic_source=rss",
-    "//dailymail.com/news/article-16383933/Thousands-supporters-militant-group-Hezbollah-streets-Beirut-massive-anti-government-protest.html?ito=1490&ns_campaign=1490&ns_mchannel=rss",
-    "//ft.com/content/bda7bfbd-bb32-4816-ab83-0f5774e9f28a?syn-25a6b1a6=1"
-   ],
-   "scores": {
-    "emotional_load": 3,
-    "explainability": 3,
-    "actionability": 3,
-    "conversational_currency": 3
-   },
-   "politician_led": false,
-   "progress_coded": false,
-   "promotion_path": "corroborated",
-   "ledger_class": null,
-   "new_facts": [],
-   "line": "",
-   "assembly_score": -0.44
-  },
-  {
-   "slot": "promoted",
-   "slot_label": "New",
-   "key": "54a84042517e3997",
-   "title": "Briefings against King over Lords plan must stop, says No 10",
-   "beat": "international",
-   "publisher_count": 2,
-   "publishers": [
-    "BBC",
-    "Daily Mail"
-   ],
-   "urls": [
-    "//bbc.co.uk/news/articles/cwdr1rvyz3n7o?at_campaign=rss&at_medium=RSS",
-    "//dailymail.com/opinion/uk/article-16384075/ROBERT-HARDMAN-Labours-class-warriors-display-arrogance-born-ignorance.html?ito=1490&ns_campaign=1490&ns_mchannel=rss"
-   ],
-   "scores": {
-    "emotional_load": 3,
-    "explainability": 3,
-    "actionability": 3,
-    "conversational_currency": 3
-   },
-   "politician_led": false,
-   "progress_coded": false,
-   "promotion_path": "corroborated",
-   "ledger_class": null,
-   "new_facts": [],
-   "line": "",
-   "assembly_score": -0.54
-  },
-  {
-   "slot": "promoted",
-   "slot_label": "New",
-   "key": "a84e657922c2bc81",
-   "title": "NFL Week 15 games live, plus a referee's plea to Panthers fans before halftime",
-   "beat": "culture",
-   "publisher_count": 3,
-   "publishers": [
-    "Post and Courier",
-    "The Guardian",
-    "Fox News"
-   ],
-   "urls": [
-    "//foxnews.com/outkick-sports/nfl-referee-pleads-panthers-fans-hold-boos-hysterical-moment-halftime-bengals",
-    "//postandcourier.com/panthers-bengals/image_96b3ed23-918e-4dab-89d5-d91d1a7b26f2.html",
-    "//theguardian.com/sport/2026/dec/20/nfl-roundup-sunday-football-scores",
-    "//theguardian.com/sport/live/2026/dec/20/nfl-week-15-bengals-v-panthers-browns-v-giants-ravens-v-steelers-and-more-live"
-   ],
-   "scores": {
-    "emotional_load": 1,
-    "explainability": 4,
-    "actionability": 1,
-    "conversational_currency": 2
-   },
-   "politician_led": false,
-   "progress_coded": false,
-   "promotion_path": "corroborated",
-   "ledger_class": null,
-   "new_facts": [],
-   "line": "",
-   "assembly_score": -0.89
-  },
-  {
-   "slot": "promoted",
-   "slot_label": "New",
-   "key": "a729bf09ad4ccb3b",
-   "title": "Three NFL head coaches on the hot seat turn the heat higher with a day of brutal and inexplicable losses",
-   "beat": "national",
-   "publisher_count": 2,
-   "publishers": [
-    "Fox News",
-    "Fox 5 Atlanta"
-   ],
-   "urls": [
-    "//fox5atlanta.com/news/falcons-beat-commanders-after-late-fourth-down-touchdown",
-    "//foxnews.com/outkick-sports/three-nfl-head-coaches-hot-seat-turn-heat-higher-day-brutal-inexplicable-losses"
-   ],
-   "scores": {
-    "emotional_load": 3,
-    "explainability": 3,
-    "actionability": 3,
-    "conversational_currency": 3
-   },
-   "politician_led": false,
-   "progress_coded": false,
-   "promotion_path": "corroborated",
-   "ledger_class": null,
-   "new_facts": [],
-   "line": "",
-   "assembly_score": -1.16
-  },
-  {
-   "slot": "promoted",
-   "slot_label": "New",
-   "key": "9d62fe89987cbf12",
-   "title": "Deadly car explosion near Tehran sparks \u2018assassination\u2019 claims as Iran issues defiant warning",
-   "beat": "international",
-   "publisher_count": 2,
-   "publishers": [
-    "Fox News",
-    "ABC Australia"
-   ],
-   "urls": [
-    "//abc.net.au/news/2026-12-21/iran-targeted-assassination-car-explosion/107522346",
-    "//foxnews.com/world/deadly-car-explosion-near-tehran-sparks-assassination-claims-iran-issues-defiant-warning"
-   ],
-   "scores": {
-    "emotional_load": 3,
-    "explainability": 3,
-    "actionability": 3,
-    "conversational_currency": 3
-   },
-   "politician_led": false,
-   "progress_coded": false,
-   "promotion_path": "corroborated",
-   "ledger_class": null,
-   "new_facts": [],
-   "line": "",
-   "assembly_score": -1.19
-  },
-  {
-   "slot": "promoted",
-   "slot_label": "New",
-   "key": "183e48231bfe1d4c",
-   "title": "JD Vance and a fractured Republican Party",
-   "beat": "national",
-   "publisher_count": 2,
-   "publishers": [
-    "NBC News",
-    "Semafor"
-   ],
-   "urls": [
-    "//nbcnews.com/news/us-news/weekend-rundown-december-20-rcna615469",
-    "//semafor.com/article/12/20/2026/jd-vance-and-a-fractured-republican-party"
-   ],
-   "scores": {
-    "emotional_load": 3,
-    "explainability": 3,
-    "actionability": 3,
-    "conversational_currency": 3
-   },
-   "politician_led": false,
-   "progress_coded": false,
-   "promotion_path": "corroborated",
-   "ledger_class": null,
-   "new_facts": [],
-   "line": "",
-   "assembly_score": -1.23
-  },
-  {
-   "slot": "promoted",
-   "slot_label": "New",
-   "key": "38008fd60b400bd0",
-   "title": "Top U.S. U.N. posts set to go vacant amid turmoil and harassment allegations",
-   "beat": "international",
-   "publisher_count": 2,
-   "publishers": [
-    "New York Times",
-    "CBS News"
-   ],
-   "urls": [
-    "//cbsnews.com/news/us-posts-united-nations-vacant-turmoil-racist-sexist-harassment-diplomat",
-    "//nytimes.com/2026/12/20/us/politics/south-africa-us-ambassador-trump.html"
-   ],
-   "scores": {
-    "emotional_load": 2,
-    "explainability": 3,
-    "actionability": 1,
-    "conversational_currency": 2
-   },
-   "politician_led": true,
-   "progress_coded": false,
-   "promotion_path": "corroborated",
-   "ledger_class": null,
-   "new_facts": [],
-   "line": "Several top U.S. U.N. diplomatic posts are about to go vacant amid turmoil and harassment allegations, weakening American representation abroad.",
-   "assembly_score": -1.36
-  },
-  {
-   "slot": "promoted",
-   "slot_label": "New",
-   "key": "4a76022e19c3d87c",
-   "title": "'Dunesday' helps smash US box office record with $465m weekend",
-   "beat": "international",
-   "publisher_count": 3,
-   "publishers": [
-    "BBC",
-    "Financial Times",
-    "NBC News"
-   ],
-   "urls": [
-    "//bbc.co.uk/news/articles/cr3eejvq1z2jo?at_campaign=rss&at_medium=RSS",
-    "//ft.com/content/a9297b37-50b7-476b-9e6e-a853bba8138c?syn-25a6b1a6=1",
-    "//nbcnews.com/pop-culture/pop-culture-news/dunesday-dune-part-three-avengers-doomsday-box-office-history-rcna614624"
-   ],
-   "scores": {
-    "emotional_load": 3,
-    "explainability": 3,
-    "actionability": 3,
-    "conversational_currency": 3
-   },
-   "politician_led": false,
-   "progress_coded": false,
-   "promotion_path": "corroborated",
-   "ledger_class": null,
-   "new_facts": [],
-   "line": "",
-   "assembly_score": -1.44
-  },
-  {
-   "slot": "promoted",
-   "slot_label": "New",
-   "key": "b7992311abb1b3b4",
-   "title": "Israeli anti-government protests intensify",
-   "beat": "national",
-   "publisher_count": 3,
-   "publishers": [
-    "Semafor",
-    "ABC Australia",
-    "Memeorandum"
-   ],
-   "urls": [
-    "//abc.net.au/news/2026-12-21/israeli-protests-condemned-eisenkot-netanyahu/107522498",
-    "//memeorandum.com/261220/p50",
-    "//memeorandum.com/261220/p55",
-    "//semafor.com/article/12/20/2026/israeli-anti-government-protests-intensify"
-   ],
-   "scores": {
-    "emotional_load": 3,
-    "explainability": 3,
-    "actionability": 3,
-    "conversational_currency": 3
-   },
-   "politician_led": false,
-   "progress_coded": false,
-   "promotion_path": "corroborated",
-   "ledger_class": null,
-   "new_facts": [],
-   "line": "",
-   "assembly_score": -1.51
-  },
-  {
-   "slot": "promoted",
-   "slot_label": "New",
-   "key": "74f1bf7b5d8280ea",
-   "title": "Serbia to seek international help over arms factory blast",
-   "beat": "international",
-   "publisher_count": 2,
-   "publishers": [
-    "Deutsche Welle",
-    "Semafor"
-   ],
-   "urls": [
-    "//dw.com/en/serbia-to-seek-international-help-over-arms-factory-blast/a-80268491?maca=en-rss-en-all-1573-xml-mrss",
-    "//semafor.com/article/12/20/2026/us-intelligence-blames-russia-in-serbia-blast"
-   ],
-   "scores": {
-    "emotional_load": 3,
-    "explainability": 3,
-    "actionability": 3,
-    "conversational_currency": 3
-   },
-   "politician_led": false,
-   "progress_coded": false,
-   "promotion_path": "corroborated",
-   "ledger_class": null,
-   "new_facts": [],
-   "line": "",
-   "assembly_score": -1.64
-  },
-  {
-   "slot": "promoted",
-   "slot_label": "New",
-   "key": "82f592b2ad7014e8",
-   "title": "Beau Greaves advances to third round after comeback win",
-   "beat": "other",
-   "publisher_count": 2,
-   "publishers": [
-    "The Telegraph",
-    "ANSA"
-   ],
-   "urls": [
-    "//ansa.it/sito/notizie/sport/2026/12/20/a-londra-freccette-show-una-donna-abbatte-il-muro-al-mondiale_4b2670e7-0de2-4144-8d79-7b274e7e3624.html",
-    "//telegraph.co.uk/darts/2026/12/20/littler-sevada-greaves-live-score-world-darts-championship"
-   ],
-   "scores": {
-    "emotional_load": 1,
-    "explainability": 3,
-    "actionability": 1,
-    "conversational_currency": 1
-   },
-   "politician_led": false,
-   "progress_coded": false,
-   "promotion_path": "corroborated",
-   "ledger_class": null,
-   "new_facts": [],
-   "line": "Beau Greaves came back from behind to reach the third round of a sporting event, with a Mondiale-level women's darts match also noted in London.",
-   "assembly_score": -1.92
-  },
-  {
-   "slot": "promoted",
-   "slot_label": "New",
-   "key": "67358e0093166746",
-   "title": "Arsenal stumble at home as Manchester United press; Arteta linked with Nusa",
-   "beat": "culture",
-   "publisher_count": 2,
-   "publishers": [
-    "BBC",
-    "The Guardian"
-   ],
-   "urls": [
-    "//bbc.co.uk/sport/football/articles/c65yylgk5jn7o?at_campaign=rss&at_medium=RSS",
-    "//theguardian.com/football/2026/dec/20/mikel-arteta-mauricio-pochettino-arsenal-manchester-united-premier-league"
-   ],
-   "scores": {
-    "emotional_load": 1,
-    "explainability": 4,
-    "actionability": 1,
-    "conversational_currency": 2
-   },
-   "politician_led": false,
-   "progress_coded": false,
-   "promotion_path": "corroborated",
-   "ledger_class": null,
-   "new_facts": [],
-   "line": "",
-   "assembly_score": -2.06
-  },
-  {
-   "slot": "promoted",
-   "slot_label": "New",
-   "key": "c47559ea022150ba",
-   "title": "Berkeley County Sheriff Vehicle.JPG (copy) (Copy) (Copy)",
-   "beat": "national",
-   "publisher_count": 2,
-   "publishers": [
-    "Post and Courier",
-    "Fox 5 Atlanta"
-   ],
-   "urls": [
-    "//fox5atlanta.com/news/escaped-murder-suspect-considered-armed-dangerous-dekalb",
-    "//postandcourier.com/berkeley-county-sheriff-vehicle-jpg-copy-copy-copy/image_8e3d7fd9-80ed-435c-80a8-91e815fe7cbe.html",
-    "//postandcourier.com/news/crime/berkeley-county-deputies-arrest-huger-murder-suspect/article_57a1b274-9e19-42b3-92f3-6508f0707d71.html"
-   ],
-   "scores": {
-    "emotional_load": 3,
-    "explainability": 3,
-    "actionability": 3,
-    "conversational_currency": 3
-   },
-   "politician_led": false,
-   "progress_coded": false,
-   "promotion_path": "corroborated",
-   "ledger_class": null,
-   "new_facts": [],
-   "line": "",
-   "assembly_score": -2.06
-  },
-  {
-   "slot": "promoted",
-   "slot_label": "New",
-   "key": "a7de0e012d46f7b3",
-   "title": "\u2018Dune\u2019 director says \u2018there\u2019s no AI in the film\u2019",
-   "beat": "tech",
-   "publisher_count": 2,
-   "publishers": [
-    "TechCrunch",
-    "500ish"
-   ],
-   "urls": [
-    "//spyglass.org/dune-missed-its-ai-moment",
-    "//techcrunch.com/2026/12/20/dune-director-says-theres-no-ai-in-the-film"
-   ],
-   "scores": {
-    "emotional_load": 3,
-    "explainability": 3,
-    "actionability": 3,
-    "conversational_currency": 3
-   },
-   "politician_led": false,
-   "progress_coded": false,
-   "promotion_path": "corroborated",
-   "ledger_class": null,
-   "new_facts": [],
-   "line": "",
-   "assembly_score": -2.41
-  },
-  {
-   "slot": "promoted",
-   "slot_label": "New",
-   "key": "9ec616ae7bf1c0f5",
-   "title": "Manchester United bottom of Premier League at Christmas after Arsenal resist barrage",
-   "beat": "international",
-   "publisher_count": 4,
-   "publishers": [
-    "BBC",
-    "The Guardian",
-    "The Telegraph",
-    "ABC Australia"
-   ],
-   "urls": [
-    "//abc.net.au/news/2026-12-21/manchester-united-bottom-of-the-english-premier-league/107522522",
-    "//bbc.co.uk/sport/football/articles/c6jrrd7gr1d2o?at_campaign=rss&at_medium=RSS",
-    "//bbc.co.uk/sport/football/articles/cj200r4ev26po?at_campaign=rss&at_medium=RSS",
-    "//bbc.co.uk/sport/football/videos/cxr5g11e830do?at_campaign=rss&at_medium=RSS",
-    "//telegraph.co.uk/football/2026/12/20/arsenal-vs-man-utd-live-score-premier-league-latest-updates",
-    "//theguardian.com/football/2026/dec/20/arsenal-manchester-united-premier-league-match-report"
-   ],
-   "scores": {
-    "emotional_load": 3,
-    "explainability": 3,
-    "actionability": 3,
-    "conversational_currency": 3
-   },
-   "politician_led": false,
-   "progress_coded": false,
-   "promotion_path": "corroborated",
-   "ledger_class": null,
-   "new_facts": [],
-   "line": "",
-   "assembly_score": -2.65
-  },
-  {
-   "slot": "promoted",
-   "slot_label": "New",
-   "key": "9de37dbeb2189529",
-   "title": "SpaceX aborts test flight of Starship, largest rocket ever flown",
-   "beat": "national",
-   "publisher_count": 2,
-   "publishers": [
-    "CNBC",
-    "Space.com"
-   ],
-   "urls": [
-    "//cnbc.com/2026/12/20/spacex-elon-musk-starship-test-flight.html",
-    "//space.com/space-exploration/launches-spacecraft/spacex-aborts-starship-flight-16-launch-due-to-pad-fuel-leak-video"
-   ],
-   "scores": {
-    "emotional_load": 3,
-    "explainability": 3,
-    "actionability": 3,
-    "conversational_currency": 3
-   },
-   "politician_led": false,
-   "progress_coded": false,
-   "promotion_path": "corroborated",
-   "ledger_class": null,
-   "new_facts": [],
-   "line": "",
-   "assembly_score": -2.73
-  },
-  {
-   "slot": "promoted",
-   "slot_label": "New",
-   "key": "cb48bc34a0a5cc15",
-   "title": "Prince Louis beams as he helps William and Kate drag tree home before posing up with George and Charlotte in Christmas card pictures",
-   "beat": "international",
-   "publisher_count": 2,
-   "publishers": [
-    "ABC Australia",
-    "Daily Mail"
-   ],
-   "urls": [
-    "//abc.net.au/news/2026-12-21/prince-william-princess-catherine-christmas-tree-photos/107522520",
-    "//dailymail.com/news/article-16383533/William-Kate-Christmas-card-George-Charlotte-Louis-tree.html?ito=1490&ns_campaign=1490&ns_mchannel=rss"
-   ],
-   "scores": {
-    "emotional_load": 3,
-    "explainability": 3,
-    "actionability": 3,
-    "conversational_currency": 3
-   },
-   "politician_led": false,
-   "progress_coded": false,
-   "promotion_path": "corroborated",
-   "ledger_class": null,
-   "new_facts": [],
-   "line": "",
-   "assembly_score": -3.2
-  },
-  {
-   "slot": "promoted",
-   "slot_label": "New",
-   "key": "58f6bc3e7be7f092",
-   "title": "Ohio mother charged in deadly shootings of 2 girls fired at 1 who ran away, prosecutor says",
-   "beat": "national",
-   "publisher_count": 2,
-   "publishers": [
-    "Fox 5 Atlanta",
-    "Fox 5 DC"
-   ],
-   "urls": [
-    "//fox5atlanta.com/news/ohio-mother-charged-deadly-shootings-2-girls-fired-when-1-ran-prosecutor-says",
-    "//fox5dc.com/news/ohio-mother-charged-deadly-shootings-2-girls-fired-when-1-ran-prosecutor-says"
-   ],
-   "scores": {
-    "emotional_load": 3,
-    "explainability": 3,
-    "actionability": 3,
-    "conversational_currency": 3
-   },
-   "politician_led": false,
-   "progress_coded": false,
-   "promotion_path": "corroborated",
-   "ledger_class": null,
-   "new_facts": [],
-   "line": "",
-   "assembly_score": -3.28
-  },
-  {
-   "slot": "promoted",
-   "slot_label": "New",
-   "key": "e0ed8673d540430d",
-   "title": "Local New York governments sue Trump over Lake Ontario name change",
-   "beat": "international",
-   "publisher_count": 2,
-   "publishers": [
-    "Al Jazeera",
-    "Memeorandum"
-   ],
-   "urls": [
-    "//aljazeera.com/news/2026/12/20/local-new-york-governments-sue-trump-over-lake-ontario-name-change?traffic_source=rss",
-    "//memeorandum.com/261220/p58"
-   ],
-   "scores": {
-    "emotional_load": 3,
-    "explainability": 3,
-    "actionability": 3,
-    "conversational_currency": 3
-   },
-   "politician_led": false,
-   "progress_coded": false,
-   "promotion_path": "corroborated",
-   "ledger_class": null,
-   "new_facts": [],
-   "line": "",
-   "assembly_score": -3.31
-  },
-  {
-   "slot": "promoted",
-   "slot_label": "New",
-   "key": "8974e8f1779e264a",
-   "title": "Iran orders one-day government shutdown to save energy",
-   "beat": "national",
-   "publisher_count": 2,
-   "publishers": [
-    "Al Jazeera",
-    "CBS News"
-   ],
-   "urls": [
-    "//aljazeera.com/news/2026/12/20/who-is-irans-new-oil-minister-hamid-bovard?traffic_source=rss",
-    "//cbsnews.com/news/iran-government-shutdown-save-energy-us-sanctions"
-   ],
-   "scores": {
-    "emotional_load": 3,
-    "explainability": 3,
-    "actionability": 3,
-    "conversational_currency": 3
-   },
-   "politician_led": false,
-   "progress_coded": false,
-   "promotion_path": "corroborated",
-   "ledger_class": null,
-   "new_facts": [],
-   "line": "",
-   "assembly_score": -3.91
-  },
-  {
-   "slot": "promoted",
-   "slot_label": "New",
-   "key": "1118ee51e0da109b",
-   "title": "Quote of the Day",
-   "beat": "national",
-   "publisher_count": 2,
-   "publishers": [
-    "Memeorandum",
-    "Political Wire"
-   ],
-   "urls": [
-    "//memeorandum.com/261220/p51",
-    "//politicalwire.com/2026/12/20/quote-of-the-day-4649"
-   ],
-   "scores": {
-    "emotional_load": 3,
-    "explainability": 3,
-    "actionability": 3,
-    "conversational_currency": 3
-   },
-   "politician_led": false,
-   "progress_coded": false,
-   "promotion_path": "corroborated",
-   "ledger_class": null,
-   "new_facts": [],
-   "line": "",
-   "assembly_score": -4.48
-  },
-  {
-   "slot": "promoted",
-   "slot_label": "New",
-   "key": "c2038274c181a68b",
-   "title": "Anthropic-owned open-source JavaScript runtime Bun ships v1.5 with an ahead-of-time compiler that it says cut Claude Code's memory and CPU use by 40% each (Paul Sawers/The New Stack)",
-   "beat": "tech",
-   "publisher_count": 2,
-   "publishers": [
-    "CNBC",
-    "Techmeme"
-   ],
-   "urls": [
-    "//cnbc.com/2026/12/20/anthropic-ai-claude.html",
-    "//techmeme.com/261220/p16"
-   ],
-   "scores": {
-    "emotional_load": 3,
-    "explainability": 3,
-    "actionability": 3,
-    "conversational_currency": 3
-   },
-   "politician_led": false,
-   "progress_coded": false,
-   "promotion_path": "corroborated",
-   "ledger_class": null,
-   "new_facts": [],
-   "line": "",
-   "assembly_score": -4.71
+   "assembly_score": 3.65
   }
  ],
  "excluded_sample": [
   {
    "title": "Mon, Dec. 21 Electoral Vote Predictor",
-   "why": "triage verdict NO"
-  },
-  {
-   "title": "\u2018Avengers: Doomsday\u2019 Rakes In $975 Million Globally Despite Poor Reviews",
-   "why": "triage verdict NO"
-  },
-  {
-   "title": "Timoth\u00e9e Chalamet closes SNL with a plea for AI guardrails",
-   "why": "triage verdict NO"
-  },
-  {
-   "title": "First look: A fairy-tale comedy about a troll, a ghost and a witch",
-   "why": "triage verdict NO"
-  },
-  {
-   "title": "Do it for the plot",
-   "why": "triage verdict NO"
-  },
-  {
-   "title": "\u2018Concentration of power\u2019 in companies is one of the \u2018biggest challenges\u2019 for society: Former AmEx CEO",
-   "why": "triage verdict NO"
-  },
-  {
-   "title": "C'\u00e8 solo l'Inter in scia della super Lazio. Il Napoli non vince pi\u00f9, ma Allegri resta",
-   "why": "triage verdict NO"
-  },
-  {
-   "title": "Strictly Come Dancing Christmas Special First Look: Angela Rippon and Ashley Roberts lead the returning stars as pro Neil Jones finally gets a partner before his departure",
-   "why": "triage verdict NO"
-  },
-  {
-   "title": "Farmer who is 'not the best swimmer' becomes first to conquer Darling River",
-   "why": "triage verdict NO"
-  },
-  {
-   "title": "Beau Greaves into third round after phenomenal comeback",
-   "why": "triage verdict NO"
-  },
-  {
-   "title": "Tiny Trumpy Rep\u2019s Undignified Campaign Launch Spot Exposed",
-   "why": "triage verdict NO"
-  },
-  {
-   "title": "Royal Variety Performance is lauded as a 'welcome break from soaps and quizzes' by viewers as host Jason Manford pokes fun at Number 10 North and quips 'Buckingham Palace will be next'",
-   "why": "triage verdict NO"
-  },
-  {
-   "title": "Arsenal eye winger Nusa as Arteta bids to boost attack",
-   "why": "triage verdict NO"
-  },
-  {
-   "title": "Can Trump Save the GOP in 2028? (Matthew Continetti/Wall Street Journal)",
-   "why": "triage verdict NO"
-  },
-  {
-   "title": "NFL week 15: Bengals v Panthers, Browns v Giants, Ravens v Steelers, and more \u2013 live",
-   "why": "triage verdict NO"
-  },
-  {
-   "title": "Strictly's Cach Mercer and Maddie Ingoldsby fuel romance rumours with cosy snap at the final after he called her 'the greatest addition to his life'",
-   "why": "triage verdict NO"
-  },
-  {
-   "title": "Sherrill will opt New Jersey into Trump\u2019s federal education scholarship program",
-   "why": "triage verdict NO"
-  },
-  {
-   "title": "Man critically injured in axe attack north of Sunshine Coast",
-   "why": "triage verdict NO"
-  },
-  {
-   "title": "Skier gives up maiden podium after 'vile, hurtful and devastating' comments",
-   "why": "triage verdict NO"
-  },
-  {
-   "title": "Eamonn Holmes' girlfriend Katie Alexander heads out on coffee run as it's revealed late TV star had secretly proposed and was planning on giving her 'the perfect ring'",
-   "why": "triage verdict NO"
-  },
-  {
-   "title": "Swapping the Chancellor's hat for something more festive! John Healey dons Christmas attire for the darts",
-   "why": "triage verdict NO"
-  },
-  {
-   "title": "Georgia Toffolo is pregnant! Made In Chelsea star reveals she's expecting her first child with husband James Watt after sharing their year-long struggle to conceive",
    "why": "triage verdict NO"
   },
   {
@@ -1192,7 +339,83 @@
    "why": "triage verdict NO"
   },
   {
+   "title": "First look: A fairy-tale comedy about a troll, a ghost and a witch",
+   "why": "triage verdict NO"
+  },
+  {
    "title": "By Malene Birger Pre-Fall 2027",
+   "why": "triage verdict NO"
+  },
+  {
+   "title": "Ermanno Scervino Resort 2027",
+   "why": "triage verdict NO"
+  },
+  {
+   "title": "The Papers: 'PM orders briefing inquiry' and 'Dementia jab offers major hope'",
+   "why": "triage verdict NO"
+  },
+  {
+   "title": "Olivia Rodrigo on writing 250 songs for her new album and feeling pressure after \"SOUR\"",
+   "why": "triage verdict NO"
+  },
+  {
+   "title": "Sources: Tencent-backed Chinese digital healthcare platform WeDoctor is considering reviving its Hong Kong IPO plans for H2 2027, potentially raising up to $1B (Zoe SL Chan/South China Morning Post)",
+   "why": "triage verdict NO"
+  },
+  {
+   "title": "Debbie Dingell warns Gavin Newsom's California record won't impress voters ahead of possible 2028 launch",
+   "why": "triage verdict NO"
+  },
+  {
+   "title": "Are you using your dehumidifier wrong? Three expert tips on how to get the most out of them",
+   "why": "triage verdict NO"
+  },
+  {
+   "title": "42 Sexy Movies That Are Horny, Steamy, and Available to Stream",
+   "why": "triage verdict NO"
+  },
+  {
+   "title": "Saving Democracy From the Voters (Roger Kimball/American Greatness)",
+   "why": "triage verdict NO"
+  },
+  {
+   "title": "Fernando Mendoza's 'miracle' touchdown run should give Raiders fans faith in the team's future",
+   "why": "triage verdict NO"
+  },
+  {
+   "title": "Spencer Pratt commits to staying in politics at AmFest, threatens to find \u2018patriot farmer\u2019 to challenge Thune",
+   "why": "triage verdict NO"
+  },
+  {
+   "title": "NORAD puts Santa Claus on its radar as beloved Christmas Eve military tradition enters its 71st year",
+   "why": "triage verdict NO"
+  },
+  {
+   "title": "Do it for the plot",
+   "why": "triage verdict NO"
+  },
+  {
+   "title": "\u2018Concentration of power\u2019 in companies is one of the \u2018biggest challenges\u2019 for society: Former AmEx CEO",
+   "why": "triage verdict NO"
+  },
+  {
+   "title": "C'\u00e8 solo l'Inter in scia della super Lazio. Il Napoli non vince pi\u00f9, ma Allegri resta",
+   "why": "triage verdict NO"
+  },
+  {
+   "title": "Farmer who is 'not the best swimmer' becomes first to conquer Darling River",
+   "why": "triage verdict NO"
+  },
+  {
+   "title": "Tiny Trumpy Rep\u2019s Undignified Campaign Launch Spot Exposed",
+   "why": "triage verdict NO"
+  },
+  {
+   "title": "Royal Variety Performance is lauded as a 'welcome break from soaps and quizzes' by viewers as host Jason Manford pokes fun at Number 10 North and quips 'Buckingham Palace will be next'",
+   "why": "triage verdict NO"
+  },
+  {
+   "title": "Strictly's Cach Mercer and Maddie Ingoldsby fuel romance rumours with cosy snap at the final after he called her 'the greatest addition to his life'",
    "why": "triage verdict NO"
   }
  ]
