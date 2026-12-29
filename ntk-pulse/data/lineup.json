@@ -1,5 +1,5 @@
 {
- "assembled_at": "2026-12-29T02:48:45.068907+00:00",
+ "assembled_at": "2026-12-29T12:03:43.565067+00:00",
  "slot_plan": "A",
  "displacement": "MANUAL",
  "daytype": "weekday",
@@ -7,32 +7,38 @@
   8,
   10
  ],
- "actual_size": 32,
+ "actual_size": 10,
  "lint_failures": [
-  "under 3 fully self-contained items"
+  "under 3 fully self-contained items",
+  "no item answers 'what do I do with this'"
  ],
- "slots_unfilled": [],
+ "slots_unfilled": [
+  "The group chat"
+ ],
  "stories": [
   {
    "slot": "unavoidable",
    "slot_label": "Unavoidable",
-   "key": "2194f0e0fb023af6",
-   "title": "US strikes Cuban military sites in Havana; Trump vows more action",
+   "key": "4b366ebc4a0e07fb",
+   "title": "U.S. strikes Cuba's drone and missile program; U.N. Security Council to meet",
    "beat": "international",
-   "publisher_count": 5,
+   "publisher_count": 6,
    "publishers": [
-    "BBC",
     "NPR",
-    "New York Times",
-    "Al Jazeera",
-    "Daily Mail"
+    "The Guardian",
+    "ABC News",
+    "Techmeme",
+    "Memeorandum",
+    "Political Wire"
    ],
    "urls": [
-    "//aljazeera.com/news/2026/12/29/what-does-the-us-stand-to-gain-from-attacking-cuba?traffic_source=rss",
-    "//bbc.co.uk/news/articles/c6d99q3lgje4o?at_campaign=rss&at_medium=RSS",
-    "//dailymail.com/news/article-16398621/not-finished-Cuba-Trump-threatens-US-attacks-Havana.html?ito=1490&ns_campaign=1490&ns_mchannel=rss",
-    "//npr.org/2026/12/28/nx-s1-6093887/cuba-vows-defiance-after-u-s-military-strikes",
-    "//nytimes.com/2026/12/28/world/americas/cuba-us-military-strikes-drones-retaliation.html"
+    "//abcnews.com/International/live-updates/cuba-strike-live-updates-trump-us-targeted-cuban?id=139205514",
+    "//memeorandum.com/261229/p3",
+    "//npr.org/2026/12/29/nx-s1-6095061/un-security-council-emergency-meeting-trump-cuba-attack",
+    "//politicalwire.com/2026/12/29/how-trump-landed-on-cuba-warning-shot",
+    "//techmeme.com/261229/p1",
+    "//theguardian.com/us-news/2026/dec/29/cuba-trump-war",
+    "//theguardian.com/world/2026/dec/29/cubans-cuba-impact-us-military-action-havana-strike"
    ],
    "scores": {
     "emotional_load": 4,
@@ -43,46 +49,48 @@
    "politician_led": true,
    "ledger_class": null,
    "new_facts": [],
-   "line": "US air strikes hit Cuban military sites in Havana, with Trump calling Cuba's drone and missile programme a threat and promising more.",
-   "assembly_score": 5.36
+   "line": "U.S. strikes on Cuban drone and missile sites drew condemnation, and the U.N. Security Council will meet on it Tuesday.",
+   "assembly_score": 5.8
   },
   {
    "slot": "money_me",
    "slot_label": "Money & me",
-   "key": "693e044c298a9512",
-   "title": "Alone Australia winner says attempted $1,000 loan in her name was blocked by credit freeze",
-   "beat": "tech",
-   "publisher_count": 1,
+   "key": "af428ae3a004d95a",
+   "title": "Poundstretcher files notice to appoint administrators, putting 3,000 jobs at risk",
+   "beat": "business",
+   "publisher_count": 2,
    "publishers": [
-    "ABC Australia"
+    "BBC",
+    "Daily Mail"
    ],
    "urls": [
-    "//abc.net.au/news/2026-12-29/gina-chick-explains-how-shes-fighting-the-hackapocalypse/107540652"
+    "//bbc.co.uk/news/articles/cq999y8ezkxxo?at_campaign=rss&at_medium=RSS",
+    "//dailymail.com/news/article-16399397/Poundstretcher-confirms-calling-administrators-jobs-risk.html?ito=1490&ns_campaign=1490&ns_mchannel=rss"
    ],
    "scores": {
-    "emotional_load": 2,
+    "emotional_load": 3,
     "explainability": 4,
-    "actionability": 4,
-    "conversational_currency": 2
+    "actionability": 2,
+    "conversational_currency": 3
    },
    "politician_led": false,
    "ledger_class": null,
    "new_facts": [],
-   "line": "A reality TV winner says someone tried to take a $1,000 loan in her name, blocked only by a credit freeze.",
-   "assembly_score": 3.84
+   "line": "Discount chain Poundstretcher, with about 3,000 staff and 300 shops, has filed to appoint administrators while it seeks a buyer.",
+   "assembly_score": 4.24
   },
   {
    "slot": "body_mind",
    "slot_label": "Body & mind",
-   "key": "80d3d1d920894105",
-   "title": "Endoscopists' Adenoma Detection Rate Tied to Lower CRC Incidence",
-   "beat": "health",
+   "key": "e13f8f2fb65c52b1",
+   "title": "Super-close exoplanet Proxima c might exist!",
+   "beat": "science",
    "publisher_count": 1,
    "publishers": [
-    "MedPage Today"
+    "EarthSky"
    ],
    "urls": [
-    "//medpagetoday.com/hematologyoncology/coloncancer/124440"
+    "//earthsky.org/space/exoplanet-proxima-c-proxima-centauri-gaia"
    ],
    "scores": {
     "emotional_load": 3,
@@ -94,20 +102,22 @@
    "ledger_class": null,
    "new_facts": [],
    "line": "",
-   "assembly_score": -0.31
+   "assembly_score": 3.34
   },
   {
    "slot": "work_machines",
    "slot_label": "Work & machines",
-   "key": "801a20d27731f763",
-   "title": "Anthropic removes a Claude Desktop \"fraud prevention\" test that profiled devices on <10% of personal accounts, says its iOS and Android apps had a similar test (Claude Support)",
+   "key": "234acefc53c0ffe2",
+   "title": "Getting Government Contracts Is the New Government Efficiency",
    "beat": "tech",
-   "publisher_count": 1,
+   "publisher_count": 2,
    "publishers": [
-    "Techmeme"
+    "Wired",
+    "Political Wire"
    ],
    "urls": [
-    "//techmeme.com/261228/p23"
+    "//politicalwire.com/2026/12/29/getting-government-contracts-is-the-new-efficiency",
+    "//wired.com/story/expired-tired-wired-government-efficiency-contracts"
    ],
    "scores": {
     "emotional_load": 3,
@@ -119,172 +129,169 @@
    "ledger_class": null,
    "new_facts": [],
    "line": "",
-   "assembly_score": 3.05
-  },
-  {
-   "slot": "group_chat",
-   "slot_label": "The group chat",
-   "key": "08356ee5a7e00223",
-   "title": "California school board member resigns amid 32 felony charges",
-   "beat": "education",
-   "publisher_count": 1,
-   "publishers": [
-    "Fox News"
-   ],
-   "urls": [
-    "//foxnews.com/media/california-school-board-member-who-campaigned-protecting-students-from-ice-resigns-amid-32-felony-charges"
-   ],
-   "scores": {
-    "emotional_load": 2,
-    "explainability": 4,
-    "actionability": 1,
-    "conversational_currency": 3
-   },
-   "politician_led": true,
-   "ledger_class": null,
-   "new_facts": [],
-   "line": "A California school board member who campaigned on protecting students from ICE has resigned while facing 32 felony charges.",
-   "assembly_score": 3.17
+   "assembly_score": 3.76
   },
   {
    "slot": "elsewhere",
    "slot_label": "Elsewhere, but here",
-   "key": "57b7f34f4b664de8",
-   "title": "Trump's Cuba strikes split the America First movement over another war",
+   "key": "cb43461e9020e112",
+   "title": "Legal experts question whether a US strike on Cuba would be constitutional",
    "beat": "international",
-   "publisher_count": 3,
+   "publisher_count": 4,
    "publishers": [
-    "Talking Points Memo",
-    "Memeorandum",
-    "Political Wire"
+    "Fox News",
+    "France 24",
+    "Daily Mail",
+    "Memeorandum"
    ],
    "urls": [
-    "//memeorandum.com/261228/p135",
-    "//memeorandum.com/261228/p144",
-    "//politicalwire.com/2026/12/28/cuba-strike-complicates-vances-path-to-2028",
-    "//politicalwire.com/2026/12/28/republicans-who-backed-iran-action-balk-at-cuba",
-    "//politicalwire.com/2026/12/28/trumps-cuba-strikes-reopen-maga-wounds",
-    "//talkingpointsmemo.com/news/most-of-america-first-is-opposed-to-trumps-cuba-strikes-some-see-an-opportunity"
+    "//dailymail.com/news/article-16399041/The-unbelievably-sophisticated-drones-Trump-claims-Cuba-developed-attack-US-you-buy-Amazon-50.html?ito=1490&ns_campaign=1490&ns_mchannel=rss",
+    "//foxnews.com/politics/trumps-havana-strike-lights-fuse-war-powers-showdown",
+    "//france24.com/en/video/20261229-the-legality-of-attacking-cuba-legal-experts-say-us-strikes-may-be-unconstitutional",
+    "//memeorandum.com/261229/p5"
    ],
    "scores": {
-    "emotional_load": 3,
-    "explainability": 4,
+    "emotional_load": 4,
+    "explainability": 3,
     "actionability": 2,
     "conversational_currency": 4
    },
    "politician_led": true,
    "ledger_class": null,
    "new_facts": [],
-   "line": "Trump's strikes on Cuba are alarming parts of the America First base, which fears another open-ended military conflict like Iran.",
-   "assembly_score": 5.01
+   "line": "Trump has claimed Cuba built advanced attack drones, while legal experts question whether any US strike on Cuba would be constitutional.",
+   "assembly_score": 5.04
   },
   {
    "slot": "close",
    "slot_label": "The close",
-   "key": "a315afa397f5755d",
-   "title": "Who runs Cuba, and six decades of failed US covert efforts against it",
-   "beat": "international",
-   "publisher_count": 2,
-   "publishers": [
-    "Financial Times",
-    "Jeff Stein (SpyTalk)"
-   ],
-   "urls": [
-    "//ft.com/content/5153bebc-6f3d-48c0-adc4-ad0711c36b72?syn-25a6b1a6=1",
-    "//spytalk.co/p/us-v-cuba-six-decades-of-failure"
-   ],
-   "scores": {
-    "emotional_load": 2,
-    "explainability": 3,
-    "actionability": 1,
-    "conversational_currency": 2
-   },
-   "politician_led": true,
-   "ledger_class": null,
-   "new_facts": [],
-   "line": "US-Cuba tensions are drawing attention to Havana's leadership and six decades of covert US efforts that largely failed.",
-   "assembly_score": 2.58
-  },
-  {
-   "slot": "unavoidable",
-   "slot_label": "Unavoidable",
-   "key": "0fbbbae27b709499",
-   "title": "U.S. strikes damage Havana port buildings as Cuba rejects concessions",
-   "beat": "international",
-   "publisher_count": 5,
-   "publishers": [
-    "Financial Times",
-    "Washington Post",
-    "Al Jazeera",
-    "Fox News",
-    "Political Wire"
-   ],
-   "urls": [
-    "//aljazeera.com/news/liveblog/2026/12/29/us-strikes-cuba-live-havana-slams-imperial-aggression-vows-to-prevail?traffic_source=rss",
-    "//foxnews.com/world/after-u-s-strikes-havana-florida-official-warns-drone-danger-far-from-over",
-    "//ft.com/content/dd340af7-5b38-408c-b66c-db241ef2b1b5?syn-25a6b1a6=1",
-    "//politicalwire.com/2026/12/28/cuban-president-denies-u-s-talks",
-    "//washingtonpost.com/investigations/2026/12/28/photos-videos-show-extent-damage-us-strikes-cuba"
-   ],
-   "scores": {
-    "emotional_load": 4,
-    "explainability": 4,
-    "actionability": 2,
-    "conversational_currency": 5
-   },
-   "politician_led": true,
-   "ledger_class": null,
-   "new_facts": [],
-   "line": "U.S. strikes reportedly hit Havana port, damaging at least eight buildings, and Cuba's government vows to resist.",
-   "assembly_score": 5.01
-  },
-  {
-   "slot": "unavoidable",
-   "slot_label": "Unavoidable",
-   "key": "7880bd9fb52ad752",
-   "title": "Trump's Cuba strike is testing how far Republicans will follow him",
+   "key": "8c8983212a6da5ba",
+   "title": "Democrats renew Supreme Court reform push ahead of midterms",
    "beat": "national",
-   "publisher_count": 6,
+   "publisher_count": 3,
    "publishers": [
-    "Yahoo News",
-    "CBS News",
-    "Daily Beast",
-    "Daily Mail",
+    "Fox News",
     "Memeorandum",
     "Political Wire"
    ],
    "urls": [
-    "//cbsnews.com/news/cuba-strikes-trump-havana-congress-reactions-war-powers",
-    "//dailymail.com/news/article-16398153/Ro-Khanna-demands-Trumps-impeachment-Cuba.html?ito=1490&ns_campaign=1490&ns_mchannel=rss",
-    "//memeorandum.com/261228/p138",
-    "//politicalwire.com/2026/12/28/democrats-have-no-appetite-to-impeach-trump-over-cuba",
-    "//thedailybeast.com/kamala-harris-demands-democrats-put-a-stop-to-trump",
-    "//yahoo.com/news/politics/articles/weakened-trump-tests-limits-republican-213056245.html"
+    "//foxnews.com/opinion/democrats-supreme-court-strategy-could-guarantee-radical-agenda",
+    "//memeorandum.com/261229/p14",
+    "//politicalwire.com/2026/12/29/democrats-renew-push-for-supreme-court-reform"
+   ],
+   "scores": {
+    "emotional_load": 2,
+    "explainability": 4,
+    "actionability": 2,
+    "conversational_currency": 3
+   },
+   "politician_led": true,
+   "ledger_class": null,
+   "new_facts": [],
+   "line": "Democrats are renewing calls to reform the Supreme Court as they push into the midterm campaign, with competing takes on whether it helps or hurts them.",
+   "assembly_score": 4.51
+  },
+  {
+   "slot": "unavoidable",
+   "slot_label": "Unavoidable",
+   "key": "9e285d70bb3b078f",
+   "title": "Trump vows to oust Cuba's rulers after strikes; analysts doubt a transition can work",
+   "beat": "international",
+   "publisher_count": 3,
+   "publishers": [
+    "Yahoo News",
+    "Fox News",
+    "Semafor"
+   ],
+   "urls": [
+    "//foxnews.com/world/inside-financial-empire-behind-cubas-communist-regime",
+    "//semafor.com/article/12/29/2026/trump-vows-cuba-regime-change",
+    "//yahoo.com/news/politics/live/trump-says-he-ordered-us-to-launch-precision-strike-on-cuba-live-updates-143038679.html"
    ],
    "scores": {
     "emotional_load": 3,
     "explainability": 3,
-    "actionability": 3,
-    "conversational_currency": 3
+    "actionability": 2,
+    "conversational_currency": 4
    },
-   "politician_led": false,
+   "politician_led": true,
    "ledger_class": null,
    "new_facts": [],
-   "line": "",
-   "assembly_score": 3.43
+   "line": "The Trump administration says it will pursue regime change in Cuba after strikes on the island, though analysts doubt a workable transition exists.",
+   "assembly_score": 4.8
+  },
+  {
+   "slot": "unavoidable",
+   "slot_label": "Unavoidable",
+   "key": "5dd292ae7527b0ee",
+   "title": "Report: Trump discussed attack plans against Cuba",
+   "beat": "international",
+   "publisher_count": 3,
+   "publishers": [
+    "Daily Beast",
+    "Memeorandum",
+    "Political Wire"
+   ],
+   "urls": [
+    "//memeorandum.com/261229/p9",
+    "//politicalwire.com/2026/12/29/inside-trumps-cuba-attack-plans",
+    "//thedailybeast.com/real-sick-reason-for-trumps-late-night-attack-exposed"
+   ],
+   "scores": {
+    "emotional_load": 3,
+    "explainability": 4,
+    "actionability": 2,
+    "conversational_currency": 4
+   },
+   "politician_led": true,
+   "ledger_class": null,
+   "new_facts": [],
+   "line": "Reporting says President Trump has discussed attack plans against Cuba, raising the risk of U.S. military action in the Caribbean.",
+   "assembly_score": 4.59
   },
   {
    "slot": "flex",
    "slot_label": "Flex",
-   "key": "f3547fe72b62ce14",
-   "title": "Jonesboro council meets without ousted mayor as court accepts appeal",
-   "beat": "national",
+   "key": "0dbcecb1b302a5ed",
+   "title": "UK says it can't back US strike on Cuba, Miliband cites no legal evidence",
+   "beat": "international",
+   "publisher_count": 4,
+   "publishers": [
+    "Financial Times",
+    "Al Jazeera",
+    "Daily Mail",
+    "Memeorandum"
+   ],
+   "urls": [
+    "//aljazeera.com/video/newsfeed/2026/12/29/britain-cannot-support-us-strike-on-cuba-foreign-secretary-says?traffic_source=rss",
+    "//dailymail.com/news/article-16399059/Miliband-says-Britain-support-Trumps-strike-against-Cuba-seen-evidence-legal-amid-pressure-Labour-MPs-Burnham-condemn-US-President.html?ito=1490&ns_campaign=1490&ns_mchannel=rss",
+    "//ft.com/content/7443e82f-cae5-4f8d-ab7a-cc03ed3fe6cd?syn-25a6b1a6=1",
+    "//memeorandum.com/261229/p12"
+   ],
+   "scores": {
+    "emotional_load": 3,
+    "explainability": 4,
+    "actionability": 2,
+    "conversational_currency": 3
+   },
+   "politician_led": true,
+   "ledger_class": null,
+   "new_facts": [],
+   "line": "UK Foreign Secretary Miliband says Britain cannot support a US strike on Cuba and has not seen evidence it is legal.",
+   "assembly_score": 4.42
+  },
+  {
+   "slot": "flex",
+   "slot_label": "Flex",
+   "key": "71b07fe808c524e5",
+   "title": "Fact check: Old videos falsely linked to US attack on Cuba",
+   "beat": "international",
    "publisher_count": 1,
    "publishers": [
-    "Fox 5 Atlanta"
+    "Deutsche Welle"
    ],
    "urls": [
-    "//fox5atlanta.com/news/jonesboro-council-meet-court-accepts-ousted-mayors-appeal"
+    "//dw.com/en/fact-check-old-videos-falsely-linked-to-us-attack-on-cuba/a-80311775?maca=en-rss-en-all-1573-xml-mrss"
    ],
    "scores": {
     "emotional_load": 3,
@@ -296,671 +303,7 @@
    "ledger_class": null,
    "new_facts": [],
    "line": "",
-   "assembly_score": 3.53
-  },
-  {
-   "slot": "promoted",
-   "slot_label": "New",
-   "key": "b0822a7cb2104327",
-   "title": "Country musician urges artists to oppose assault rifles; Daily Beast calls for Trump's removal over Cuba",
-   "beat": "culture",
-   "publisher_count": 2,
-   "publishers": [
-    "CNN",
-    "Daily Beast"
-   ],
-   "urls": [
-    "//cnn.com/audio/podcasts/the-assignment/episodes/42a2f0e2-066a-4675-82ff-afe2016a0bb5",
-    "//thedailybeast.com/why-donald-trumps-crazy-cuba-war-proves-he-needs-to-be-removed"
-   ],
-   "scores": {
-    "emotional_load": 2,
-    "explainability": 2,
-    "actionability": 1,
-    "conversational_currency": 2
-   },
-   "politician_led": true,
-   "progress_coded": false,
-   "promotion_path": "corroborated",
-   "ledger_class": null,
-   "new_facts": [],
-   "line": "A country musician is urging other artists to take a public stand against assault rifles, while a separate commentary argues for removing Trump over his Cuba policy.",
-   "assembly_score": 0.5
-  },
-  {
-   "slot": "promoted",
-   "slot_label": "New",
-   "key": "5c21fb64efbc9255",
-   "title": "One dead, five hurt in shooting at Northern California Sikh temple",
-   "beat": "national",
-   "publisher_count": 6,
-   "publishers": [
-    "New York Times",
-    "The Guardian",
-    "Washington Post",
-    "CBS News",
-    "Fox 5 Atlanta",
-    "Fox 5 DC"
-   ],
-   "urls": [
-    "//cbsnews.com/news/san-joaquin-county-sikh-temple-shooting",
-    "//fox5atlanta.com/news/1-dead-sikh-temple-shooting-california-5-others-wounded",
-    "//fox5dc.com/news/1-dead-sikh-temple-shooting-california-5-others-wounded",
-    "//nytimes.com/2026/12/28/us/sikh-temple-shooting-california.html",
-    "//theguardian.com/us-news/2026/dec/28/sikh-temple-shooting-northern-california",
-    "//washingtonpost.com/nation/2026/12/28/shooting-sikh-temple-california-leaves-six-people-hospitalized"
-   ],
-   "scores": {
-    "emotional_load": 5,
-    "explainability": 5,
-    "actionability": 1,
-    "conversational_currency": 4
-   },
-   "politician_led": false,
-   "progress_coded": false,
-   "promotion_path": "corroborated",
-   "ledger_class": null,
-   "new_facts": [],
-   "line": "A shooting at a Northern California Sikh temple killed one person and injured five; a detained person has since been released.",
-   "assembly_score": 0.37
-  },
-  {
-   "slot": "promoted",
-   "slot_label": "New",
-   "key": "5574f5f27d3bdd18",
-   "title": "Trump's comments on the war draw criticism of his wartime leadership",
-   "beat": "national",
-   "publisher_count": 2,
-   "publishers": [
-    "Memeorandum",
-    "Political Wire"
-   ],
-   "urls": [
-    "//memeorandum.com/261228/p151",
-    "//politicalwire.com/2026/12/28/trump-fails-to-play-wartime-leader"
-   ],
-   "scores": {
-    "emotional_load": 2,
-    "explainability": 2,
-    "actionability": 1,
-    "conversational_currency": 2
-   },
-   "politician_led": true,
-   "progress_coded": false,
-   "promotion_path": "corroborated",
-   "ledger_class": null,
-   "new_facts": [],
-   "line": "Trump's remarks on the war drew commentary about his wartime leadership, though the sources give little concrete detail.",
-   "assembly_score": 0.3
-  },
-  {
-   "slot": "promoted",
-   "slot_label": "New",
-   "key": "fe4adceed75e4d59",
-   "title": "Schumer seeks sworn testimony from Rubio and Hegseth on Cuba strikes",
-   "beat": "national",
-   "publisher_count": 3,
-   "publishers": [
-    "Yahoo News",
-    "Memeorandum",
-    "Political Wire"
-   ],
-   "urls": [
-    "//memeorandum.com/261228/p142",
-    "//memeorandum.com/261228/p149",
-    "//politicalwire.com/2026/12/28/trumps-wars-bind-vance-and-rubio-to-the-white-house",
-    "//yahoo.com/news/us/articles/drones-cited-cuba-attack-pose-225528703.html"
-   ],
-   "scores": {
-    "emotional_load": 3,
-    "explainability": 3,
-    "actionability": 2,
-    "conversational_currency": 3
-   },
-   "politician_led": true,
-   "progress_coded": false,
-   "promotion_path": "corroborated",
-   "ledger_class": null,
-   "new_facts": [],
-   "line": "Senate Democrats want Rubio and Hegseth under oath over U.S. strikes on Cuba, and experts question the threat posed by the drones cited.",
-   "assembly_score": 0.22
-  },
-  {
-   "slot": "promoted",
-   "slot_label": "New",
-   "key": "a3c8aaea9a04bd2e",
-   "title": "American Airlines pauses Cuba flights until at least Jan. 2, following post-attack ban by FAA",
-   "beat": "national",
-   "publisher_count": 2,
-   "publishers": [
-    "CBS News",
-    "CNBC"
-   ],
-   "urls": [
-    "//cbsnews.com/news/american-airlines-cuba-flights-canceled-faa-airspace-ban",
-    "//cnbc.com/2026/12/28/cuba-flights-halted-after-us-attack.html"
-   ],
-   "scores": {
-    "emotional_load": 3,
-    "explainability": 3,
-    "actionability": 3,
-    "conversational_currency": 3
-   },
-   "politician_led": false,
-   "progress_coded": false,
-   "promotion_path": "corroborated",
-   "ledger_class": null,
-   "new_facts": [],
-   "line": "",
-   "assembly_score": -0.45
-  },
-  {
-   "slot": "promoted",
-   "slot_label": "New",
-   "key": "d8af468b5a11587a",
-   "title": "Trump cites Black Lives Matter funding as US strikes on Cuba draw criticism",
-   "beat": "international",
-   "publisher_count": 5,
-   "publishers": [
-    "Al Jazeera",
-    "Talking Points Memo",
-    "ABC Australia",
-    "Atlanta Black Star",
-    "Memeorandum"
-   ],
-   "urls": [
-    "//abc.net.au/news/2026-12-29/donald-trumps-cuba-strikes-give-autocrats-a-playbook/107542446",
-    "//aljazeera.com/video/newsfeed/2026/12/29/trump-blames-cuba-for-funding-black-lives-matter-protests?traffic_source=rss",
-    "//atlantablackstar.com/2026/12/28/black-lives-matter-fires-back-at-trumps-baseless-cuba-claims",
-    "//memeorandum.com/261228/p141",
-    "//talkingpointsmemo.com/where-things-stand/theyve-found-a-reason-to-bomb-cuba-black-lives-matter"
-   ],
-   "scores": {
-    "emotional_load": 4,
-    "explainability": 3,
-    "actionability": 2,
-    "conversational_currency": 4
-   },
-   "politician_led": true,
-   "progress_coded": false,
-   "promotion_path": "corroborated",
-   "ledger_class": null,
-   "new_facts": [],
-   "line": "The US has struck Cuba, and Trump is blaming Cuba for funding Black Lives Matter protests, a claim critics call baseless.",
-   "assembly_score": -0.61
-  },
-  {
-   "slot": "promoted",
-   "slot_label": "New",
-   "key": "12d4f5dcf513cd30",
-   "title": "AFL player Jarman Impey found dead in Murray River after boating incident",
-   "beat": "other",
-   "publisher_count": 2,
-   "publishers": [
-    "ABC Australia",
-    "Daily Mail"
-   ],
-   "urls": [
-    "//abc.net.au/news/2026-12-29/jarman-impey-named-afl-player-missing-murray-river/107542428",
-    "//dailymail.com/news/article-16398331/jarman-impey-feared-missing-murray-river-boating-accident.html?ito=1490&ns_campaign=1490&ns_mchannel=rss"
-   ],
-   "scores": {
-    "emotional_load": 4,
-    "explainability": 4,
-    "actionability": 1,
-    "conversational_currency": 3
-   },
-   "politician_led": false,
-   "progress_coded": false,
-   "promotion_path": "corroborated",
-   "ledger_class": null,
-   "new_facts": [],
-   "line": "Former AFL player Jarman Impey, 31, was found dead in the Murray River after a boating incident that also injured a teammate.",
-   "assembly_score": -0.72
-  },
-  {
-   "slot": "promoted",
-   "slot_label": "New",
-   "key": "a93c57d0f0b13b28",
-   "title": "Stock market sinks after U.S. airstrikes against Cuba",
-   "beat": "national",
-   "publisher_count": 2,
-   "publishers": [
-    "Al Jazeera",
-    "CBS News"
-   ],
-   "urls": [
-    "//aljazeera.com/economy/2026/12/29/asias-stock-markets-climb-shrugging-off-us-strikes-on-cuba?traffic_source=rss",
-    "//cbsnews.com/news/stock-market-today-cuba-strikes-chip-stocks"
-   ],
-   "scores": {
-    "emotional_load": 3,
-    "explainability": 3,
-    "actionability": 3,
-    "conversational_currency": 3
-   },
-   "politician_led": false,
-   "progress_coded": false,
-   "promotion_path": "corroborated",
-   "ledger_class": null,
-   "new_facts": [],
-   "line": "",
-   "assembly_score": -0.77
-  },
-  {
-   "slot": "promoted",
-   "slot_label": "New",
-   "key": "aa6449db96bf97be",
-   "title": "Trump orders airstrikes on Cuba, the latest US military action this year",
-   "beat": "international",
-   "publisher_count": 2,
-   "publishers": [
-    "Foreign Exchanges",
-    "The David Pakman Show"
-   ],
-   "urls": [
-    "//foreignexchanges.news/p/cuba-roundup-december-28-2026",
-    "//substack.davidpakman.com/p/trump-bombs-cuba-as-epstein-questions"
-   ],
-   "scores": {
-    "emotional_load": 4,
-    "explainability": 3,
-    "actionability": 2,
-    "conversational_currency": 4
-   },
-   "politician_led": true,
-   "progress_coded": false,
-   "promotion_path": "corroborated",
-   "ledger_class": null,
-   "new_facts": [],
-   "line": "Trump has ordered airstrikes on Cuba, adding a new military front after Venezuela and Iran earlier this year.",
-   "assembly_score": -1.0
-  },
-  {
-   "slot": "promoted",
-   "slot_label": "New",
-   "key": "a460c261e052b51f",
-   "title": "Trump\u2019s Remarks on Taiwan Hint at Major Policy Change",
-   "beat": "national",
-   "publisher_count": 5,
-   "publishers": [
-    "New York Times",
-    "Semafor",
-    "Daily Mail",
-    "Memeorandum",
-    "Political Wire"
-   ],
-   "urls": [
-    "//dailymail.com/opinion/uk/article-16397583/Trump-Cuba-senile-hostages-war.html?ito=1490&ns_campaign=1490&ns_mchannel=rss",
-    "//memeorandum.com/261228/p132",
-    "//nytimes.com/2026/12/28/us/politics/trump-taiwan-china.html",
-    "//politicalwire.com/2026/12/28/trump-hints-at-major-policy-change-toward-taiwan",
-    "//semafor.com/article/12/28/2026/china-condemns-us-strikes-on-cuba-as-naked-imperial-ambition"
-   ],
-   "scores": {
-    "emotional_load": 3,
-    "explainability": 3,
-    "actionability": 3,
-    "conversational_currency": 3
-   },
-   "politician_led": false,
-   "progress_coded": false,
-   "promotion_path": "corroborated",
-   "ledger_class": null,
-   "new_facts": [],
-   "line": "",
-   "assembly_score": -1.03
-  },
-  {
-   "slot": "promoted",
-   "slot_label": "New",
-   "key": "42559c0e2e17585c",
-   "title": "Feds seek to unmask anonymous Trump critics; NYPD employee accused of rape identified as illegal immigrant",
-   "beat": "national",
-   "publisher_count": 2,
-   "publishers": [
-    "Fox News",
-    "Political Wire"
-   ],
-   "urls": [
-    "//foxnews.com/us/nypd-employee-accused-rape-identified-illegal-immigrant-following-ice-arrest",
-    "//politicalwire.com/2026/12/28/feds-try-to-unmask-anonymous-trump-critics"
-   ],
-   "scores": {
-    "emotional_load": 3,
-    "explainability": 2,
-    "actionability": 2,
-    "conversational_currency": 3
-   },
-   "politician_led": true,
-   "progress_coded": false,
-   "promotion_path": "corroborated",
-   "ledger_class": null,
-   "new_facts": [],
-   "line": "Federal authorities are seeking to identify anonymous Trump critics, and separately an NYPD employee accused of rape was found to be an illegal immigrant.",
-   "assembly_score": -1.03
-  },
-  {
-   "slot": "promoted",
-   "slot_label": "New",
-   "key": "ee6e8e564679f65b",
-   "title": "Thousands flee Sudan border fighting as Sudan accuses Ethiopia of backing RSF",
-   "beat": "international",
-   "publisher_count": 2,
-   "publishers": [
-    "Al Jazeera",
-    "France 24"
-   ],
-   "urls": [
-    "//aljazeera.com/news/2026/12/29/thousands-flee-sudan-border-fighting-as-ethiopia-tensions-rise?traffic_source=rss",
-    "//france24.com/en/tv-shows/eye-on-africa/20261229-sudan-clashes-with-ethiopia-over-rsf-cross-border-attacks"
-   ],
-   "scores": {
-    "emotional_load": 4,
-    "explainability": 3,
-    "actionability": 1,
-    "conversational_currency": 2
-   },
-   "politician_led": false,
-   "progress_coded": false,
-   "promotion_path": "corroborated",
-   "ledger_class": null,
-   "new_facts": [],
-   "line": "Thousands are fleeing fighting on Sudan's border with Ethiopia, where Sudan accuses Ethiopia of backing the paramilitary RSF.",
-   "assembly_score": -1.09
-  },
-  {
-   "slot": "promoted",
-   "slot_label": "New",
-   "key": "4d6c862d245ff303",
-   "title": "Attacks on Arab Citizens by Israeli Protesters Create Climate of Fear",
-   "beat": "national",
-   "publisher_count": 2,
-   "publishers": [
-    "New York Times",
-    "Memeorandum"
-   ],
-   "urls": [
-    "//memeorandum.com/261228/p143",
-    "//nytimes.com/2026/12/28/world/middleeast/arab-citizen-attacks-israeli-protesters.html"
-   ],
-   "scores": {
-    "emotional_load": 3,
-    "explainability": 3,
-    "actionability": 3,
-    "conversational_currency": 3
-   },
-   "politician_led": false,
-   "progress_coded": false,
-   "promotion_path": "corroborated",
-   "ledger_class": null,
-   "new_facts": [],
-   "line": "",
-   "assembly_score": -1.7
-  },
-  {
-   "slot": "promoted",
-   "slot_label": "New",
-   "key": "bf84174a815bdd77",
-   "title": "U.S. Strikes on Cuba Divide Potential 2028 Presidential Candidates",
-   "beat": "national",
-   "publisher_count": 2,
-   "publishers": [
-    "New York Times",
-    "Politico"
-   ],
-   "urls": [
-    "//nytimes.com/2026/12/28/us/politics/cuba-us-strikes-2028-potential-president-candidates.html",
-    "//politico.com/news/2026/12/28/2028-democrats-seize-trump-cuba-strikes-01228993"
-   ],
-   "scores": {
-    "emotional_load": 3,
-    "explainability": 3,
-    "actionability": 3,
-    "conversational_currency": 3
-   },
-   "politician_led": false,
-   "progress_coded": false,
-   "promotion_path": "corroborated",
-   "ledger_class": null,
-   "new_facts": [],
-   "line": "",
-   "assembly_score": -1.78
-  },
-  {
-   "slot": "promoted",
-   "slot_label": "New",
-   "key": "813b229b263749d2",
-   "title": "On the Ground in Havana",
-   "beat": "national",
-   "publisher_count": 2,
-   "publishers": [
-    "The New Yorker",
-    "Daily Mail"
-   ],
-   "urls": [
-    "//dailymail.com/news/article-16398583/war-Americans-woke-news-conflict-year.html?ito=1490&ns_campaign=1490&ns_mchannel=rss",
-    "//newyorker.com/culture/photo-booth/on-the-ground-in-havana"
-   ],
-   "scores": {
-    "emotional_load": 3,
-    "explainability": 3,
-    "actionability": 3,
-    "conversational_currency": 3
-   },
-   "politician_led": false,
-   "progress_coded": false,
-   "promotion_path": "corroborated",
-   "ledger_class": null,
-   "new_facts": [],
-   "line": "",
-   "assembly_score": -2.1
-  },
-  {
-   "slot": "promoted",
-   "slot_label": "New",
-   "key": "6615783799ae9bfa",
-   "title": "In Striking Cuba, Trump Defies Post-Midterm Politics",
-   "beat": "national",
-   "publisher_count": 3,
-   "publishers": [
-    "New York Times",
-    "Memeorandum",
-    "Political Wire"
-   ],
-   "urls": [
-    "//memeorandum.com/261228/p140",
-    "//nytimes.com/2026/12/28/us/politics/trump-cuba-lame-duck.html",
-    "//politicalwire.com/2026/12/28/trump-defies-post-midterm-politics"
-   ],
-   "scores": {
-    "emotional_load": 3,
-    "explainability": 3,
-    "actionability": 3,
-    "conversational_currency": 3
-   },
-   "politician_led": false,
-   "progress_coded": false,
-   "promotion_path": "corroborated",
-   "ledger_class": null,
-   "new_facts": [],
-   "line": "",
-   "assembly_score": -2.2
-  },
-  {
-   "slot": "promoted",
-   "slot_label": "New",
-   "key": "52e5775be2839e58",
-   "title": "Southern Australia warned of \u2018catastrophic\u2019 bushfire risk",
-   "beat": "international",
-   "publisher_count": 2,
-   "publishers": [
-    "Al Jazeera",
-    "ABC Australia"
-   ],
-   "urls": [
-    "//abc.net.au/news/2026-12-29/victoria-south-australia-extreme-heat-bushfire-danger/107541346",
-    "//aljazeera.com/news/2026/12/29/southern-australia-warned-of-catastrophic-bushfire-risk?traffic_source=rss"
-   ],
-   "scores": {
-    "emotional_load": 3,
-    "explainability": 3,
-    "actionability": 3,
-    "conversational_currency": 3
-   },
-   "politician_led": false,
-   "progress_coded": false,
-   "promotion_path": "corroborated",
-   "ledger_class": null,
-   "new_facts": [],
-   "line": "",
-   "assembly_score": -2.34
-  },
-  {
-   "slot": "promoted",
-   "slot_label": "New",
-   "key": "f8871035395411f8",
-   "title": "75,000 Palestinians killed in Israel\u2019s genocidal war on Gaza",
-   "beat": "international",
-   "publisher_count": 2,
-   "publishers": [
-    "Al Jazeera",
-    "France 24"
-   ],
-   "urls": [
-    "//aljazeera.com/news/2026/12/29/moroccos-israel-ties-face-public-opposition-over-gaza-war?traffic_source=rss",
-    "//aljazeera.com/video/newsfeed/2026/12/28/75000-palestinians-killed-in-israels-genocidal-war-on-gaza?traffic_source=rss",
-    "//france24.com/en/middle-east/20261229-death-toll-in-gaza-strip-reaches-75-000-health-ministry-says"
-   ],
-   "scores": {
-    "emotional_load": 3,
-    "explainability": 3,
-    "actionability": 3,
-    "conversational_currency": 3
-   },
-   "politician_led": false,
-   "progress_coded": false,
-   "promotion_path": "corroborated",
-   "ledger_class": null,
-   "new_facts": [],
-   "line": "",
-   "assembly_score": -2.49
-  },
-  {
-   "slot": "promoted",
-   "slot_label": "New",
-   "key": "29a0b8c3b6b5aef4",
-   "title": "Inside Democrats\u2019 Game Plan to Fight Trump On Cuba",
-   "beat": "national",
-   "publisher_count": 2,
-   "publishers": [
-    "Memeorandum",
-    "Political Wire"
-   ],
-   "urls": [
-    "//memeorandum.com/261228/p136",
-    "//politicalwire.com/2026/12/28/inside-democrats-game-plan-to-fight-trump-on-cuba"
-   ],
-   "scores": {
-    "emotional_load": 3,
-    "explainability": 3,
-    "actionability": 3,
-    "conversational_currency": 3
-   },
-   "politician_led": false,
-   "progress_coded": false,
-   "promotion_path": "corroborated",
-   "ledger_class": null,
-   "new_facts": [],
-   "line": "",
-   "assembly_score": -2.86
-  },
-  {
-   "slot": "promoted",
-   "slot_label": "New",
-   "key": "892e04a12f57e232",
-   "title": "Trump signs law to boost retirement benefits for combat-injured veterans",
-   "beat": "international",
-   "publisher_count": 2,
-   "publishers": [
-    "LAist",
-    "The Guardian"
-   ],
-   "urls": [
-    "//laist.com/news/politics/trump-signs-a-law-upping-compensation-for-medically-retired-veterans-with-combat-related-injuries",
-    "//theguardian.com/us-news/2026/dec/28/trump-veterans-law"
-   ],
-   "scores": {
-    "emotional_load": 3,
-    "explainability": 3,
-    "actionability": 3,
-    "conversational_currency": 3
-   },
-   "politician_led": false,
-   "progress_coded": false,
-   "promotion_path": "corroborated",
-   "ledger_class": null,
-   "new_facts": [],
-   "line": "",
-   "assembly_score": -3.28
-  },
-  {
-   "slot": "promoted",
-   "slot_label": "New",
-   "key": "ecba78da33000f37",
-   "title": "U.S. Strikes On Cuba Clearly Violate International Law",
-   "beat": "national",
-   "publisher_count": 2,
-   "publishers": [
-    "Just Security",
-    "Political Wire"
-   ],
-   "urls": [
-    "//justsecurity.org/180690/asil-president-statement-cuba",
-    "//politicalwire.com/2026/12/28/u-s-strikes-on-cuba-clearly-violate-international-law"
-   ],
-   "scores": {
-    "emotional_load": 3,
-    "explainability": 3,
-    "actionability": 3,
-    "conversational_currency": 3
-   },
-   "politician_led": false,
-   "progress_coded": false,
-   "promotion_path": "corroborated",
-   "ledger_class": null,
-   "new_facts": [],
-   "line": "",
-   "assembly_score": -3.66
-  },
-  {
-   "slot": "promoted",
-   "slot_label": "New",
-   "key": "f26313c331cef84f",
-   "title": "Ana Gabriela Amato, wife of Mexico soccer star Juli\u00e1n Qui\u00f1ones, dies",
-   "beat": "national",
-   "publisher_count": 2,
-   "publishers": [
-    "Fox 5 Atlanta",
-    "Fox 5 DC"
-   ],
-   "urls": [
-    "//fox5atlanta.com/news/ana-gabriela-amato-wife-mexico-soccer-star-julian-quinones-dies",
-    "//fox5dc.com/news/ana-gabriela-amato-wife-mexico-soccer-star-julian-quinones-dies"
-   ],
-   "scores": {
-    "emotional_load": 3,
-    "explainability": 3,
-    "actionability": 3,
-    "conversational_currency": 3
-   },
-   "politician_led": false,
-   "progress_coded": false,
-   "promotion_path": "corroborated",
-   "ledger_class": null,
-   "new_facts": [],
-   "line": "",
-   "assembly_score": -4.41
+   "assembly_score": 3.95
   }
  ],
  "excluded_sample": [
@@ -969,47 +312,27 @@
    "why": "triage verdict NO"
   },
   {
-   "title": "Body found in Murray River amid search for AFL star Jarman Impey",
+   "title": "Ralph Lauren Fall 1995 Ready-to-Wear",
    "why": "triage verdict NO"
   },
   {
-   "title": "No S. Korean casualties reported in Cuba after U.S. strikes; concerns grow over possible price hikes",
+   "title": "K-pop star Rain faces backlash over New Year's Eve Myanmar show",
    "why": "triage verdict NO"
   },
   {
-   "title": "Kaitlan Collins Exposes Trump\u2019s \u2018Most Telling\u2019 Comment",
+   "title": "Maggie Haberman Sounds Alarm on Trump\u2019s 2027 Plot",
    "why": "triage verdict NO"
   },
   {
-   "title": "Mariah Carey holds hands with son Roc on Aspen outing... after twins shut down ex Nick Cannon's reunion hopes",
+   "title": "Marcus Rashford 'doesn't want to be at Man United' - and ALL of their flops should be up for sale in January, says Wayne Rooney - before naming three who are 'very difficult to get out'",
    "why": "triage verdict NO"
   },
   {
-   "title": "Carmelo Hayes, Cruz Montana bring tag team gold to 946 as duo stays hot",
+   "title": "Pensioner found dead at property in affluent Dulwich Village: Man, 43, arrested over her 'murder'",
    "why": "triage verdict NO"
   },
   {
-   "title": "2 suspects arrested for deadly Christmas shooting in Prince George\u2019s County",
-   "why": "triage verdict NO"
-  },
-  {
-   "title": "Suffering from dry eyes is no laughing matter... but at least it might help",
-   "why": "triage verdict NO"
-  },
-  {
-   "title": "Harry Potter reboot hits a record 46.8 million viewers in three days and dethrones House of the Dragon as the most-watched HBO premiere",
-   "why": "triage verdict NO"
-  },
-  {
-   "title": "Can the Tigers pull off a sweet finale at the Pop-Tarts Bowl?",
-   "why": "triage verdict NO"
-  },
-  {
-   "title": "Charleston skyline _1.JPG",
-   "why": "triage verdict NO"
-  },
-  {
-   "title": "What\u2019s bubbling up in LA\u2019s food scene this year?",
+   "title": "Zoe Ball shows off her natural hair without extensions as she reveals she's been struggling with 'weak, bleached locks since menopause'",
    "why": "triage verdict NO"
   }
  ]
