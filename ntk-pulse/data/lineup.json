@@ -1,5 +1,5 @@
 {
- "assembled_at": "2026-12-31T05:19:00.930169+00:00",
+ "assembled_at": "2026-12-31T16:01:42.754247+00:00",
  "slot_plan": "A",
  "displacement": "MANUAL",
  "daytype": "weekday",
@@ -7,545 +7,215 @@
   8,
   10
  ],
- "actual_size": 43,
+ "actual_size": 10,
  "lint_failures": [
-  "under 3 fully self-contained items"
+  "under 3 fully self-contained items",
+  "no item answers 'what do I do with this'"
  ],
- "slots_unfilled": [
-  "Body & mind"
- ],
+ "slots_unfilled": [],
  "stories": [
   {
    "slot": "unavoidable",
    "slot_label": "Unavoidable",
-   "key": "422bd13d4dbb87cf",
-   "title": "Trump weighs renewed strikes on Iran as Strait of Hormuz tankers burn",
+   "key": "dd53a94c9199aa2d",
+   "title": "U.S. weighs new strikes on Iran as Tehran says it is ready for war",
+   "beat": "international",
+   "publisher_count": 6,
+   "publishers": [
+    "New York Times",
+    "The Guardian",
+    "Yahoo News",
+    "Deutsche Welle",
+    "France 24",
+    "Daily Mail"
+   ],
+   "urls": [
+    "//dailymail.com/news/article-16404009/Iran-warns-locked-loaded-ready-war-claimed-Trump-preparing-resume-military-action.html?ito=1490&ns_campaign=1490&ns_mchannel=rss",
+    "//dw.com/en/iran-loaded-locked-against-any-renewed-us-strikes-foreign-minister/a-80324554?maca=en-rss-en-all-1573-xml-mrss",
+    "//france24.com/en/video/20261231-iran-loaded-locked-as-trump-reportedly-mulls-new-strikes",
+    "//nytimes.com/2026/12/31/world/middleeast/iran-reaction-united-states-strikes.html",
+    "//nytimes.com/2026/12/31/world/middleeast/iran-war-reaction-trump-us-strikes.html",
+    "//theguardian.com/world/2026/dec/31/trump-us-mulling-new-iran-strikes-reports",
+    "//uk.news.yahoo.com/iran-says-us-attack-threaten-085154309.html"
+   ],
+   "scores": {
+    "emotional_load": 4,
+    "explainability": 4,
+    "actionability": 3,
+    "conversational_currency": 5
+   },
+   "politician_led": true,
+   "ledger_class": null,
+   "new_facts": [],
+   "line": "The U.S. is weighing new strikes on Iran, and Iran says it is ready to respond, pushing oil prices up about 6%.",
+   "assembly_score": 8.95
+  },
+  {
+   "slot": "money_me",
+   "slot_label": "Money & me",
+   "key": "26a7628cbcbe1172",
+   "title": "Trump's 15% tariff on refined copper imports sends prices surging",
+   "beat": "business",
+   "publisher_count": 3,
+   "publishers": [
+    "CNBC",
+    "NBC News",
+    "Political Wire"
+   ],
+   "urls": [
+    "//cnbc.com/2026/12/31/copper-prices-trump-tariff.html",
+    "//nbcnews.com/business/markets/trump-copper-tariffs-oil-iran-markets-rcna617217",
+    "//politicalwire.com/2026/12/31/copper-prices-jump-after-trump-tariff-announcement"
+   ],
+   "scores": {
+    "emotional_load": 2,
+    "explainability": 4,
+    "actionability": 2,
+    "conversational_currency": 3
+   },
+   "politician_led": true,
+   "ledger_class": null,
+   "new_facts": [],
+   "line": "Trump announced a 15% tariff on refined copper imports, and copper prices jumped on world markets.",
+   "assembly_score": 4.86
+  },
+  {
+   "slot": "body_mind",
+   "slot_label": "Body & mind",
+   "key": "25bbc7d8c32f6ed8",
+   "title": "On this day in space! Dec. 31, 2004: NASA's Cassini spacecraft flies by Saturn's walnut moon Iapetus",
+   "beat": "science",
+   "publisher_count": 1,
+   "publishers": [
+    "Space.com"
+   ],
+   "urls": [
+    "//space.com/space-exploration/artemis/party-at-the-artemis-launch-pad-space-photo-of-the-day-for-dec-31-2026",
+    "//space.com/space-exploration/on-this-day-in-space-december-31-2026"
+   ],
+   "scores": {
+    "emotional_load": 3,
+    "explainability": 3,
+    "actionability": 3,
+    "conversational_currency": 3
+   },
+   "politician_led": false,
+   "ledger_class": null,
+   "new_facts": [],
+   "line": "",
+   "assembly_score": 4.56
+  },
+  {
+   "slot": "work_machines",
+   "slot_label": "Work & machines",
+   "key": "dadf71e8648115d8",
+   "title": "Filing: US utility Xcel Energy signs a 20-year deal to power an unnamed hyperscaler's data center, with an ~$8B investment and ~4.4GW of new generation planned (Katha Kalia/Reuters)",
+   "beat": "tech",
+   "publisher_count": 1,
+   "publishers": [
+    "Techmeme"
+   ],
+   "urls": [
+    "//techmeme.com/261231/p10"
+   ],
+   "scores": {
+    "emotional_load": 3,
+    "explainability": 3,
+    "actionability": 3,
+    "conversational_currency": 3
+   },
+   "politician_led": false,
+   "ledger_class": null,
+   "new_facts": [],
+   "line": "",
+   "assembly_score": 4.03
+  },
+  {
+   "slot": "group_chat",
+   "slot_label": "The group chat",
+   "key": "854bbdcd879fb5d5",
+   "title": "Stoke City women decline promotion citing costs as owner's family pay is revealed",
+   "beat": "culture",
+   "publisher_count": 1,
+   "publishers": [
+    "Daily Mail"
+   ],
+   "urls": [
+    "//dailymail.com/sport/football/article-16404027/stoke-city-women-reject-promotion-costs.html?ito=1490&ns_campaign=1490&ns_mchannel=rss"
+   ],
+   "scores": {
+    "emotional_load": 2,
+    "explainability": 3,
+    "actionability": 1,
+    "conversational_currency": 2
+   },
+   "politician_led": false,
+   "ledger_class": null,
+   "new_facts": [],
+   "line": "Stoke City's women's team has declined promotion, citing costs, as the club's owning family's executive pay is revealed.",
+   "assembly_score": 3.26
+  },
+  {
+   "slot": "elsewhere",
+   "slot_label": "Elsewhere, but here",
+   "key": "36b50ae2db67cc94",
+   "title": "US intelligence finds no Cuban missile threat Trump cited for strikes",
    "beat": "international",
    "publisher_count": 8,
    "publishers": [
-    "The Guardian",
+    "New York Times",
+    "Post and Courier",
+    "Yahoo News",
     "Al Jazeera",
+    "France 24",
+    "Daily Mail",
+    "Memeorandum",
+    "Political Wire"
+   ],
+   "urls": [
+    "//aljazeera.com/news/2026/12/31/why-was-jd-vance-missing-when-trump-announced-the-cuba-strikes?traffic_source=rss",
+    "//dailymail.com/news/article-16403799/US-intelligence-no-evidence-Cuba-developing-missiles-hit-America.html?ito=1490&ns_campaign=1490&ns_mchannel=rss",
+    "//france24.com/en/video/20261231-us-intelligence-contradicts-trump-s-justification-for-cuba-strikes",
+    "//france24.com/en/video/20261231-us-strikes-on-cuba-trump-sets-his-sights-on-regime-change",
+    "//memeorandum.com/261231/p22",
+    "//nytimes.com/2026/12/31/opinion/cuba-attack-castro-reform.html",
+    "//politicalwire.com/2026/12/31/regime-change-in-cuba-just-got-harder",
+    "//postandcourier.com/news/lowcountry-organizers-protest-strikes-on-cuba-advocate-for-end-to-us-military-intervention/article_b9da15e7-901b-401f-ad92-51587c07e55b.html",
+    "//thehill.com/policy/defense/6309067-trump-cuba-airstrikes-next-move"
+   ],
+   "scores": {
+    "emotional_load": 4,
+    "explainability": 3,
+    "actionability": 2,
+    "conversational_currency": 5
+   },
+   "politician_led": true,
+   "ledger_class": null,
+   "new_facts": [],
+   "line": "US forces struck Cuban military sites in Havana, and US intelligence reportedly has not found the missile threat Trump cited as justification.",
+   "assembly_score": 8.86
+  },
+  {
+   "slot": "close",
+   "slot_label": "The close",
+   "key": "74aa5d77c12e228f",
+   "title": "Federal panel meets New Year's Eve to rush approval of Trump's DC projects",
+   "beat": "national",
+   "publisher_count": 6,
+   "publishers": [
+    "New York Times",
+    "The Guardian",
     "CBS News",
-    "Fox News",
-    "NBC News",
     "Fox 5 DC",
     "Memeorandum",
     "Political Wire"
    ],
    "urls": [
-    "//aljazeera.com/news/liveblog/2026/12/31/iran-war-live-more-tankers-catch-fire-after-hitting-strait-of-hormuz-mines?traffic_source=rss",
-    "//cbsnews.com/video/trump-meets-advisers-war-irans-future-days-after-attacking-cuba",
-    "//fox5dc.com/news/judge-allows-planning-commission-meeting-move-forward-approve-trump-supported-projects",
-    "//foxnews.com/world/trump-convenes-cabinet-level-national-security-meeting-iran-mar-a-lago",
-    "//memeorandum.com/261230/p103",
-    "//memeorandum.com/261230/p105",
-    "//memeorandum.com/261230/p113",
-    "//memeorandum.com/261230/p115",
-    "//nbcnews.com/politics/trump-administration/trump-sends-formal-war-powers-notification-cuba-congress-rcna617175",
-    "//politicalwire.com/2026/12/30/the-trump-countdown-clock-is-closer-to-midnight",
-    "//politicalwire.com/2026/12/30/trump-is-considering-new-strikes-on-iran",
-    "//theguardian.com/world/2026/dec/31/trump-iran-us-president-timeline",
-    "//theguardian.com/world/2026/dec/31/trump-us-mulling-new-iran-strikes-reports"
-   ],
-   "scores": {
-    "emotional_load": 4,
-    "explainability": 3,
-    "actionability": 3,
-    "conversational_currency": 5
-   },
-   "politician_led": true,
-   "ledger_class": null,
-   "new_facts": [],
-   "line": "Trump is reportedly weighing renewed military strikes on Iran after weeks of economic pressure failed to end the conflict.",
-   "assembly_score": 6.8
-  },
-  {
-   "slot": "money_me",
-   "slot_label": "Money & me",
-   "key": "c1e2fb98094768e5",
-   "title": "Taxes due tomorrow: how to file for an extension",
-   "beat": "national",
-   "publisher_count": 1,
-   "publishers": [
-    "CNN"
-   ],
-   "urls": [
-    "//cnn.com/cnn-underscored/money/how-to-file-taxes?iid=CNNUnderscoredHPcontainer"
-   ],
-   "scores": {
-    "emotional_load": 2,
-    "explainability": 5,
-    "actionability": 5,
-    "conversational_currency": 3
-   },
-   "politician_led": false,
-   "ledger_class": null,
-   "new_facts": [],
-   "line": "Federal tax returns are due tomorrow, and filers who need more time can request an extension.",
-   "assembly_score": 5.55
-  },
-  {
-   "slot": "work_machines",
-   "slot_label": "Work & machines",
-   "key": "32265794e9a6502c",
-   "title": "Copper jumps after Trump imposes new tariff",
-   "beat": "tech",
-   "publisher_count": 2,
-   "publishers": [
-    "Financial Times",
-    "Techmeme"
-   ],
-   "urls": [
-    "//ft.com/content/3550cf7d-9542-4ab7-ad07-83766778366b",
-    "//techmeme.com/261230/p34"
-   ],
-   "scores": {
-    "emotional_load": 3,
-    "explainability": 3,
-    "actionability": 3,
-    "conversational_currency": 3
-   },
-   "politician_led": false,
-   "ledger_class": null,
-   "new_facts": [],
-   "line": "",
-   "assembly_score": 3.54
-  },
-  {
-   "slot": "group_chat",
-   "slot_label": "The group chat",
-   "key": "4fa88a80b0f3e766",
-   "title": "Country musician Ketch Secor calls on artists to break silence on assault rifles",
-   "beat": "culture",
-   "publisher_count": 1,
-   "publishers": [
-    "CNN"
-   ],
-   "urls": [
-    "//cnn.com/audio/podcasts/the-assignment/episodes/42a2f0e2-066a-4675-82ff-afe2016a0bb5"
-   ],
-   "scores": {
-    "emotional_load": 3,
-    "explainability": 4,
-    "actionability": 1,
-    "conversational_currency": 2
-   },
-   "politician_led": false,
-   "ledger_class": null,
-   "new_facts": [],
-   "line": "A country musician urges fellow artists to speak out on gun policy after the Nashville school shooting, despite fear of fan backlash.",
-   "assembly_score": 3.05
-  },
-  {
-   "slot": "elsewhere",
-   "slot_label": "Elsewhere, but here",
-   "key": "b7397cf6ea0b3cd9",
-   "title": "Trump weighs new major strikes on Iran as oil prices climb",
-   "beat": "international",
-   "publisher_count": 4,
-   "publishers": [
-    "Financial Times",
-    "New York Times",
-    "Daily Beast",
-    "Memeorandum"
-   ],
-   "urls": [
-    "//ft.com/content/8926a9f4-670c-436a-afd2-c8eab8d94893",
-    "//memeorandum.com/261230/p101",
-    "//nytimes.com/2026/12/30/us/politics/trump-iran-strikes.html",
-    "//thedailybeast.com/trump-goons-in-conflict-as-president-plots-his-next-war-move"
-   ],
-   "scores": {
-    "emotional_load": 4,
-    "explainability": 4,
-    "actionability": 3,
-    "conversational_currency": 5
-   },
-   "politician_led": true,
-   "ledger_class": null,
-   "new_facts": [],
-   "line": "Trump is reportedly weighing a new round of major strikes on Iran, pushing oil prices up on fears of renewed conflict.",
-   "assembly_score": 5.89
-  },
-  {
-   "slot": "close",
-   "slot_label": "The close",
-   "key": "b8248b618db0c82e",
-   "title": "Woolworths says two December cyberattacks cost it about $1 billion in sales",
-   "beat": "business",
-   "publisher_count": 3,
-   "publishers": [
-    "BBC",
-    "Techmeme",
-    "ABC Australia"
-   ],
-   "urls": [
-    "//abc.net.au/news/2026-12-31/anthony-albanese-urges-australians-to-face-new-year-united/107547796",
-    "//abc.net.au/news/2026-12-31/impact-woolworths-cyber-attack-1-billion-dollars/107547270",
-    "//bbc.co.uk/news/articles/cm933gg8dwl2o?at_campaign=rss&at_medium=RSS",
-    "//techmeme.com/261230/p38"
-   ],
-   "scores": {
-    "emotional_load": 2,
-    "explainability": 4,
-    "actionability": 2,
-    "conversational_currency": 3
-   },
-   "politician_led": false,
-   "ledger_class": null,
-   "new_facts": [],
-   "line": "Woolworths says two December cyberattacks cost it about A$1 billion in lost sales, mostly in its food business.",
-   "assembly_score": 4.28
-  },
-  {
-   "slot": "unavoidable",
-   "slot_label": "Unavoidable",
-   "key": "70a379d531fd2eae",
-   "title": "CIA assessment reportedly found Cuban drones couldn't reach U.S., challenging Trump's strike rationale",
-   "beat": "international",
-   "publisher_count": 5,
-   "publishers": [
-    "New York Times",
-    "Al Jazeera",
-    "CBS News",
-    "Daily Beast",
-    "Memeorandum"
-   ],
-   "urls": [
-    "//aljazeera.com/news/2026/12/31/un-calls-for-urgent-action-over-cuba-opposition-leaders-detention?traffic_source=rss",
-    "//cbsnews.com/news/cia-cuba-made-drones-us",
-    "//memeorandum.com/261230/p110",
-    "//nytimes.com/2026/12/31/world/americas/cuban-officials-say-they-are-digging-in-for-a-fight.html",
-    "//thedailybeast.com/trump-humiliated-by-internal-betrayal-in-bombshell-leak"
-   ],
-   "scores": {
-    "emotional_load": 3,
-    "explainability": 3,
-    "actionability": 2,
-    "conversational_currency": 4
-   },
-   "politician_led": true,
-   "ledger_class": null,
-   "new_facts": [],
-   "line": "A CIA assessment reportedly found Cuban drones could not reach the U.S., undercutting the justification for strikes on Cuba.",
-   "assembly_score": 5.06
-  },
-  {
-   "slot": "unavoidable",
-   "slot_label": "Unavoidable",
-   "key": "f9a66d6ef89886dd",
-   "title": "Storm forces Rose Parade postponement for first time in 137 years",
-   "beat": "national",
-   "publisher_count": 9,
-   "publishers": [
-    "BBC",
-    "LAist",
-    "New York Times",
-    "The Guardian",
-    "ABC News",
-    "Al Jazeera",
-    "CBS News",
-    "Fox News",
-    "NBC News"
-   ],
-   "urls": [
-    "//abcnews.com/US/yosemite-close-storm-expected-drench-california/story?id=139254888",
-    "//aljazeera.com/video/newsfeed/2026/12/31/california-hit-with-record-breaking-storm-impacting-millions?traffic_source=rss",
-    "//bbc.co.uk/news/articles/cm2kkvd35dldo?at_campaign=rss&at_medium=RSS",
-    "//cbsnews.com/news/rose-parade-postponed-2027-new-years-day-southern-california-storm",
-    "//foxnews.com/outkick-sports/rose-parade-delayed-first-time-137-years-storm-texas-wake-forest-game-stays-tap",
-    "//laist.com/news/climate-environment/rose-bowl-parade-pasadena-postponement",
-    "//nbcnews.com/news/us-news/rose-parade-postponed-giant-storm-drenches-california-rcna617128",
-    "//nbcnews.com/nightly-news/video/massive-storm-brings-heavy-rain-and-snow-to-california-276122693834",
-    "//nytimes.com/2026/12/30/us/rose-bowl-parade.html",
-    "//nytimes.com/2026/12/30/weather/southern-califonia-rain-atmospheric-river-la.html",
-    "//theguardian.com/us-news/2026/dec/30/rose-parade-california-storm"
-   ],
-   "scores": {
-    "emotional_load": 2,
-    "explainability": 5,
-    "actionability": 2,
-    "conversational_currency": 3
-   },
-   "politician_led": false,
-   "ledger_class": null,
-   "new_facts": [],
-   "line": "A major winter storm forced the Rose Parade in Pasadena to be postponed for the first time in its 137-year history, with a new date still unconfirmed.",
-   "assembly_score": 3.37
-  },
-  {
-   "slot": "flex",
-   "slot_label": "Flex",
-   "key": "96a1e2b8b627e698",
-   "title": "D.C. protesters urge Congress to act after U.S. strikes on Cuba",
-   "beat": "international",
-   "publisher_count": 1,
-   "publishers": [
-    "NBC Washington"
-   ],
-   "urls": [
-    "//nbcwashington.com/news/local/protesters-in-chinatown-call-on-congress-for-action-after-cuba-strike/4201542"
-   ],
-   "scores": {
-    "emotional_load": 3,
-    "explainability": 3,
-    "actionability": 2,
-    "conversational_currency": 3
-   },
-   "politician_led": false,
-   "ledger_class": null,
-   "new_facts": [],
-   "line": "Protesters in D.C. are demanding Congress act after U.S. airstrikes on Cuba, which Trump justified as a national security threat.",
-   "assembly_score": 4.5
-  },
-  {
-   "slot": "flex",
-   "slot_label": "Flex",
-   "key": "5875eaefd6db47a6",
-   "title": "Poll: Democratic voters name more deal-breakers than Republicans",
-   "beat": "national",
-   "publisher_count": 1,
-   "publishers": [
-    "Politico"
-   ],
-   "urls": [
-    "//politico.com/news/2026/12/30/poll-democratic-voters-have-a-long-list-of-dealbreakers-republicans-dont-01231176"
-   ],
-   "scores": {
-    "emotional_load": 2,
-    "explainability": 4,
-    "actionability": 2,
-    "conversational_currency": 2
-   },
-   "politician_led": false,
-   "ledger_class": null,
-   "new_facts": [],
-   "line": "A new poll finds Democratic voters name many more deal-breaker issues than Republican voters do, a gap that could shape turnout and candidate choices.",
-   "assembly_score": 4.2
-  },
-  {
-   "slot": "promoted",
-   "slot_label": "New",
-   "key": "58cb47aa7a8fc721",
-   "title": "Avalanche buries Kashmir village; at least 65 dead, recovery slowed by weather",
-   "beat": "international",
-   "publisher_count": 8,
-   "publishers": [
-    "BBC",
-    "NPR",
-    "The Guardian",
-    "ABC News",
-    "Al Jazeera",
-    "Deutsche Welle",
-    "ABC Australia",
-    "Daily Mail"
-   ],
-   "urls": [
-    "//abc.net.au/news/2026-12-31/dozens-buried-in-indian-kashmir-avalanche/107548572",
-    "//abcnews.com/International/dozens-feared-dead-massive-avalanche-indian-kashmir-after/story?id=139277869",
-    "//aljazeera.com/news/2026/12/31/heaviest-snowfall-in-decades-kills-at-least-25-people-in-kashmir?traffic_source=rss",
-    "//aljazeera.com/news/liveblog/2026/12/31/live-about-60-feared-dead-as-avalanche-hits-india-administered-kashmir?traffic_source=rss",
-    "//bbc.co.uk/news/articles/cwlyy8dexke3o?at_campaign=rss&at_medium=RSS",
-    "//dailymail.com/news/article-16403729/More-60-people-killed-avalanche-buries-village-Indian-Kashmir.html?ito=1490&ns_campaign=1490&ns_mchannel=rss",
-    "//dw.com/en/india-news-scores-feared-dead-after-avalanche-buries-kashmir-village/live-80323748?maca=en-rss-en-all-1573-xml-mrss",
-    "//npr.org/2026/12/31/nx-s1-6097252/india-65-people-killed-avalanche-himalayan-kashmir",
-    "//theguardian.com/world/2026/dec/31/people-dead-in-kashmir-avalanche-gg-sheikh-heaviest-snowfall-in-decades"
-   ],
-   "scores": {
-    "emotional_load": 5,
-    "explainability": 5,
-    "actionability": 1,
-    "conversational_currency": 3
-   },
-   "politician_led": false,
-   "progress_coded": false,
-   "promotion_path": "corroborated",
-   "ledger_class": null,
-   "new_facts": [],
-   "line": "An avalanche buried a remote Himalayan village in Indian-controlled Kashmir, with at least 65 reported dead and recovery hampered by weather.",
-   "assembly_score": 1.95
-  },
-  {
-   "slot": "promoted",
-   "slot_label": "New",
-   "key": "dd53a94c9199aa2d",
-   "title": "U.S. weighs new strikes on Iran as Tehran says it is ready for war",
-   "beat": "international",
-   "publisher_count": 4,
-   "publishers": [
-    "New York Times",
-    "Al Jazeera",
-    "CNBC",
-    "Deutsche Welle"
-   ],
-   "urls": [
-    "//aljazeera.com/economy/2026/12/31/oil-prices-spike-after-reports-trump-considering-new-strikes-on-iran?traffic_source=rss",
-    "//cnbc.com/2026/12/31/oil-price-trump-iran-war-2026.html",
-    "//dw.com/en/iran-loaded-locked-against-any-renewed-us-strikes-foreign-minister/a-80324554?maca=en-rss-en-all-1573-xml-mrss",
-    "//nytimes.com/2026/12/31/world/middleeast/iran-reaction-united-states-strikes.html"
-   ],
-   "scores": {
-    "emotional_load": 4,
-    "explainability": 4,
-    "actionability": 3,
-    "conversational_currency": 5
-   },
-   "politician_led": true,
-   "progress_coded": false,
-   "promotion_path": "corroborated",
-   "ledger_class": null,
-   "new_facts": [],
-   "line": "The U.S. is weighing new strikes on Iran, and Iran says it is ready to respond, pushing oil prices up about 6%.",
-   "assembly_score": 0.95
-  },
-  {
-   "slot": "promoted",
-   "slot_label": "New",
-   "key": "9a6fa192484fd3c9",
-   "title": "Tour bus plunges down slope in eastern Turkey, killing at least 23",
-   "beat": "international",
-   "publisher_count": 4,
-   "publishers": [
-    "BBC",
-    "Al Jazeera",
-    "Deutsche Welle",
-    "NBC News"
-   ],
-   "urls": [
-    "//aljazeera.com/news/2026/12/31/bus-crash-in-eastern-turkiye-kills-at-least-23-people-injures-25?traffic_source=rss",
-    "//aljazeera.com/video/newsfeed/2026/12/31/dozens-killed-after-tour-bus-plunges-down-slope-in-turkiye?traffic_source=rss",
-    "//bbc.co.uk/news/articles/cxg55q0zp831o?at_campaign=rss&at_medium=RSS",
-    "//dw.com/en/turkey-bus-crash-kills-more-than-20-on-new-year-s-tour-to-georgia/a-80324203?maca=en-rss-en-all-1573-xml-mrss",
-    "//nbcnews.com/world/middle-east/turkey-bus-plunges-cliff-dead-injured-georgia-tbilisi-rcna617200"
-   ],
-   "scores": {
-    "emotional_load": 4,
-    "explainability": 5,
-    "actionability": 2,
-    "conversational_currency": 3
-   },
-   "politician_led": false,
-   "progress_coded": false,
-   "promotion_path": "corroborated",
-   "ledger_class": null,
-   "new_facts": [],
-   "line": "A tour bus skidded on icy mountain road in eastern Turkey and fell about 50 metres, killing at least 23 people.",
-   "assembly_score": 0.86
-  },
-  {
-   "slot": "promoted",
-   "slot_label": "New",
-   "key": "201de138a446744d",
-   "title": "Russia and Ukraine start two-day New Year ceasefire, swap prisoners",
-   "beat": "international",
-   "publisher_count": 5,
-   "publishers": [
-    "BBC",
-    "NPR",
-    "CBS News",
-    "France 24",
-    "Daily Mail"
-   ],
-   "urls": [
-    "//bbc.co.uk/news/articles/ckz66dxqwvqyo?at_campaign=rss&at_medium=RSS",
-    "//bbc.co.uk/news/videos/c6233085kvjpo?at_campaign=rss&at_medium=RSS",
-    "//cbsnews.com/news/ukraine-russia-war-ceasefire-new-year-prisoner-exchange",
-    "//dailymail.com/news/article-16403551/Two-day-ceasefire-begins-Ukraine-hours-Putin-relentlessly-pounded-country-sparking-widespread-blackouts.html?ito=1490&ns_campaign=1490&ns_mchannel=rss",
-    "//france24.com/en/europe/20261231-live-new-year-s-ceasefire-between-ukraine-and-russia-begins-as-us-monitors",
-    "//npr.org/2026/12/31/g-s1-161835/russia-ukraine-ceasefire",
-    "//npr.org/2026/12/31/nx-s1-6090545/morning-news-brief"
-   ],
-   "scores": {
-    "emotional_load": 3,
-    "explainability": 4,
-    "actionability": 1,
-    "conversational_currency": 4
-   },
-   "politician_led": true,
-   "progress_coded": false,
-   "promotion_path": "corroborated",
-   "ledger_class": null,
-   "new_facts": [],
-   "line": "Russia and Ukraine began a two-day New Year ceasefire and a prisoner swap, though Russia alleges over 420 violations.",
-   "assembly_score": 0.76
-  },
-  {
-   "slot": "promoted",
-   "slot_label": "New",
-   "key": "f81d2191caa7f28b",
-   "title": "New Zealand ushers in 2027 as the world celebrates New Year's Eve",
-   "beat": "culture",
-   "publisher_count": 3,
-   "publishers": [
-    "The Guardian",
-    "Deutsche Welle",
-    "Daily Mail"
-   ],
-   "urls": [
-    "//dailymail.com/news/article-16403557/2027-world-countries-prepare-celebrate-New-Year.html?ito=1490&ns_campaign=1490&ns_mchannel=rss",
-    "//dw.com/en/new-year-s-eve-live-world-ushers-in-2027/live-80324032?maca=en-rss-en-all-1573-xml-mrss",
-    "//theguardian.com/lifeandstyle/live/2026/dec/31/new-years-eve-around-the-world-2027-arrives-latest-news-updates"
-   ],
-   "scores": {
-    "emotional_load": 1,
-    "explainability": 5,
-    "actionability": 1,
-    "conversational_currency": 2
-   },
-   "politician_led": false,
-   "progress_coded": false,
-   "promotion_path": "corroborated",
-   "ledger_class": null,
-   "new_facts": [],
-   "line": "",
-   "assembly_score": 0.73
-  },
-  {
-   "slot": "promoted",
-   "slot_label": "New",
-   "key": "326da548cf2968e1",
-   "title": "Storm brings a month's rain to California, postpones Rose Parade",
-   "beat": "national",
-   "publisher_count": 3,
-   "publishers": [
-    "New York Times",
-    "Yahoo News",
-    "Deutsche Welle"
-   ],
-   "urls": [
-    "//dw.com/en/california-storm-forces-historic-rose-parade-postponement/a-80323754?maca=en-rss-en-all-1573-xml-mrss",
-    "//nytimes.com/2026/12/31/climate/california-storm-sierra-snow.html",
-    "//yahoo.com/news/weather-news/live/california-storms-live-updates-rose-parade-postponed-as-heavy-rain-and-snow-pound-the-west-coast-093743811.html"
-   ],
-   "scores": {
-    "emotional_load": 3,
-    "explainability": 5,
-    "actionability": 4,
-    "conversational_currency": 4
-   },
-   "politician_led": false,
-   "progress_coded": false,
-   "promotion_path": "corroborated",
-   "ledger_class": null,
-   "new_facts": [],
-   "line": "A severe California storm is bringing life-threatening flood risk and a month's rain in a few days, and it has forced the Rose Parade to be postponed.",
-   "assembly_score": 0.6
-  },
-  {
-   "slot": "promoted",
-   "slot_label": "New",
-   "key": "74aa5d77c12e228f",
-   "title": "Trump-friendly commission to vote on four D.C. projects at New Year's Eve meeting",
-   "beat": "national",
-   "publisher_count": 3,
-   "publishers": [
-    "The Guardian",
-    "Daily Beast",
-    "NBC News"
-   ],
-   "urls": [
-    "//nbcnews.com/politics/trump-administration/national-capital-planning-commission-east-potomac-park-golf-course-rcna617050",
-    "//thedailybeast.com/new-twist-to-trumps-frantic-race-to-install-vanity-projects",
+    "//cbsnews.com/news/trump-ncpc-lincoln-memorial-dc-golf-course-hearing-new-years-eve",
+    "//fox5dc.com/news/ncpc-meeting-east-potomac-park-tidal-basin-lincoln-memorial-promenade",
+    "//memeorandum.com/261231/p28",
+    "//nytimes.com/2026/12/31/us/politics/trump-dc-construction-projects-planning-board.html",
+    "//politicalwire.com/2026/12/31/trumps-planning-panel-meets-on-new-years-eve",
     "//theguardian.com/us-news/2026/dec/31/trump-construction-projects-special-meeting"
    ],
    "scores": {
@@ -555,855 +225,176 @@
     "conversational_currency": 3
    },
    "politician_led": true,
-   "progress_coded": false,
-   "promotion_path": "corroborated",
    "ledger_class": null,
    "new_facts": [],
-   "line": "A Trump-friendly federal planning commission meets New Year's Eve to vote on four of his Washington construction projects.",
-   "assembly_score": 0.48
+   "line": "A federal planning panel is meeting on New Year's Eve to fast-track approval of Trump's DC construction projects, including a golf course and Lincoln Memorial makeover.",
+   "assembly_score": 7.2
   },
   {
-   "slot": "promoted",
-   "slot_label": "New",
-   "key": "214d16d03af42eac",
-   "title": "Florida congressman says Venezuela playbook won't work in Cuba after US strikes",
+   "slot": "unavoidable",
+   "slot_label": "Unavoidable",
+   "key": "fea2c35370b9a461",
+   "title": "Oil jumps 6% as reports say Trump weighs major new strikes on Iran",
    "beat": "international",
-   "publisher_count": 3,
+   "publisher_count": 7,
    "publishers": [
     "BBC",
-    "The Guardian",
-    "Fox News"
+    "Financial Times",
+    "New York Times",
+    "CNBC",
+    "NBC News",
+    "Semafor",
+    "The Exchange"
    ],
    "urls": [
-    "//bbc.co.uk/news/articles/crvgg8qxqn5wo?at_campaign=rss&at_medium=RSS",
-    "//foxnews.com/world/cuba-residents-describe-life-communist-rule-see-hope-trumps-airstrikes",
-    "//theguardian.com/world/2026/dec/31/cuban-american-congressman-cuba-government-trump"
+    "//bbc.co.uk/news/articles/c6zjjnpp0nmko?at_campaign=rss&at_medium=RSS",
+    "//cnbc.com/2026/12/31/oil-price-trump-iran-war-2026.html",
+    "//ft.com/content/8926a9f4-670c-436a-afd2-c8eab8d94893?syn-25a6b1a6=1",
+    "//noosphere.app/todays-headlines-221",
+    "//nytimes.com/2026/12/31/business/oil-prices-iran-war.html",
+    "//semafor.com/article/12/31/2026/oil-surges-on-renewed-iran-risks2",
+    "//today.com/video/trump-reportedly-weighing-new-strikes-against-iran-276136005819"
    ],
    "scores": {
-    "emotional_load": 4,
-    "explainability": 3,
-    "actionability": 2,
+    "emotional_load": 3,
+    "explainability": 4,
+    "actionability": 3,
     "conversational_currency": 4
    },
    "politician_led": true,
-   "progress_coded": false,
-   "promotion_path": "corroborated",
    "ledger_class": null,
    "new_facts": [],
-   "line": "US strikes on Cuba have raised questions about whether a Venezuela-style approach can work there, with a Florida congressman saying it cannot.",
-   "assembly_score": 0.48
+   "line": "Reports say the U.S. is weighing new strikes on Iran, sending oil prices up sharply on fears of wider conflict.",
+   "assembly_score": 7.07
   },
   {
-   "slot": "promoted",
-   "slot_label": "New",
-   "key": "6fea927ae6ddec00",
-   "title": "Police step up patrols as 'mog battles' spread fights across British high streets",
+   "slot": "unavoidable",
+   "slot_label": "Unavoidable",
+   "key": "3107503c5639ecc0",
+   "title": "At least 28 dead and dozens missing after avalanche buries Kashmir village",
    "beat": "national",
-   "publisher_count": 2,
+   "publisher_count": 7,
    "publishers": [
-    "The Guardian",
-    "Daily Mail"
-   ],
-   "urls": [
-    "//dailymail.com/news/article-16402351/teens-arrested-mog-police-social-media-fights-country.html?ito=1490&ns_campaign=1490&ns_mchannel=rss",
-    "//theguardian.com/society/2026/dec/31/police-issue-warning-as-viral-mog-battles-descend-on-britains-high-streets"
-   ],
-   "scores": {
-    "emotional_load": 2,
-    "explainability": 4,
-    "actionability": 2,
-    "conversational_currency": 3
-   },
-   "politician_led": false,
-   "progress_coded": false,
-   "promotion_path": "corroborated",
-   "ledger_class": null,
-   "new_facts": [],
-   "line": "Police in Britain are increasing patrols after a social media trend called 'mog off' sparked street fights in several towns.",
-   "assembly_score": 0.4
-  },
-  {
-   "slot": "promoted",
-   "slot_label": "New",
-   "key": "f11fd0367a82db81",
-   "title": "Simulation models a major UK cyber attack on New Year's Eve",
-   "beat": "tech",
-   "publisher_count": 2,
-   "publishers": [
+    "BBC",
+    "NPR",
+    "New York Times",
+    "ABC News",
+    "Al Jazeera",
     "CBS News",
     "Daily Mail"
    ],
    "urls": [
-    "//cbsnews.com/news/whats-open-closed-new-years-eve-2026",
-    "//dailymail.com/sciencetech/article-16403655/Terrifying-simulation-cyber-attack-Britain-New-Year.html?ito=1490&ns_campaign=1490&ns_mchannel=rss"
-   ],
-   "scores": {
-    "emotional_load": 2,
-    "explainability": 3,
-    "actionability": 1,
-    "conversational_currency": 2
-   },
-   "politician_led": false,
-   "progress_coded": false,
-   "promotion_path": "corroborated",
-   "ledger_class": null,
-   "new_facts": [],
-   "line": "A simulation shows how a major cyber attack could halt British broadcasts, transport and hospitals, but the sources give no concrete threat.",
-   "assembly_score": 0.4
-  },
-  {
-   "slot": "promoted",
-   "slot_label": "New",
-   "key": "e12d24e091e3938f",
-   "title": "Trump weighs McCarthy-era law against Democrats over Cuba; Kim Jong Un condemns US attack",
-   "beat": "international",
-   "publisher_count": 2,
-   "publishers": [
-    "Daily Beast",
-    "Daily Mail"
-   ],
-   "urls": [
-    "//dailymail.com/news/article-16401789/Kim-Jong-gushes-great-friendship-Trump-despite-throwing-barrage-insults-barbaric-attack-communist-allied-Cuba.html?ito=1490&ns_campaign=1490&ns_mchannel=rss",
-    "//thedailybeast.com/trump-plots-attack-on-dems-over-cuba-using-obscure-mccarthy-era-law"
-   ],
-   "scores": {
-    "emotional_load": 2,
-    "explainability": 3,
-    "actionability": 1,
-    "conversational_currency": 3
-   },
-   "politician_led": true,
-   "progress_coded": false,
-   "promotion_path": "corroborated",
-   "ledger_class": null,
-   "new_facts": [],
-   "line": "Trump is reportedly weighing an obscure McCarthy-era law against Democrats over Cuba, while Kim Jong Un publicly criticized US action against Cuba.",
-   "assembly_score": 0.38
-  },
-  {
-   "slot": "promoted",
-   "slot_label": "New",
-   "key": "3f6b4687a8bf42c1",
-   "title": "Teenage driver killed, eight hospitalized in Dudley car-bus crash",
-   "beat": "national",
-   "publisher_count": 2,
-   "publishers": [
-    "BBC",
-    "Daily Mail"
-   ],
-   "urls": [
-    "//bbc.co.uk/news/articles/cw4gg93z1dvmo?at_campaign=rss&at_medium=RSS",
-    "//dailymail.com/news/article-16403709/Driver-dies-crash-Renault-Clio-bus-Eight-people-hospital.html?ito=1490&ns_campaign=1490&ns_mchannel=rss"
-   ],
-   "scores": {
-    "emotional_load": 4,
-    "explainability": 5,
-    "actionability": 1,
-    "conversational_currency": 2
-   },
-   "politician_led": false,
-   "progress_coded": false,
-   "promotion_path": "corroborated",
-   "ledger_class": null,
-   "new_facts": [],
-   "line": "A 17-year-old driver died and eight people were hospitalized, three seriously injured, after his car crashed into a bus in Dudley.",
-   "assembly_score": 0.37
-  },
-  {
-   "slot": "promoted",
-   "slot_label": "New",
-   "key": "05b936ca1803988d",
-   "title": "New Epstein report alleges UK woman trafficked to New Mexico ranch; Andrew, Clinton named",
-   "beat": "national",
-   "publisher_count": 3,
-   "publishers": [
-    "BBC",
-    "The Guardian",
-    "Daily Mail"
-   ],
-   "urls": [
-    "//bbc.co.uk/news/articles/c39ww88kpjpro?at_campaign=rss&at_medium=RSS",
-    "//dailymail.com/news/article-16400327/Bill-Clinton-Jeffrey-Epstein-Zorro-Ranch.html?ito=1490&ns_campaign=1490&ns_mchannel=rss",
-    "//dailymail.com/news/article-16403519/Andrew-visited-Jeffrey-Epstein-Zorro-Ranch-New-Mexico.html?ito=1490&ns_campaign=1490&ns_mchannel=rss",
-    "//theguardian.com/us-news/2026/dec/31/epstein-allegedly-trafficked-woman-from-uk-to-new-mexico-ranch-report-says"
-   ],
-   "scores": {
-    "emotional_load": 5,
-    "explainability": 3,
-    "actionability": 2,
-    "conversational_currency": 5
-   },
-   "politician_led": false,
-   "progress_coded": false,
-   "promotion_path": "corroborated",
-   "ledger_class": null,
-   "new_facts": [],
-   "line": "A new government report alleges Jeffrey Epstein trafficked a UK woman to his New Mexico ranch, and names Andrew and Bill Clinton in connection with the property.",
-   "assembly_score": 0.33
-  },
-  {
-   "slot": "promoted",
-   "slot_label": "New",
-   "key": "b353d955e39b9961",
-   "title": "Pirated Harry Potter series reportedly carries Russian propaganda and recruitment ads",
-   "beat": "culture",
-   "publisher_count": 2,
-   "publishers": [
-    "Matthew Yglesias (Slow Boring)",
-    "Daily Mail"
-   ],
-   "urls": [
-    "//dailymail.com/news/article-16403629/Harry-Potter-Putin-propaganda-Pirated-war-recruiter-Amazon.html?ito=1490&ns_campaign=1490&ns_mchannel=rss",
-    "//slowboring.com/p/lying-is-the-most-overrated-strategy"
-   ],
-   "scores": {
-    "emotional_load": 2,
-    "explainability": 2,
-    "actionability": 1,
-    "conversational_currency": 2
-   },
-   "politician_led": false,
-   "progress_coded": false,
-   "promotion_path": "corroborated",
-   "ledger_class": null,
-   "new_facts": [],
-   "line": "",
-   "assembly_score": 0.26
-  },
-  {
-   "slot": "promoted",
-   "slot_label": "New",
-   "key": "7c58d3038d236b4a",
-   "title": "AI CEOs are turning personal essays into product pitches and policy arguments",
-   "beat": "tech",
-   "publisher_count": 2,
-   "publishers": [
-    "ANSA",
-    "The Argument"
-   ],
-   "urls": [
-    "//ansa.it/sito/notizie/mondo/2026/12/31/lallarme-da-anthropic-abbiamo-impedito-un-attacco-hacker_29e0d73e-e7c4-49af-8eea-7bb4ecb988a9.html",
-    "//theargumentmag.com/p/is-dario-amodei-the-next-joan-didion"
-   ],
-   "scores": {
-    "emotional_load": 1,
-    "explainability": 4,
-    "actionability": 1,
-    "conversational_currency": 2
-   },
-   "politician_led": false,
-   "progress_coded": false,
-   "promotion_path": "corroborated",
-   "ledger_class": null,
-   "new_facts": [],
-   "line": "AI executives are increasingly using personal essays to argue, market products, and push policy, blending all three.",
-   "assembly_score": 0.26
-  },
-  {
-   "slot": "promoted",
-   "slot_label": "New",
-   "key": "7c638ae3b63d2d99",
-   "title": "US strike on Havana raises questions of international accountability",
-   "beat": "international",
-   "publisher_count": 2,
-   "publishers": [
-    "New York Times",
-    "Al Jazeera"
-   ],
-   "urls": [
-    "//aljazeera.com/opinions/2026/12/31/who-can-hold-the-us-accountable-for-the-havana-strike?traffic_source=rss",
-    "//nytimes.com/2026/12/31/opinion/cuba-attack-castro-reform.html"
+    "//abcnews.com/International/dozens-feared-dead-massive-avalanche-indian-kashmir-after/story?id=139277869",
+    "//aljazeera.com/video/newsfeed/2026/12/31/dozens-killed-after-avalanche-buries-village-in-kashmir?traffic_source=rss",
+    "//bbc.co.uk/news/articles/cwlyy8dexke3o?at_campaign=rss&at_medium=RSS",
+    "//cbsnews.com/news/india-avalanche-himalayas-kashmir-gurez-deaths-rescue-operation",
+    "//dailymail.com/news/article-16403729/More-60-people-killed-avalanche-buries-village-Indian-Kashmir.html?ito=1490&ns_campaign=1490&ns_mchannel=rss",
+    "//npr.org/2026/12/31/nx-s1-6097252/india-65-people-killed-avalanche-himalayan-kashmir",
+    "//nytimes.com/2026/12/31/world/asia/india-avalanche-kashmir.html"
    ],
    "scores": {
     "emotional_load": 3,
     "explainability": 3,
-    "actionability": 2,
+    "actionability": 3,
     "conversational_currency": 3
    },
-   "politician_led": true,
-   "progress_coded": false,
-   "promotion_path": "corroborated",
-   "ledger_class": null,
-   "new_facts": [],
-   "line": "US military action against Cuba's capital is raising questions about who, if anyone, can hold Washington accountable under international law.",
-   "assembly_score": 0.23
-  },
-  {
-   "slot": "promoted",
-   "slot_label": "New",
-   "key": "2310b05e26e4a7e4",
-   "title": "UN peacekeeping mission in southern Lebanon ends as withdrawal begins",
-   "beat": "international",
-   "publisher_count": 2,
-   "publishers": [
-    "Fox News",
-    "France 24"
-   ],
-   "urls": [
-    "//foxnews.com/world/peacekeeping-mission-ends-new-years-eve-terrorists-still-armed-half-century-later",
-    "//france24.com/en/middle-east/20261231-guterres-hails-un-peacekeepers-in-lebanon-before-mandate-expires",
-    "//france24.com/en/tv-shows/focus/20261231-what-next-after-unifil-un-peacekeepers-begin-withdrawing-from-southern-lebanon"
-   ],
-   "scores": {
-    "emotional_load": 2,
-    "explainability": 3,
-    "actionability": 1,
-    "conversational_currency": 2
-   },
    "politician_led": false,
-   "progress_coded": false,
-   "promotion_path": "corroborated",
-   "ledger_class": null,
-   "new_facts": [],
-   "line": "UN peacekeepers begin withdrawing from southern Lebanon as the UNIFIL mandate expires at year's end, leaving the area's security future unsettled.",
-   "assembly_score": 0.23
-  },
-  {
-   "slot": "promoted",
-   "slot_label": "New",
-   "key": "65bd42400561f4e1",
-   "title": "Court to hear challenges to Trump's Lincoln Memorial makeover on New Year's Eve",
-   "beat": "national",
-   "publisher_count": 2,
-   "publishers": [
-    "CBS News",
-    "Atlanta Black Star"
-   ],
-   "urls": [
-    "//atlantablackstar.com/2026/12/31/trumps-lincoln-memorial-project-could-turn-into-an-unexpected-gateway-to-his-controversial-arch-at-taxpayers-expense",
-    "//cbsnews.com/news/trump-ncpc-lincoln-memorial-dc-golf-course-hearing-new-years-eve"
-   ],
-   "scores": {
-    "emotional_load": 2,
-    "explainability": 3,
-    "actionability": 2,
-    "conversational_currency": 2
-   },
-   "politician_led": true,
-   "progress_coded": false,
-   "promotion_path": "corroborated",
-   "ledger_class": null,
-   "new_facts": [],
-   "line": "A federal court hearing on New Year's Eve will weigh challenges to Trump-backed projects at the Lincoln Memorial and a golf course.",
-   "assembly_score": 0.22
-  },
-  {
-   "slot": "promoted",
-   "slot_label": "New",
-   "key": "f9163bf67c35b70b",
-   "title": "Tributes and reflections on notable figures who died in 2026",
-   "beat": "culture",
-   "publisher_count": 2,
-   "publishers": [
-    "Washington Post",
-    "Daily Mail"
-   ],
-   "urls": [
-    "//dailymail.com/tvshowbiz/article-16186251/celebrity-deaths-2026-memoriam.html?ito=1490&ns_campaign=1490&ns_mchannel=rss",
-    "//washingtonpost.com/obituaries/interactive/2026/12/31/life-lessons-dolly-parton-gloria-steinem-jesse-jackson-more"
-   ],
-   "scores": {
-    "emotional_load": 2,
-    "explainability": 4,
-    "actionability": 1,
-    "conversational_currency": 2
-   },
-   "politician_led": false,
-   "progress_coded": false,
-   "promotion_path": "corroborated",
    "ledger_class": null,
    "new_facts": [],
    "line": "",
-   "assembly_score": 0.22
+   "assembly_score": 3.24
   },
   {
-   "slot": "promoted",
-   "slot_label": "New",
-   "key": "1261a4f87a9641ee",
-   "title": "Roundup of 2026 astronomy images and travel camera reviews",
-   "beat": "culture",
-   "publisher_count": 2,
-   "publishers": [
-    "Space.com",
-    "Wired"
-   ],
-   "urls": [
-    "//space.com/astronomy/travel-through-cosmic-time-with-the-best-astronomy-images-of-2026",
-    "//wired.com/gallery/best-travel-cameras"
-   ],
-   "scores": {
-    "emotional_load": 1,
-    "explainability": 5,
-    "actionability": 1,
-    "conversational_currency": 1
-   },
-   "politician_led": false,
-   "progress_coded": false,
-   "promotion_path": "corroborated",
-   "ledger_class": null,
-   "new_facts": [],
-   "line": "",
-   "assembly_score": 0.22
-  },
-  {
-   "slot": "promoted",
-   "slot_label": "New",
-   "key": "74da02096070cbba",
-   "title": "New Yorker cartoon and daily headlines roundup for December 31",
-   "beat": "other",
-   "publisher_count": 2,
-   "publishers": [
-    "The New Yorker",
-    "The Breakdown"
-   ],
-   "urls": [
-    "//muellershewrote.com/p/headlines-for-december-31-2026",
-    "//newyorker.com/cartoons/daily-cartoon/thursday-december-31st-cabin-contagion"
-   ],
-   "scores": {
-    "emotional_load": 1,
-    "explainability": 2,
-    "actionability": 1,
-    "conversational_currency": 1
-   },
-   "politician_led": false,
-   "progress_coded": false,
-   "promotion_path": "corroborated",
-   "ledger_class": null,
-   "new_facts": [],
-   "line": "",
-   "assembly_score": 0.22
-  },
-  {
-   "slot": "promoted",
-   "slot_label": "New",
+   "slot": "flex",
+   "slot_label": "Flex",
    "key": "dfae56851528bb13",
-   "title": "Trump signs bill banning Chinese car sales in US until at least 2042",
+   "title": "Trump signs law banning Chinese car sales in US until at least 2042",
    "beat": "international",
    "publisher_count": 4,
    "publishers": [
+    "BBC",
     "The Guardian",
-    "Deutsche Welle",
-    "ABC Australia",
-    "Daily Mail"
+    "ABC News",
+    "Political Wire"
    ],
    "urls": [
-    "//abc.net.au/news/2026-12-31/trump-signs-law-banning-chinese-cars-until-2042/107548260",
-    "//dailymail.com/news/article-16403509/Trump-ban-Chinese-cars-sold-US.html?ito=1490&ns_campaign=1490&ns_mchannel=rss",
-    "//dw.com/en/us-trump-signs-bill-banning-chinese-cars-until-2042/a-80324155?maca=en-rss-en-all-1573-xml-mrss",
+    "//abcnews.com/Business/wireStory/trump-signs-bill-banning-chinese-autos-us-15-139280257",
+    "//bbc.co.uk/news/articles/c6kgxrvmg0m7o?at_campaign=rss&at_medium=RSS",
+    "//politicalwire.com/2026/12/31/trump-signs-bill-banning-chinese-cars-from-the-u-s",
     "//theguardian.com/world/2026/dec/31/us-bans-chinese-car-sales-until-at-least-2042-trump-signs-bill"
    ],
    "scores": {
-    "emotional_load": 3,
-    "explainability": 3,
-    "actionability": 3,
+    "emotional_load": 2,
+    "explainability": 4,
+    "actionability": 2,
     "conversational_currency": 3
    },
-   "politician_led": false,
-   "progress_coded": false,
-   "promotion_path": "corroborated",
+   "politician_led": true,
    "ledger_class": null,
    "new_facts": [],
-   "line": "",
-   "assembly_score": 0.17
-  },
-  {
-   "slot": "promoted",
-   "slot_label": "New",
-   "key": "1e6b3f29fffb4b5f",
-   "title": "Al Jazeera cameraman killed in drone strike on hotel in Sudan",
-   "beat": "international",
-   "publisher_count": 2,
-   "publishers": [
-    "BBC",
-    "Al Jazeera"
-   ],
-   "urls": [
-    "//aljazeera.com/news/2026/12/31/al-jazeera-journalist-killed-in-sudan-remembering-25-fallen-colleagues?traffic_source=rss",
-    "//aljazeera.com/video/newsfeed/2026/12/31/al-jazeera-mourns-cameraman-eltayib-hassan-killed-in-sudan-strike?traffic_source=rss",
-    "//bbc.co.uk/news/articles/cw0kkx3gdgz4o?at_campaign=rss&at_medium=RSS"
-   ],
-   "scores": {
-    "emotional_load": 3,
-    "explainability": 3,
-    "actionability": 3,
-    "conversational_currency": 3
-   },
-   "politician_led": false,
-   "progress_coded": false,
-   "promotion_path": "corroborated",
-   "ledger_class": null,
-   "new_facts": [],
-   "line": "",
-   "assembly_score": 0.1
-  },
-  {
-   "slot": "promoted",
-   "slot_label": "New",
-   "key": "7bc12a3de3271456",
-   "title": "Dropped spinner Lyon in Australia plans for India",
-   "beat": "international",
-   "publisher_count": 2,
-   "publishers": [
-    "BBC",
-    "ABC Australia"
-   ],
-   "urls": [
-    "//abc.net.au/news/2026-12-31/australia-coach-addresses-smith-retirement-speculation/106796836",
-    "//bbc.co.uk/sport/cricket/articles/c370059vk9r2o?at_campaign=rss&at_medium=RSS"
-   ],
-   "scores": {
-    "emotional_load": 3,
-    "explainability": 3,
-    "actionability": 3,
-    "conversational_currency": 3
-   },
-   "politician_led": false,
-   "progress_coded": false,
-   "promotion_path": "corroborated",
-   "ledger_class": null,
-   "new_facts": [],
-   "line": "",
-   "assembly_score": -0.29
-  },
-  {
-   "slot": "promoted",
-   "slot_label": "New",
-   "key": "705ee249d8796197",
-   "title": "Crans-Montana survivors, loved ones brace for first anniversary of fire tragedy",
-   "beat": "international",
-   "publisher_count": 2,
-   "publishers": [
-    "France 24",
-    "Daily Mail"
-   ],
-   "urls": [
-    "//dailymail.com/news/article-16403603/Ski-resort-inferno-victim-burns-NYE-disaster.html?ito=1490&ns_campaign=1490&ns_mchannel=rss",
-    "//france24.com/en/europe/20261231-crans-montana-survivors-loved-ones-brace-for-first-anniversary-of-fire-tragedy"
-   ],
-   "scores": {
-    "emotional_load": 3,
-    "explainability": 3,
-    "actionability": 3,
-    "conversational_currency": 3
-   },
-   "politician_led": false,
-   "progress_coded": false,
-   "promotion_path": "corroborated",
-   "ledger_class": null,
-   "new_facts": [],
-   "line": "",
-   "assembly_score": -0.48
-  },
-  {
-   "slot": "promoted",
-   "slot_label": "New",
-   "key": "5fe52a94e2de614e",
-   "title": "Maguire penalty award at Arsenal was incorrect - panel",
-   "beat": "international",
-   "publisher_count": 2,
-   "publishers": [
-    "BBC",
-    "France 24"
-   ],
-   "urls": [
-    "//bbc.co.uk/sport/football/articles/cjlyyzd6nl5lo?at_campaign=rss&at_medium=RSS",
-    "//france24.com/en/tv-shows/sports/20261231-premier-league-arsenal-extend-their-lead-with-victory-at-fulham"
-   ],
-   "scores": {
-    "emotional_load": 3,
-    "explainability": 3,
-    "actionability": 3,
-    "conversational_currency": 3
-   },
-   "politician_led": false,
-   "progress_coded": false,
-   "promotion_path": "corroborated",
-   "ledger_class": null,
-   "new_facts": [],
-   "line": "",
-   "assembly_score": -0.74
-  },
-  {
-   "slot": "promoted",
-   "slot_label": "New",
-   "key": "de9a9f05d74614fc",
-   "title": "Sinification\u2019s Best of 2026",
-   "beat": "international",
-   "publisher_count": 2,
-   "publishers": [
-    "Sharon Says So",
-    "Sinification"
-   ],
-   "urls": [
-    "//sinification.org/p/sinifications-best-of-2026",
-    "//thepreamble.com/p/the-best-of-2026"
-   ],
-   "scores": {
-    "emotional_load": 3,
-    "explainability": 3,
-    "actionability": 3,
-    "conversational_currency": 3
-   },
-   "politician_led": false,
-   "progress_coded": false,
-   "promotion_path": "corroborated",
-   "ledger_class": null,
-   "new_facts": [],
-   "line": "",
-   "assembly_score": -0.76
-  },
-  {
-   "slot": "promoted",
-   "slot_label": "New",
-   "key": "aca3ab39f278bcad",
-   "title": "42 of the most useful travel products you can buy on Amazon",
-   "beat": "national",
-   "publisher_count": 2,
-   "publishers": [
-    "CNN",
-    "Fox News"
-   ],
-   "urls": [
-    "//cnn.com/cnn-underscored/deals/best-amazon-deals-2023-04-12?iid=CNNUnderscoredHPcontainer",
-    "//cnn.com/cnn-underscored/travel/amazon-travel-products?iid=CNNUnderscoredHPcontainer",
-    "//foxnews.com/opinion/mamdani-picks-fight-amazon-new-yorkers-could-get-legal-bill"
-   ],
-   "scores": {
-    "emotional_load": 3,
-    "explainability": 3,
-    "actionability": 3,
-    "conversational_currency": 3
-   },
-   "politician_led": false,
-   "progress_coded": false,
-   "promotion_path": "corroborated",
-   "ledger_class": null,
-   "new_facts": [],
-   "line": "",
-   "assembly_score": -0.78
-  },
-  {
-   "slot": "promoted",
-   "slot_label": "New",
-   "key": "8a706cf685aea272",
-   "title": "The 7 best high-yield savings accounts of April 2023",
-   "beat": "national",
-   "publisher_count": 2,
-   "publishers": [
-    "CNN",
-    "Daily Mail"
-   ],
-   "urls": [
-    "//cnn.com/cnn-underscored/money/high-yield-savings-accounts?iid=CNNUnderscoredHPcontainer",
-    "//dailymail.com/money/bills/article-16403627/Energy-bill-pain-continue-bills-expected-fall-1-April.html?ito=1490&ns_campaign=1490&ns_mchannel=rss"
-   ],
-   "scores": {
-    "emotional_load": 3,
-    "explainability": 3,
-    "actionability": 3,
-    "conversational_currency": 3
-   },
-   "politician_led": false,
-   "progress_coded": false,
-   "promotion_path": "corroborated",
-   "ledger_class": null,
-   "new_facts": [],
-   "line": "",
-   "assembly_score": -1.02
-  },
-  {
-   "slot": "promoted",
-   "slot_label": "New",
-   "key": "80cd919421ee47f0",
-   "title": "Democrats must bring Trump to heel before he sinks the world deeper into the quagmire of his wars | Simon Tisdall",
-   "beat": "international",
-   "publisher_count": 2,
-   "publishers": [
-    "The Guardian",
-    "France 24"
-   ],
-   "urls": [
-    "//france24.com/en/americas/20261231-ten-events-that-defined-2026-war-in-iran-french-student-protests-and-the-us-midterms-blunami",
-    "//theguardian.com/commentisfree/2026/dec/31/trump-cuba-iran-war-disaster-2027-democrats"
-   ],
-   "scores": {
-    "emotional_load": 3,
-    "explainability": 3,
-    "actionability": 3,
-    "conversational_currency": 3
-   },
-   "politician_led": false,
-   "progress_coded": false,
-   "promotion_path": "corroborated",
-   "ledger_class": null,
-   "new_facts": [],
-   "line": "",
-   "assembly_score": -1.12
-  },
-  {
-   "slot": "promoted",
-   "slot_label": "New",
-   "key": "e90c9da918591b49",
-   "title": "Reform says it would sell Channel 4 to help fund stripped back BBC",
-   "beat": "international",
-   "publisher_count": 2,
-   "publishers": [
-    "BBC",
-    "Daily Mail"
-   ],
-   "urls": [
-    "//bbc.co.uk/news/articles/cm788e8ppjjxo?at_campaign=rss&at_medium=RSS",
-    "//dailymail.com/news/article-16403621/Reform-unveils-plan-fund-basic-BBC-scrapping-licence-fee-using-1-billion-sale-Channel-4.html?ito=1490&ns_campaign=1490&ns_mchannel=rss"
-   ],
-   "scores": {
-    "emotional_load": 3,
-    "explainability": 3,
-    "actionability": 3,
-    "conversational_currency": 3
-   },
-   "politician_led": false,
-   "progress_coded": false,
-   "promotion_path": "corroborated",
-   "ledger_class": null,
-   "new_facts": [],
-   "line": "",
-   "assembly_score": -1.2
-  },
-  {
-   "slot": "promoted",
-   "slot_label": "New",
-   "key": "0768a81b3e114ec4",
-   "title": "Ex-girlfriend of rapper Future files lawsuit accusing him of rape and assault",
-   "beat": "national",
-   "publisher_count": 2,
-   "publishers": [
-    "ABC News",
-    "ABC Australia"
-   ],
-   "urls": [
-    "//abc.net.au/news/2026-12-31/us-rapper-future-accused-of-raping-ex-girlfriend/107548552",
-    "//abcnews.com/Entertainment/wireStory/girlfriend-rapper-future-files-lawsuit-accusing-rape-assault-139276080"
-   ],
-   "scores": {
-    "emotional_load": 3,
-    "explainability": 3,
-    "actionability": 3,
-    "conversational_currency": 3
-   },
-   "politician_led": false,
-   "progress_coded": false,
-   "promotion_path": "corroborated",
-   "ledger_class": null,
-   "new_facts": [],
-   "line": "",
-   "assembly_score": -1.54
-  },
-  {
-   "slot": "promoted",
-   "slot_label": "New",
-   "key": "c9d6a8d7259c8bcd",
-   "title": "Tribe could have lost some sight in right eye without Christmas operation",
-   "beat": "international",
-   "publisher_count": 2,
-   "publishers": [
-    "BBC",
-    "Daily Mail"
-   ],
-   "urls": [
-    "//bbc.co.uk/sport/cricket/articles/cjzxx150rrpwo?at_campaign=rss&at_medium=RSS",
-    "//dailymail.com/sport/cricket/article-16403563/England-Asa-Tribe-reveals-lost-sight-without-emergency-surgery.html?ito=1490&ns_campaign=1490&ns_mchannel=rss"
-   ],
-   "scores": {
-    "emotional_load": 3,
-    "explainability": 3,
-    "actionability": 3,
-    "conversational_currency": 3
-   },
-   "politician_led": false,
-   "progress_coded": false,
-   "promotion_path": "corroborated",
-   "ledger_class": null,
-   "new_facts": [],
-   "line": "",
-   "assembly_score": -2.13
+   "line": "Trump signed a law barring Chinese-made cars from US sales for at least 15 years, through about 2042.",
+   "assembly_score": 5.56
   }
  ],
  "excluded_sample": [
   {
+   "title": "Five questions for the Middle East in 2027",
+   "why": "triage verdict NO"
+  },
+  {
+   "title": "Carolina Panthers",
+   "why": "triage verdict NO"
+  },
+  {
+   "title": "Lying is the most overrated strategy in politics",
+   "why": "triage verdict NO"
+  },
+  {
+   "title": "Daily Cartoon: Thursday, December 31st",
+   "why": "triage verdict NO"
+  },
+  {
+   "title": "New Zealand welcomes in 2027 as world celebrates New Year\u2019s Eve \u2013 latest updates",
+   "why": "triage verdict NO"
+  },
+  {
+   "title": "duck donuts",
+   "why": "triage verdict NO"
+  },
+  {
+   "title": "Nearly 190 new unicorns were minted in 2026 \u2014 here they are",
+   "why": "triage verdict NO"
+  },
+  {
+   "title": "I went to the LAPD museum and all I saw was copaganda",
+   "why": "triage verdict NO"
+  },
+  {
+   "title": "Etymology and Victorians",
+   "why": "triage verdict NO"
+  },
+  {
+   "title": "Alexis Sanchez to have \u00a33m-a-year MLS contract TORN UP after no goals or assists in 17 games: Man United flop, 38, faces another termination after girlfriend's issues and manager fall-out",
+   "why": "triage verdict NO"
+  },
+  {
+   "title": "Daisy May Cooper feared she'd die before her children went to secondary school prior to slimming from a size 24 to size 8 with 10 stone weight-loss",
+   "why": "triage verdict NO"
+  },
+  {
+   "title": "10 Best Travel Cameras (2026), Tested and Reviewed",
+   "why": "triage verdict NO"
+  },
+  {
+   "title": "Teen dies and eight in hospital after Dudley car and bus crash",
+   "why": "triage verdict NO"
+  },
+  {
+   "title": "Balenciaga Fall 1999 Ready-to-Wear",
+   "why": "triage verdict NO"
+  },
+  {
    "title": "Thu, Dec. 31 Electoral Vote Predictor",
-   "why": "triage verdict NO"
-  },
-  {
-   "title": "Bidets save you money and reduce waste \u2014 we tested the best options out there",
-   "why": "triage verdict NO"
-  },
-  {
-   "title": "50+ products to make your life easier and our planet cleaner",
-   "why": "triage verdict NO"
-  },
-  {
-   "title": "Mother's Day is around the corner. Here are 50+ thoughtful gifts she'll love",
-   "why": "triage verdict NO"
-  },
-  {
-   "title": "A head-to-toe guide of how men should dress this spring, and where they should shop",
-   "why": "triage verdict NO"
-  },
-  {
-   "title": "42 of the most useful travel products you can buy on Amazon",
-   "why": "triage verdict NO"
-  },
-  {
-   "title": "The 7 best high-yield savings accounts of April 2023",
-   "why": "triage verdict NO"
-  },
-  {
-   "title": "Composting is an easy way to reduce food waste. Here's how to do it",
-   "why": "triage verdict NO"
-  },
-  {
-   "title": "We stopped using aluminum foil for cooking and you should too. Here's what to use instead",
-   "why": "triage verdict NO"
-  },
-  {
-   "title": "The beloved Dyson Supersonic hair dryer is at its lowest price ever",
-   "why": "triage verdict NO"
-  },
-  {
-   "title": "Everything you need to know about Way Day 2023, Wayfair's biggest sale of the year",
-   "why": "triage verdict NO"
-  },
-  {
-   "title": "The 2024 presidential alternative many voters will want",
-   "why": "triage verdict NO"
-  },
-  {
-   "title": "Ralph Lauren Fall 1995 Ready-to-Wear",
-   "why": "triage verdict NO"
-  },
-  {
-   "title": "Deaths Summary for Thursday, December 31, 2026",
-   "why": "triage verdict NO"
-  },
-  {
-   "title": "\u2018The Quiet American\u2019 Is Popular Again, Even if America Has Changed",
-   "why": "triage verdict NO"
-  },
-  {
-   "title": "Shinsegae chief to attend Trump's New Year's event at Mar-a-Lago",
-   "why": "triage verdict NO"
-  },
-  {
-   "title": "Woody Allen declares decades-old claim that he married his daughter with ex Mia Farrow a 'brainless smear'",
-   "why": "triage verdict NO"
-  },
-  {
-   "title": "Kiwis brush off online ball-tampering accusations as a 'low five'",
-   "why": "triage verdict NO"
-  },
-  {
-   "title": "Suspect wanted for snatching items in Northwest DC robbery",
    "why": "triage verdict NO"
   }
  ]
