@@ -1,12 +1,25 @@
 ---
 id: T-0149
 title: Backstory research starts when the editor certifies a story, without spending the subject's 30-day slot on a rough search
-status: DECIDED
+status: BUILT
 tags: [backstory, feature]
 anchor: ntk-pulse/pulse.html:1412
 ---
 
 ## What
+
+**Built 2026-12-17** (branch `T-0149-research-at-certify`). `certify()` calls `bsxResearchAtCertify`, which runs
+`bsxResearch` with stage `certify` on the story's title, angle and article titles (and any bodies), one story at a
+time. The ledger entry is marked `at_certify` and carries `story_id`. A later search on the subject (the thin-build
+search or the editor's revise-documents search, both after Generate) passes over an at-certify entry once and marks
+it spent (`at_certify:false`, `spent_by`); the new entry blocks as before. Uncertifying, Remove and Clear lineup
+delete the story's at-certify entries (`bsxCertifyFree`); its finds stay in the library. Generate waits for the
+story's certify search, and the proposal always sees that story's finds (`bspPropose` takes the pool). Exercised in
+the browser against stubbed GitHub and Anthropic replies; no real search has run yet.
+
+Not built: Generate's proposal step makes no web search of its own (it has not since T-0123), so the "one more
+search with the Truths" happens only when a build is thin or the editor asks for documents. Adding an automatic
+Sonnet search after every Generate would be new spend; that is the editor's call.
 
 Measured 2026-12-17. `certify()` (`ntk-pulse/pulse.html:1412`) only adds the story to the Lineup.
 Research starts after Generate, through `bsxRun([story.key], {propose:true})` (`pulse.html:3364`),
@@ -41,5 +54,9 @@ category's history, not this story's.
 
 ```sh
 awk '/^function certify\(cluster\)\{/,/^}/' ntk-pulse/pulse.html | grep -q 'bsxRun\|bsxResearch' \
-  && grep -q 'at_certify' ntk-pulse/pulse.html
+  && grep -q 'at_certify' ntk-pulse/pulse.html \
+  && grep -q "bsxResearch(story, key, L.title, '', \[\], ledger, rejected, null, false, 'certify')" ntk-pulse/pulse.html \
+  && grep -q 'find(v=>v.at_certify)' ntk-pulse/pulse.html \
+  && grep -q '^function removeStory.*bsxCertifyFree' ntk-pulse/pulse.html \
+  && awk '/^function certify\(cluster\)\{/,/^}/' ntk-pulse/pulse.html | grep -q 'bsxCertifyFree'
 ```

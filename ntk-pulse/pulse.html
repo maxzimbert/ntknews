@@ -1412,7 +1412,7 @@ function inLineup(key){ return LINEUP.some(s=>s.key===key); }
 function certify(cluster){
   const existing = LINEUP.findIndex(s=>s.key===cluster.key);
   if (cluster.manual) touchManual(cluster.key);
-  if (existing>=0){ LINEUP.splice(existing,1); saveLineup(); render(); return; }
+  if (existing>=0){ LINEUP.splice(existing,1); saveLineup(); render(); bsxCertifyFree([cluster.key]); return; }
   if (LINEUP.length>=LINEUP_MAX){ alert('Lineup is full ('+LINEUP_MAX+'). Remove a story first.'); return; }
   // SNAPSHOT: copy title + links now. The stream churns between runs; the
   // lineup doesn't. Re-certify (toggle off, toggle on) to pick up new links.
@@ -1435,8 +1435,10 @@ function certify(cluster){
     enrichedAt: null, packages: null, open: true, outOpen: false,
   });
   saveLineup(); render();
+  // T-0149: Backstory research starts now, from what the story has at certify, so it is done before publish day
+  bsxResearchAtCertify(LINEUP[LINEUP.length-1]);
 }
-function removeStory(id){ LINEUP = LINEUP.filter(s=>s.id!==id); saveLineup(); render(); }
+function removeStory(id){ const gone=LINEUP.find(s=>s.id===id); LINEUP = LINEUP.filter(s=>s.id!==id); saveLineup(); render(); if (gone) bsxCertifyFree([gone.key]); }
 // T-0142: put two Lineup stories together, for a story that is the contrast
 // between them (Apple slows Siri the day Google ships Gemini). The higher one
 // stays: its place, key, Backstory row, image and subject. The lower one's
@@ -1477,9 +1479,11 @@ function combineStories(idA, idB){
 function clearLineup(){
   if (!LINEUP.length) return;
   if (!confirm(`Remove all ${LINEUP.length} stories from the lineup? This clears drafts, angles, and generated packages for every story currently in the digest. This can't be undone.`)) return;
+  const keys = LINEUP.map(s=>s.key);
   LINEUP = [];
   saveLineup();
   render();
+  bsxCertifyFree(keys);
 }
 // Replaces the old up/down-arrow moveStory — reordering now happens by
 // drag-and-drop or by typing a target position directly, both funneling
@@ -3361,7 +3365,7 @@ async function generateStory(story, parent){
     setStatus(story, 'Proposing its Backstory…'); render();
     // returned, so Generate all can wait for every proposal; bsxRun finishes this story's progress job (prog)
     BSX_PROG_FOR[story.key]=pid;      // this story's progress job: the proposal run below finishes it
-    return bsrRefreshHashes().then(()=>bsxRun([story.key], {propose:true})).then(()=>{   // queues itself if a run is going
+    return bsrRefreshHashes().then(()=>BSX_CERTIFY_RUNS[story.key]).then(()=>bsxRun([story.key], {propose:true})).then(()=>{   // queues itself if a run is going
       if (parent) progStep(parent);
       const d=bsrDraftFor(story)||{}, waiting=(BSX_NEXT||[]).some(n=>n.keys.includes(story.key));
       if (d.proposal || (d.composed && d.composed.v===2)) setStatus(story, '');
@@ -5705,9 +5709,11 @@ async function bspEnsureArena(){
   try { const r=await fetch('data/arena-library.json'); if (r.ok) ARENA=await r.json(); } catch(e){}
 }
 // Generate Jefferson's Backstory step: the proposal, and only the proposal. Two calls: Haiku (search terms), Opus.
-async function bspPropose(story, lib, rowNames, editorRow){
+async function bspPropose(story, lib, rowNames, editorRow, pool){
   const method=await bspHistorian(), cost=[];
   const sc=await bspCands(story, lib, '', null); cost.push(sc.usage);
+  // T-0149: what research found for this story (at certify, most often) is always among the candidates
+  (pool||[]).filter(i=>lib[i] && !sc.cands.includes(i)).slice(0,10).forEach(i=>sc.cands.push(i));
   const r=await bspAsk(bspPrompt(method, story, lib, sc.cands, null, [], rowNames, editorRow, ''), false); cost.push(r.usage);
   const sh=bspShape(r.json, lib, story, null, r.urls);
   if (editorRow) sh.proposal.category=editorRow;
@@ -5950,18 +5956,26 @@ const BSX_RECENT=30*86400000;
 function bsxSubjectKey(s){ const stop=new Set(['and','the','of','in','on','a','an','to','for','its','their','us','u.s']);
   return Array.from(new Set((String(s||'').toLowerCase().match(/[a-z0-9]+/g)||[]).filter(w=>!stop.has(w)))).sort().join(' '); }
 function bsxRecent(e){ const t=Date.parse(e&&e.searched_at); return !isNaN(t) && Date.now()-t<BSX_RECENT; }
-function bsxSameSubject(key, ledger){
+function bsxSameSubject(key, ledger, skip){
   const a=new Set(key.split(' ')); let best=null, score=0;
-  Object.values(ledger.subjects).forEach(e=>{ const b=new Set(bsxSubjectKey(e.subject).split(' ')), inter=Array.from(a).filter(x=>b.has(x)).length, uni=new Set([...a,...b]).size;
+  Object.values(ledger.subjects).forEach(e=>{ if (skip && skip(e)) return; const b=new Set(bsxSubjectKey(e.subject).split(' ')), inter=Array.from(a).filter(x=>b.has(x)).length, uni=new Set([...a,...b]).size;
     const j=uni?inter/uni:0; if (j>=0.5 && j>score && !e.direction && bsxRecent(e)){ best=e; score=j; } });
   return best;
 }
-async function bsxResearch(story, storyId, scope, thin, have, ledger, rejected, direction, force){
-  const key=direction?'direction: '+bsxSubjectKey(direction):bsxSubjectKey(scope);
+// T-0149: research starts when the editor certifies a story (stage "certify"), from what the story has then: its
+// title, angle and articles. That search is marked at_certify in the ledger and does not spend the subject's slot:
+// the next search on the subject, made with the Truths after Generate, still runs, once. Its entry is not at_certify
+// and blocks as any other does, and the at-certify entry is spent with it: two searches per subject at most.
+// Uncertifying the story before publish deletes its at-certify entry (bsxCertifyFree), which gives the slot back.
+async function bsxResearch(story, storyId, scope, thin, have, ledger, rejected, direction, force, stage){
+  const key=direction?'direction: '+bsxSubjectKey(direction):bsxSubjectKey(scope), atCertify=stage==='certify';
   if (!key) return {added:[], note:'no subject to research'};
-  const e=ledger.subjects[key] || (direction
+  const find=skip=>{ const own=ledger.subjects[key]; return (own && !(skip && skip(own)) ? own : null) || (direction
     ? Object.values(ledger.subjects).find(v=>v.direction && bsxSubjectKey(v.direction)===bsxSubjectKey(direction) && bsxRecent(v))
-    : bsxSameSubject(key, ledger));
+    : bsxSameSubject(key, ledger, skip)); };
+  // after Generate, an at-certify entry is passed over; any other recent entry on the subject still blocks
+  const e=atCertify ? find(null) : find(v=>v.at_certify);
+  const passed=atCertify||direction ? [] : Object.entries(ledger.subjects).filter(([k,v])=>v.at_certify && bsxRecent(v) && (k===key || bsxSameSubject(key, {subjects:{[k]:v}})));
   if (e && bsxRecent(e) && !force) return {added:(e.finds||[]).map(id=>(ledger.finds||[]).find(f=>f.id===id)).filter(Boolean), repeat:true, note:'already searched on '+String(e.searched_at).slice(0,10)+' (for "'+String(e.for||'').slice(0,50)+'"); its '+(e.finds||[]).length+' find(s) are offered again, with no new search'};
   const need=direction?6:4, rel=direction?CAT_RELATIONS.concat(['comparable case']):CAT_RELATIONS;
   const rule=!direction
@@ -5973,7 +5987,7 @@ async function bsxResearch(story, storyId, scope, thin, have, ledger, rejected, 
 CATEGORY: ${scope}
 THE ARGUMENT IT SITS IN: ${thin||''}
 TODAY'S STORY: ${story.headline}
-${story.truths.slice(0,3500)}
+${atCertify?"(The story is not written yet. This is the reporting it will be written from: the editor's angle and the articles.)\n":''}${story.truths.slice(0,3500)}
 ALREADY ON THE PAGE (do not repeat): ${haveTxt}
 
 First ask yourself: what is the history of the action, the consequences, the people, the setting and the background in this story? Which events, in order, are the steps that lead to what the story reports today? Choose the ${need} that matter most, spread across time, earlier than today's event, the last one the most recent turn before it. Then use web search to find, for each, a primary source that defends it from editorial scrutiny: the document itself or the copy held by an archive, court, legislature, government agency or the original publisher. Not Wikipedia, not a summary about it, not a retail or study-guide page. When no primary source exists for a milestone (it is too recent for an archive, or what happened, such as something a person said, is on record only in contemporary reporting), a news report written at the time may carry it, but only from one of NTK's approved publishers: ${NTK_PUBLISHERS.join(', ')}. Mark it "source_kind":"news" and say in why_no_primary why no primary source would do. A primary source always comes first.
@@ -6014,7 +6028,9 @@ ${CAT_STYLE_RULES}`;
   const added=[];
   kept.forEach(f=>{ if (!rej.has(f.id) && !known.has(f.url)){ f.researched_for=scope; f.story_id=storyId; f.direction=direction||null; f.researched_at=now; ledger.finds.push(f); known.add(f.url); added.push(f); } });
   vetoed.forEach(v=>{ if (!rej.has(v.id) && !known.has(v.url)){ ledger.vetoed.push(Object.assign(v, {researched_for:scope, story_id:storyId, direction:direction||null, researched_at:now})); known.add(v.url); } });
-  ledger.subjects[key]={subject:scope, direction:direction||null, searched_at:now, for:story.headline, finds:added.map(f=>f.id)};
+  passed.forEach(([k,v])=>{ v.at_certify=false; v.spent_by=key; });
+  ledger.subjects[key]=Object.assign({subject:scope, direction:direction||null, searched_at:now, for:story.headline, finds:added.map(f=>f.id), story_id:storyId},
+    atCertify?{at_certify:true}:{}, passed.length?{after_certify:passed.map(([k])=>k)}:{});
   return {added:added, note:'researched "'+(direction||scope)+'": '+added.length+' new document(s) kept, '+vetoed.length+' vetoed by the checks (shown below to approve or leave)'};
 }
 // Approving is the editor's call on a document: one waiting (vetoed by the checks, or turned up by an outline
@@ -6062,6 +6078,62 @@ async function bsxLedger(){
   const g=await bsxGet(BSX_LEDGER), d=g.data||{};
   ['subjects','finds','series','rejected','vetoed','candidates'].forEach(k=>{ if (!(k in d)) d[k]=k==='subjects'?{}:[]; });
   return {ledger:d, sha:g.sha};
+}
+// T-0149: research at certify. One at a time (a chain), so certifying five stories in a row runs five searches in
+// turn, and a story uncertified while its search runs gives its slot back once the search has written. Generate
+// waits for the story's own (BSX_CERTIFY_RUNS), so the proposal reads what it found. A copy of Pulse that cannot
+// write the ledger, or has no Anthropic key, does nothing here: research then starts after Generate, as before.
+let BSX_CERTIFY_CHAIN=Promise.resolve();
+const BSX_CERTIFY_RUNS={};
+function bsxCertifyCan(){ return !!(pulseBranch(location) && SETTINGS.ghToken && SETTINGS.antKey); }
+function bsxCertifyQueue(fn){ const p=BSX_CERTIFY_CHAIN.then(fn).catch(err=>{ console.warn('certify research:', err); }); BSX_CERTIFY_CHAIN=p; return p; }
+// What the story has at certify: its title, angle, and each article's title and any body (a manual story's, or one
+// enriched before certify). Not the cluster's entities: they are loose single words ("despite", "act").
+function bsxCertifyMaterial(L){
+  const arts=(L.articles||[]).filter(a=>a.included!==false).map(a=>'- ['+(a.source||'')+'] '+(a.title||'')+(String(a.body||'').trim()?'\n  '+cleanBody(a.body).trim().slice(0,500):'')).join('\n');
+  return (L.angle?"EDITOR'S ANGLE: "+L.angle+'\n':'')+'THE ARTICLES:\n'+arts;
+}
+function bsxResearchAtCertify(L){
+  if (!L || !bsxCertifyCan()) return null;
+  const key=L.key, story={headline:L.title, truths:bsxCertifyMaterial(L)};
+  setStatus(L, 'Researching its Backstory…');
+  const p=bsxCertifyQueue(async ()=>{
+    const live=()=>LINEUP.find(x=>x.key===key);
+    if (!live()) return;                                            // uncertified while it waited: no search
+    let {ledger, sha}=await bsxLedger();
+    const rejected=Array.from(new Set((ledger.rejected||[]).concat(bsRejected())));
+    let res;
+    try { res=await bsxResearch(story, key, L.title, '', [], ledger, rejected, null, false, 'certify'); }
+    catch(err){ const s=live(); if (s) setStatus(s, 'Backstory research at certify failed: '+err.message+'. It runs after Generate instead.', true); return; }
+    if (!res.repeat){
+      const mine=ledger;
+      for (let i=0; i<3; i++){ if (await bsxPut(BSX_LEDGER, mine, sha, 'backstory research at certify: from Pulse')) break;
+        const fresh=await bsxLedger(); sha=fresh.sha;                  // lost a race: put this search onto the newer ledger
+        Object.keys(mine.subjects).forEach(k=>{ if (!fresh.ledger.subjects[k] || mine.subjects[k].at_certify) fresh.ledger.subjects[k]=mine.subjects[k]; });
+        ['finds','vetoed'].forEach(k=>{ const have=new Set(fresh.ledger[k].map(x=>x.url)); (mine[k]||[]).forEach(x=>{ if (!have.has(x.url)) fresh.ledger[k].push(x); }); });
+        Object.assign(mine, fresh.ledger, {subjects:fresh.ledger.subjects}); }
+    }
+    const s=live(); if (s && s.status==='Researching its Backstory…') setStatus(s, '');
+    if (s){ s.certifyResearch={at:new Date().toISOString(), note:res.note, found:(res.added||[]).length, repeat:!!res.repeat}; saveLineup(); }
+  });
+  BSX_CERTIFY_RUNS[key]=p;
+  return p;
+}
+// Uncertified before publish: the story's at-certify entries leave the ledger, so the subject can be searched again.
+// What the search found stays in the library. An entry already passed by a later search is spent and stays.
+function bsxCertifyFree(keys){
+  keys=(keys||[]).filter(k=>k && !LINEUP.some(s=>s.key===k));
+  if (!keys.length || !bsxCertifyCan()) return null;
+  return bsxCertifyQueue(async ()=>{
+    for (let i=0; i<3; i++){
+      const live=keys.filter(k=>!LINEUP.some(s=>s.key===k));           // certified again meanwhile: keep its entry
+      const {ledger, sha}=await bsxLedger();
+      const gone=Object.keys(ledger.subjects).filter(k=>{ const e=ledger.subjects[k]; return e.at_certify && live.includes(e.story_id); });
+      if (!gone.length) return;
+      gone.forEach(k=>delete ledger.subjects[k]);
+      if (await bsxPut(BSX_LEDGER, ledger, sha, 'backstory research: at-certify slot given back (uncertified) from Pulse')) return;
+    }
+  });
 }
 
 // A story the editor filed under a row is built here, with no classifier and no GitHub run (the editor,
@@ -6215,7 +6287,7 @@ async function bsxRun(keys, opts){
           if (prev) continue;                                              // built: a regenerated story is checked, not re-proposed (T-0122)
           if (had && chat.some(m=>m.role==='editor')) continue;           // the editor has talked it through: theirs stands
           BSR_DRAFT_STATE='Proposing the Backstory for "'+story.headline.slice(0,50)+'"…'; render();
-          const pr=await bspPropose(story, lib, rowNames, L.rowByEditor&&L.backstoryRow?bsrRowTitle(L.backstoryRow):'');
+          const pr=await bspPropose(story, lib, rowNames, L.rowByEditor&&L.backstoryRow?bsrRowTitle(L.backstoryRow):'', edits.pool);
           if (!L.backstoryRow && pr.category){ const id=bsrRowResolve(pr.category); if (id){ L.backstoryRow=id; L.rowByEditor=false; saveLineup(); } }
           if (!L.backstoryRow) throw new Error('no row could be set');
           done[key]={proposal:pr, chat:[], cost:pr.cost, label:'First proposal'}; delete pr.cost; continue;
